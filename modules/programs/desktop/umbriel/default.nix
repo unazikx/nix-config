@@ -76,6 +76,7 @@
         inputs,
         pkgs,
         osConfig,
+        user,
         ...
       }:
       let
@@ -93,26 +94,25 @@
             ;
         };
 
-        xdg = {
-          portal = {
-            config.umbriel = {
-              default = [ "umbriel" ];
-              "org.freedesktop.impl.portal.FileChooser" = "gtk";
-              "org.freedesktop.impl.portal.OpenURI" = "gtk";
-              "org.freedesktop.impl.portal.ScreenCast" = "umbriel";
-              "org.freedesktop.impl.portal.Screenshot" = "umbriel";
-            };
-
-            extraPortals = [
-              osCfg.portalPackage
-              pkgs.xdg-desktop-portal-gtk
-              pkgs.xdg-desktop-portal-termfilechooser
-            ];
+        xdg.portal = {
+          config.umbriel = {
+            default = [ "umbriel" ];
+            "org.freedesktop.impl.portal.FileChooser" =
+              if (user.hasAspect zen.programs.gui.ski) then "ski" else "gtk";
+            "org.freedesktop.impl.portal.OpenURI" = "gtk";
+            "org.freedesktop.impl.portal.ScreenCast" = "umbriel";
+            "org.freedesktop.impl.portal.Screenshot" = "umbriel";
           };
 
-          terminal-exec = {
-            settings.umbriel = [ "foot.desktop" ];
-          };
+          extraPortals = [
+            osCfg.portalPackage
+            pkgs.xdg-desktop-portal-gtk
+            pkgs.xdg-desktop-portal-termfilechooser
+          ];
+        };
+
+        xdg.terminal-exec = {
+          settings.umbriel = [ "foot.desktop" ];
         };
       };
   };

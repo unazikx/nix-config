@@ -102,6 +102,7 @@
       zen.programs.gui.nemo
       zen.programs.gui.obs-studio
       zen.programs.gui.qutebrowser
+      zen.programs.gui.ski
       zen.programs.gui.spotifast
       zen.programs.gui.throne
       zen.programs.gui.vesktop

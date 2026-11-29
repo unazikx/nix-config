@@ -77,31 +77,6 @@
               "hx"
               "{file}:{line}:{column0}"
             ];
-
-            fileselect = {
-              handler = "external";
-
-              single_file.command = [
-                "footclient"
-                "yazi"
-                "--chooser-file"
-                "{}"
-              ];
-
-              multiple_files.command = [
-                "footclient"
-                "yazi"
-                "--chooser-file"
-                "{}"
-              ];
-
-              folder.command = [
-                "footclient"
-                "yazi"
-                "--chooser-file"
-                "{}"
-              ];
-            };
           };
 
           extraConfig = # python
