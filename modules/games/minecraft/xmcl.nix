@@ -10,7 +10,7 @@
       type = "github";
       owner = "x45iq";
       repo = "xmcl-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
+      group = "games";
     };
     # keep-sorted end
   };

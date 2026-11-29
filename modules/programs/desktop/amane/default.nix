@@ -10,7 +10,7 @@
   #     type = "github";
   #     owner = "mystiafin";
   #     repo = "amane";
-  #     inputs.nixpkgs.follows = "nixpkgs";
+  #     group = "desktop";
   #   };
   #   # keep-sorted end
   # };

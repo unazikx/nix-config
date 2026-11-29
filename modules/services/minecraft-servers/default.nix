@@ -10,6 +10,7 @@
       type = "github";
       owner = "hustlerone";
       repo = "nix-minecraft";
+      group = "service";
     };
     # keep-sorted end
   };

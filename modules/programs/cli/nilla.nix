@@ -9,6 +9,7 @@
   #     type = "github";
   #     owner = "nilla-nix";
   #     repo = "cli";
+  #     group = "core";
   #   };
   #   # keep-sorted end
   # };

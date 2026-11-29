@@ -4,17 +4,6 @@
 }:
 
 {
-  flake-file.inputs = {
-    # keep-sorted start block=yes newline_separated=yes
-    nixpkgs-easyeffects = {
-      type = "github";
-      owner = "nixos";
-      repo = "nixpkgs";
-      ref = "nixos-25.05"; # https://github.com/NixOS/nixpkgs/pull/427617.diff
-    };
-    # keep-sorted end
-  };
-
   zen.programs.gui.easy-effects = {
     description = ''
       used for sound perfecting
@@ -40,13 +29,14 @@
       {
         services.easyeffects = {
           enable = true;
-          package =
-            (import inputs.nixpkgs-easyeffects {
-              inherit (pkgs)
-                system
-                ;
-            }).easyeffects;
+          package = pkgs.easyeffects;
         };
+
+        nixpkgs.overlays = [
+          (inputs.nixpkgs-multiverse.lib.pinOverlay {
+            pins.easyeffects = "7.2.5"; # last gtk
+          })
+        ];
       };
   };
 }

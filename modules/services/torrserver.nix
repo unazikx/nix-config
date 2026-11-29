@@ -9,7 +9,7 @@
       type = "github";
       owner = "yourok";
       repo = "torrserver";
-      inputs.nixpkgs.follows = "nixpkgs";
+      group = "service";
     };
     # keep-sorted end
   };

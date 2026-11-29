@@ -38,6 +38,7 @@
       zen.miscellaneous.home-manager
       zen.miscellaneous.minimal
       zen.miscellaneous.nix
+      zen.miscellaneous.nixpkgs-multiverse
       zen.miscellaneous.nix.substituters
       zen.miscellaneous.nur
       zen.miscellaneous.time

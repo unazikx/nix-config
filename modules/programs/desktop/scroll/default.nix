@@ -10,7 +10,7 @@
   #     type = "github";
   #     owner = "diax170";
   #     repo = "scroll-flake";
-  #     inputs.nixpkgs.follows = "nixpkgs";
+  #     group = "desktop";
   #   };
   #   # keep-sorted end
   # };

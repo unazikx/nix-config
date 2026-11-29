@@ -9,7 +9,7 @@
       type = "github";
       owner = "hy4ri";
       repo = "artcraft-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
+      group = "media";
     };
     # keep-sorted end
   };

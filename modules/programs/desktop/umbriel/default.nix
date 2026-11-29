@@ -11,6 +11,7 @@
       owner = "noctalia-dev";
       repo = "umbriel";
       ref = "cachix";
+      group = "desktop";
     };
     # keep-sorted end
   };

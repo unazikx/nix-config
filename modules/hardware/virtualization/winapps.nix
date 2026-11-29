@@ -10,6 +10,7 @@
       type = "github";
       owner = "massgravel";
       repo = "microsoft-activation-scripts";
+      group = "virtualization";
       flake = false;
     };
 
@@ -17,6 +18,7 @@
       type = "github";
       owner = "shadowwhisperer";
       repo = "remove-ms-edge";
+      group = "virtualization";
       flake = false;
     };
 
@@ -24,8 +26,7 @@
       type = "github";
       owner = "winapps-org";
       repo = "winapps";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-utils.follows = "flake-utils";
+      group = "virtualization";
     };
     # keep-sorted end
   };

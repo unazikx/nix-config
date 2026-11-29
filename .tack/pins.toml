@@ -8,194 +8,200 @@ recomposable = true
 channel = "https://channels.nixos.org/{path}/nixexprs.tar.xz"
 
 [all_follow]
+flake-compat = "flake-compat"
 flake-parts = "flake-parts"
+flake-utils = "flake-utils"
 home-manager = "home-manager"
-nixpkgs = ["nixpkgs", "nixpkgs-stable", "nixpkgs-unstable", "nixpkgs-lib"]
+nixpkgs = ["nixpkgs-lib", "nixpkgs-unstable"]
 
 [inputs.artcraft-flake]
 url = "github:hy4ri/artcraft-flake"
-follows = { nixpkgs = "nixpkgs" }
+group = "media"
 
 [inputs.betterfox]
 url = "github:yokoffing/betterfox"
 type = "fetch"
+group = "media"
 
 [inputs.den]
 url = "github:denful/den"
+group = "core"
 
 [inputs.devshells]
 url = "github:numtide/devshell"
-follows = { nixpkgs = "nixpkgs" }
+group = "core"
 
 [inputs.disko]
 url = "github:nix-community/disko"
-follows = { nixpkgs = "nixpkgs" }
+group = "core"
 
 [inputs.dns-malw-link]
 url = "github:immalware/dns.malw.link"
 type = "fetch"
+group = "network"
 
 [inputs.erosanix]
 url = "github:emmanuelrosa/erosanix"
-follows = { nixpkgs = "nixpkgs" }
+group = "games"
 
 [inputs.files]
 url = "github:sini/files"
+group = "core"
 
 [inputs.finix]
 url = "github:finix-community/finix"
+group = "core"
 
 [inputs.finix-community]
 url = "github:finix-community/community-modules"
+group = "core"
 
 [inputs.flake-compat]
 url = "github:nixos/flake-compat"
+group = "core"
 
 [inputs.flake-file]
-url = "github:unazikx/flake-file"
+url = "github:mistyttm/flake-file/tack-additions"
+group = "core"
 
 [inputs.flake-parts]
 url = "github:hercules-ci/flake-parts"
-follows = { nixpkgs-lib = "nixpkgs" }
+group = "core"
 
 [inputs.flake-utils]
 url = "github:numtide/flake-utils"
-
-[inputs.geohide-dns]
-url = "github:internet-helper/geohidedns"
-type = "fetch"
+group = "core"
 
 [inputs.hjem]
 url = "github:feel-co/hjem"
-follows = { nixpkgs = "nixpkgs" }
+group = "core"
 
 [inputs.hjem-rum]
 url = "github:snugnug/hjem-rum"
-follows = { hjem = "hjem", nixpkgs = "nixpkgs" }
+group = "core"
 
 [inputs.home-manager]
 url = "github:nix-community/home-manager"
-follows = { nixpkgs = "nixpkgs" }
+group = "core"
 
 [inputs.hytale-nix]
 url = "github:andreashgk/hytale-nix"
+group = "games"
 
 [inputs.import-tree]
 url = "github:denful/import-tree"
+group = "core"
 
 [inputs.massgravel]
 url = "github:massgravel/microsoft-activation-scripts"
 type = "fetch"
+group = "virtualization"
 
 [inputs.microvm-nix]
 url = "github:microvm-nix/microvm.nix"
-follows = { nixpkgs = "nixpkgs" }
+group = "virtualization"
 
 [inputs.nix-darwin]
 url = "github:nix-darwin/nix-darwin"
-follows = { nixpkgs = "nixpkgs" }
+group = "core"
 
 [inputs.nix-math]
 url = "github:xddxdd/nix-math"
-follows = { flake-parts = "flake-parts", nixpkgs = "nixpkgs" }
+group = "misc"
 
 [inputs.nix-minecraft]
 url = "github:hustlerone/nix-minecraft"
+group = "service"
 
 [inputs.nix-obsidian-extensions]
 url = "github:karaolidis/nix-obsidian-extensions"
-follows = { nixpkgs = "nixpkgs" }
+group = "media"
 
 [inputs.nix-secrets]
 url = "github:unnamed-systems/nix-secrets"
-follows = { nixpkgs = "nixpkgs" }
+group = "secrets"
 
 [inputs.nix-wrapper-modules]
 url = "github:nix-community/nix-wrapper-modules"
-follows = { nixpkgs = "nixpkgs" }
+group = "core"
 
 [inputs.nixcraft]
 url = "github:loystonpais/nixcraft"
-follows = { flake-parts = "flake-parts", nixpkgs = "nixpkgs" }
-
-[inputs.nixos-cli]
-url = "github:nix-community/nixos-cli"
-follows = { flake-parts = "flake-parts", nixpkgs = "nixpkgs" }
+group = "games"
 
 [inputs.nixos-hardware]
 url = "github:nixos/nixos-hardware"
-follows = { nixpkgs = "nixpkgs" }
+group = "core"
 
-[inputs.nixpkgs-easyeffects]
-url = "github:nixos/nixpkgs/nixos-25.05"
+[inputs.nixpkgs-multiverse]
+url = "github:fzakaria/nixpkgs-multiverse"
+group = "core"
 
 [inputs.nixpkgs-stable]
 url = "channel:nixos-26.05"
+group = "core"
 
 [inputs.nixpkgs-unstable]
 url = "channel:nixos-unstable"
+group = "core"
 
 [inputs.nur]
 url = "github:nix-community/nur"
-follows = { flake-parts = "flake-parts", nixpkgs = "nixpkgs" }
+group = "core"
 
 [inputs.pkgs-by-name]
 url = "github:drupol/pkgs-by-name-for-flake-parts"
+group = "core"
 
 [inputs.proxy-suite-flake]
 url = "github:fufsob/proxy-suite-flake"
-follows = { disko = "disko", nixpkgs = "nixpkgs" }
+group = "service"
 
 [inputs.qutebrowser-adblocks]
 url = "github:afreakk/greasemonkeyscripts"
 type = "fetch"
+group = "media"
 
 [inputs.qutebrowser-hdrezkaplus]
 url = "github:chebaku/hdrezkaplus/TEST"
 type = "fetch"
+group = "media"
 
 [inputs.remove-edge]
 url = "github:shadowwhisperer/remove-ms-edge"
 type = "fetch"
-
-[inputs.sopsnix]
-url = "github:mic92/sops-nix"
-follows = { nixpkgs = "nixpkgs" }
-
-[inputs.spectrum]
-url = "github:unazikx/spectrum"
-type = "fetch"
+group = "virtualization"
 
 [inputs.steam-config-nix]
 url = "github:different-name/steam-config-nix"
-follows = { flake-parts = "flake-parts", nixpkgs = "nixpkgs" }
+group = "games"
 
 [inputs.stylix]
 url = "github:nix-community/stylix"
-follows = { flake-parts = "flake-parts", nixpkgs = "nixpkgs" }
+group = "styles"
 
 [inputs.tinted-schemes]
 url = "github:tinted-theming/schemes"
 type = "fetch"
+group = "styles"
 
 [inputs.torrserver]
 url = "github:yourok/torrserver"
-follows = { nixpkgs = "nixpkgs" }
+group = "service"
 
 [inputs.umbriel]
 url = "github:noctalia-dev/umbriel/cachix"
+group = "desktop"
 
 [inputs.wayswitch]
 url = "github:wetoshkin/wayswitch"
 type = "fetch"
+group = "desktop"
 
 [inputs.winapps]
 url = "github:winapps-org/winapps"
-follows = { flake-utils = "flake-utils", nixpkgs = "nixpkgs" }
-
-[inputs.with-inputs]
-url = "github:unazikx/with-inputs"
+group = "virtualization"
 
 [inputs.xmcl]
 url = "github:x45iq/xmcl-nix"
-follows = { nixpkgs = "nixpkgs" }
+group = "games"

@@ -10,8 +10,7 @@
       type = "github";
       owner = "nix-community";
       repo = "stylix";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-parts.follows = "flake-parts";
+      group = "styles";
     };
 
     # https://tinted-theming.github.io/tinted-gallery
@@ -19,6 +18,7 @@
       type = "github";
       owner = "tinted-theming";
       repo = "schemes";
+      group = "styles";
       flake = false;
     };
     # keep-sorted end

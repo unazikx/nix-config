@@ -11,7 +11,7 @@
       type = "github";
       owner = "emmanuelrosa";
       repo = "erosanix";
-      inputs.nixpkgs.follows = "nixpkgs";
+      group = "games";
     };
     # keep-sorted end
   };

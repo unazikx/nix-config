@@ -1,12 +1,20 @@
 {
-  self,
   ...
 }:
 
 {
   zen.miscellaneous.nix.settings =
     let
-      settings = (import "${self}/flake.nix").nixConfig // {
+      settings = {
+        accept-flake-config = true;
+        warn-dirty = false;
+
+        extra-experimental-features = [
+          "flakes"
+          "nix-command"
+          "pipe-operators"
+        ];
+
         max-jobs = 16;
         cores = 0;
 

@@ -9,6 +9,7 @@
   #     type = "github";
   #     owner = "gmodena";
   #     repo = "nix-flatpak";
+  #     group = "media";
   #   };
   #   # keep-sorted end
   # };

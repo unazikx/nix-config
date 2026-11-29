@@ -10,14 +10,14 @@
   #     type = "github";
   #     owner = "jovian-experiments";
   #     repo = "jovian-nixos";
-  #     inputs.nixpkgs.follows = "nixpkgs";
+  #     group = "games";
   #   };
 
   #   steamix = {
   #     type = "github";
   #     owner = "arunoruto";
   #     repo = "steamix";
-  #     inputs.nixpkgs.follows = "nixpkgs";
+  #     group = "games";
   #   };
   #   # keep-sorted end
   # };

@@ -4,16 +4,16 @@
 }:
 
 {
-  flake-file.inputs = {
-    # keep-sorted start block=yes newline_separated=yes
-    sopsnix = {
-      type = "github";
-      owner = "mic92";
-      repo = "sops-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    # keep-sorted end
-  };
+  # flake-file.inputs = {
+  #   # keep-sorted start block=yes newline_separated=yes
+  #   sopsnix = {
+  #     type = "github";
+  #     owner = "mic92";
+  #     repo = "sops-nix";
+  #     group = "secrets";
+  #   };
+  #   # keep-sorted end
+  # };
 
   zen.secrets.sopsnix = {
     includes = [

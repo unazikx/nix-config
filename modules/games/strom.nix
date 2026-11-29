@@ -10,7 +10,7 @@
   #     type = "github";
   #     owner = "kraftwerk-gaming";
   #     repo = "strom";
-  #     inputs.nixpkgs.follows = "nixpkgs";
+  #     group = "games";
   #   };
   #   # keep-sorted end
   # };

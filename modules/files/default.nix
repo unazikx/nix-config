@@ -10,6 +10,7 @@
       type = "github";
       owner = "sini";
       repo = "files";
+      group = "core";
     };
     # keep-sorted end
   };

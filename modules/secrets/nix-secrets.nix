@@ -10,7 +10,7 @@
       type = "github";
       owner = "unnamed-systems";
       repo = "nix-secrets";
-      inputs.nixpkgs.follows = "nixpkgs";
+      group = "secrets";
     };
     # keep-sorted end
   };

@@ -10,7 +10,7 @@
       type = "github";
       owner = "nix-community";
       repo = "disko";
-      inputs.nixpkgs.follows = "nixpkgs";
+      group = "core";
     };
     # keep-sorted end
   };

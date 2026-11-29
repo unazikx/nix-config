@@ -9,7 +9,7 @@
   #     type = "github";
   #     owner = "manic-systems";
   #     repo = "ncro";
-  #     inputs.nixpkgs.follows = "nixpkgs";
+  #     group = "network";
   #   };
   #   # keep-sorted end
   # };

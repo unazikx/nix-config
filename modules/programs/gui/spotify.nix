@@ -9,7 +9,7 @@
   #     type = "github";
   #     owner = "gerg-l";
   #     repo = "spicetify-nix";
-  #     inputs.nixpkgs.follows = "nixpkgs";
+  #     group = "media";
   #   };
   #   # keep-sorted end
   # };

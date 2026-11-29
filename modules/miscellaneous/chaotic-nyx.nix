@@ -9,6 +9,7 @@
   #     type = "github";
   #     owner = "chaotic-cx";
   #     repo = "nyx";
+  #     group = "games";
   #   };
   #   # keep-sorted end
   # };

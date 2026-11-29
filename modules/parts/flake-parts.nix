@@ -10,9 +10,15 @@
       type = "github";
       owner = "hercules-ci";
       repo = "flake-parts";
-      inputs.nixpkgs-lib.follows = "nixpkgs";
+      group = "core";
     };
     # keep-sorted end
+  };
+
+  flake-file.tack = {
+    allFollow = {
+      flake-parts = "flake-parts";
+    };
   };
 
   imports = [

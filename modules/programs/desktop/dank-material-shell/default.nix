@@ -10,14 +10,14 @@
   #     type = "github";
   #     owner = "duxlabs-dev";
   #     repo = "dux-shell";
-  #     inputs.nixpkgs.follows = "nixpkgs";
+  #     group = "desktop";
   #   };
 
   #   dux-plugins = {
   #     type = "github";
   #     owner = "duxlabs-dev";
   #     repo = "dux-plugin-registry";
-  #     inputs.nixpkgs.follows = "nixpkgs";
+  #     group = "desktop";
   #   };
   #   # keep-sorted end
   # };

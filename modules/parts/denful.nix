@@ -15,19 +15,22 @@
       type = "github";
       owner = "denful";
       repo = "den";
+      group = "core";
     };
 
     import-tree = {
       type = "github";
       owner = "denful";
       repo = "import-tree";
+      group = "core";
     };
 
-    with-inputs = {
-      type = "github";
-      owner = "unazikx";
-      repo = "with-inputs";
-    };
+    # with-inputs = {
+    #   type = "github";
+    #   owner = "unazikx";
+    #   repo = "with-inputs";
+    #   group = "core";
+    # };
     # keep-sorted end
   };
 

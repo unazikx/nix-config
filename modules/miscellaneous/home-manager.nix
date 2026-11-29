@@ -11,9 +11,15 @@
       type = "github";
       owner = "nix-community";
       repo = "home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
+      group = "core";
     };
     # keep-sorted end
+  };
+
+  flake-file.tack = {
+    allFollow = {
+      home-manager = "home-manager";
+    };
   };
 
   zen.miscellaneous.home-manager = {

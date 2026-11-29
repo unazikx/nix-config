@@ -9,14 +9,15 @@
     # keep-sorted start block=yes newline_separated=yes
     flake-file = {
       type = "github";
-      owner = "unazikx";
+      owner = "mistyttm";
       repo = "flake-file";
+      ref = "tack-additions";
+      group = "core";
     };
     # keep-sorted end
   };
 
   imports = [
-    inputs.flake-file.flakeModules.flake
     inputs.flake-file.flakeModules.tack
   ];
 
@@ -74,10 +75,8 @@
         ...
       }:
       {
-        write-flake = config.flake-file.apps.write-flake pkgs;
-        write-lock = config.flake-file.apps.write-lock pkgs;
-
         write-tack = config.flake-file.apps.write-tack pkgs;
+        write-lock = config.flake-file.apps.write-lock pkgs;
       };
   };
 }

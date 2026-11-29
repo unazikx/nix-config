@@ -10,7 +10,7 @@
       type = "github";
       owner = "andreashgk";
       repo = "hytale-nix";
-      # inputs.nixpkgs.follows = "nixpkgs";
+      group = "games";
     };
     # keep-sorted end
   };

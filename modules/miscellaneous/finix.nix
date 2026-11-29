@@ -10,12 +10,14 @@
       type = "github";
       owner = "finix-community";
       repo = "finix";
+      group = "core";
     };
 
     finix-community = {
       type = "github";
       owner = "finix-community";
       repo = "community-modules";
+      group = "core";
     };
     # keep-sorted end
   };

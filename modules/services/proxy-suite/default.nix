@@ -9,8 +9,7 @@
       type = "github";
       owner = "fufsob";
       repo = "proxy-suite-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.disko.follows = "disko";
+      group = "service";
     };
     # keep-sorted end
   };

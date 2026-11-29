@@ -9,6 +9,7 @@
       type = "github";
       owner = "wetoshkin";
       repo = "wayswitch";
+      group = "desktop";
       flake = false; # yet
     };
     # keep-sorted end

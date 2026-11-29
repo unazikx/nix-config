@@ -10,6 +10,7 @@
       type = "github";
       owner = "afreakk";
       repo = "greasemonkeyscripts";
+      group = "media";
       flake = false;
     };
 
@@ -18,6 +19,7 @@
       owner = "chebaku";
       repo = "hdrezkaplus";
       ref = "TEST";
+      group = "media";
       flake = false;
     };
     # keep-sorted end

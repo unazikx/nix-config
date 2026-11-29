@@ -10,8 +10,7 @@
   #     type = "github";
   #     owner = "mangowm";
   #     repo = "mango";
-  #     inputs.nixpkgs.follows = "nixpkgs";
-  #     inputs.flake-parts.follows = "flake-parts";
+  #     group = "desktop";
   #   };
   #   # keep-sorted end
   # };

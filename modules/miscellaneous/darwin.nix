@@ -9,7 +9,7 @@
       type = "github";
       owner = "nix-darwin";
       repo = "nix-darwin";
-      inputs.nixpkgs.follows = "nixpkgs";
+      group = "core";
     };
     # keep-sorted end
   };

@@ -9,6 +9,7 @@
       type = "github";
       owner = "immalware";
       repo = "dns.malw.link";
+      group = "network";
       flake = false;
     };
     # keep-sorted end

@@ -10,6 +10,7 @@
       type = "github";
       owner = "yokoffing";
       repo = "betterfox";
+      group = "media";
       flake = false;
     };
     # keep-sorted end

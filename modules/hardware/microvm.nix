@@ -9,15 +9,15 @@
       type = "github";
       owner = "microvm-nix";
       repo = "microvm.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
+      group = "virtualization";
     };
 
-    spectrum = {
-      type = "github";
-      owner = "unazikx";
-      repo = "spectrum";
-      flake = false;
-    };
+    # spectrum = {
+    #   type = "github";
+    #   owner = "unazikx";
+    #   repo = "spectrum";
+    #   flake = false;
+    # };
     # keep-sorted end
   };
 }

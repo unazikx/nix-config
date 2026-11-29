@@ -9,8 +9,7 @@
   #     type = "gitlab";
   #     owner = "ntgn";
   #     repo = "helium-flake";
-  #     inputs.nixpkgs.follows = "nixpkgs";
-  #     inputs.flake-parts.follows = "flake-parts";
+  #     group = "media";
   #   };
   #   # keep-sorted end
   # };

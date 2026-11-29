@@ -12,6 +12,7 @@
       type = "github";
       owner = "drupol";
       repo = "pkgs-by-name-for-flake-parts";
+      group = "core";
     };
     # keep-sorted end
   };

@@ -9,7 +9,7 @@
   #     type = "github";
   #     owner = "fuwn";
   #     repo = "yae";
-  #     inputs.nixpkgs.follows = "nixpkgs";
+  #     group = "core";
   #   };
   #   # keep-sorted end
   # };

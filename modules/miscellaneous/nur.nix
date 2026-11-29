@@ -10,8 +10,7 @@
       type = "github";
       owner = "nix-community";
       repo = "nur";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-parts.follows = "flake-parts";
+      group = "core";
     };
     # keep-sorted end
   };

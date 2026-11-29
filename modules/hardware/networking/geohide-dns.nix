@@ -3,16 +3,17 @@
 }:
 
 {
-  flake-file.inputs = {
-    # keep-sorted start block=yes newline_separated=yes
-    geohide-dns = {
-      type = "github";
-      owner = "internet-helper";
-      repo = "geohidedns";
-      flake = false;
-    };
-    # keep-sorted end
-  };
+  # flake-file.inputs = {
+  #   # keep-sorted start block=yes newline_separated=yes
+  #   geohide-dns = {
+  #     type = "github";
+  #     owner = "internet-helper";
+  #     repo = "geohidedns";
+  #     group = "network";
+  #     flake = false;
+  #   };
+  #   # keep-sorted end
+  # };
 
   zen.hardware.networking.geohide-dns = {
     description = ''

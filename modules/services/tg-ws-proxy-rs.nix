@@ -12,7 +12,7 @@
   #     owner = "gerasti";
   #     repo = "tg-ws-proxy-pc";
   #     ref = "nix-flake";
-  #     inputs.nixpkgs.follows = "nixpkgs";
+  #     group = "service";
   #   };
   #   # keep-sorted end
   # };

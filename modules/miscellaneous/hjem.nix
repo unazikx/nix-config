@@ -9,15 +9,14 @@
       type = "github";
       owner = "feel-co";
       repo = "hjem";
-      inputs.nixpkgs.follows = "nixpkgs";
+      group = "core";
     };
 
     hjem-rum = {
       type = "github";
       owner = "snugnug";
       repo = "hjem-rum";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.hjem.follows = "hjem";
+      group = "core";
     };
     # keep-sorted end
   };

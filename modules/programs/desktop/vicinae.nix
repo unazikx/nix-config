@@ -9,7 +9,7 @@
   #     type = "github";
   #     owner = "vicinaehq";
   #     repo = "extensions";
-  #     inputs.nixpkgs.follows = "nixpkgs";
+  #     group = "desktop";
   #   };
   #   # keep-sorted end
   # };

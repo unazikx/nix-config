@@ -10,8 +10,7 @@
   #     type = "github";
   #     owner = "daaboulex";
   #     repo = "occt-nix";
-  #     inputs.nixpkgs.follows = "nixpkgs";
-  #     inputs.flake-parts.follows = "flake-parts";
+  #     group = "media";
   #   };
   #   # keep-sorted end
   # };

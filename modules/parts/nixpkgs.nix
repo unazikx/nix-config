@@ -9,10 +9,14 @@
     # keep-sorted start block=yes newline_separated=yes
     nixpkgs-stable = {
       url = "channel:nixos-26.05";
+      group = "core";
+      patches = [ ];
     };
 
     nixpkgs-unstable = {
       url = "channel:nixos-unstable";
+      group = "core";
+      patches = [ ];
     };
     # keep-sorted end
   };
@@ -20,16 +24,12 @@
   flake-file.tack = {
     allFollow = {
       nixpkgs = [
-        "nixpkgs"
-        "nixpkgs-stable"
+        "nixpkgs-lib"
         "nixpkgs-unstable"
       ];
-      flake-parts = "flake-parts";
-      home-manager = "home-manager";
-      nixpkgs-lib = "nixpkgs";
     };
 
-    shortcuts = {
+    shorturls = {
       channel = "https://channels.nixos.org/{path}/nixexprs.tar.xz";
     };
   };

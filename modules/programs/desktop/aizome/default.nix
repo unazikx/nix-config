@@ -10,6 +10,7 @@
   #     type = "github";
   #     owner = "bitemyapp";
   #     repo = "sekka";
+  #     group = "desktop";
   #     flake = false;
   #   };
   #   # keep-sorted end
