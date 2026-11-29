@@ -1,6 +1,6 @@
 --- a/proton  2026-04-01 19:25:30.685223296 +0200
 +++ b/proton  2026-04-01 19:25:30.706175835 +0200
-@@ -932,12 +932,12 @@
+@@ -1059,12 +1059,12 @@
                  # wine builtin dll
                  # make the destination an absolute symlink
                  contents = os.path.normpath(os.path.join(os.path.dirname(src), contents))

@@ -10,7 +10,7 @@
       type = "github";
       owner = "noctalia-dev";
       repo = "umbriel";
-      inputs.nixpkgs.follows = "nixpkgs";
+      ref = "cachix";
     };
     # keep-sorted end
   };
@@ -51,6 +51,7 @@
 
     nixos =
       {
+        inputs',
         lib,
         config,
         ...
@@ -61,6 +62,7 @@
       {
         programs.umbriel = {
           enable = true;
+          package = inputs'.umbriel.packages.default;
         };
 
         programs.uwsm = {

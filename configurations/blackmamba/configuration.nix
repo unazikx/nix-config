@@ -52,7 +52,6 @@
       zen.services.proxy-suite.zapret2
       zen.services.qbittorrent
       zen.services.tailscale
-      zen.services.tg-ws-proxy-rs
       zen.services.tlp
       zen.services.torrserver
       zen.styles.stylix

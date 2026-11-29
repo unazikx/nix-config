@@ -6,30 +6,32 @@
 
 {
   flake-file.inputs = {
-    nixpkgs.follows = "nixpkgs-unstable";
-
     # keep-sorted start block=yes newline_separated=yes
-    nixpkgs-master = {
-      type = "github";
-      owner = "nixos";
-      repo = "nixpkgs";
-      ref = "master";
-    };
-
     nixpkgs-stable = {
-      type = "github";
-      owner = "nixos";
-      repo = "nixpkgs";
-      ref = "nixos-26.05";
+      url = "channel:nixos-26.05";
     };
 
     nixpkgs-unstable = {
-      type = "github";
-      owner = "nixos";
-      repo = "nixpkgs";
-      ref = "nixos-unstable";
+      url = "channel:nixos-unstable";
     };
     # keep-sorted end
+  };
+
+  flake-file.tack = {
+    allFollow = {
+      nixpkgs = [
+        "nixpkgs"
+        "nixpkgs-stable"
+        "nixpkgs-unstable"
+      ];
+      flake-parts = "flake-parts";
+      home-manager = "home-manager";
+      nixpkgs-lib = "nixpkgs";
+    };
+
+    shortcuts = {
+      channel = "https://channels.nixos.org/{path}/nixexprs.tar.xz";
+    };
   };
 
   zen.flake-system.default = {

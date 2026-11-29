@@ -15,26 +15,19 @@ let
 in
 
 proton-ge-bin.overrideAttrs {
+  userSettings = {
+    PROTON_USE_WOW64 = toString 1;
+    COPYPREFIX = toString 1;
+    SteamDeck = toString 1;
+  };
+
   pname = "proton-ge-bin-patched";
 
-  dontUnpack = false;
-  installPhase = ''
-    runHook preInstall
-    echo "proton-ge-bin should not be installed into environments." > $out
-    mkdir $steamcompattool
-    cp -r . $steamcompattool/
-    runHook postInstall
-  '';
-
-  postInstall = ''
+  postFixup = ''
+    patch -d "$steamcompattool" -p1 < ${./decrease-prefix-size.patch}
     mv $steamcompattool/proton $steamcompattool/proton-real
-    cp ${dispatcher} $steamcompattool/proton
-    chmod +x $steamcompattool/proton
+    install -Dm775 ${dispatcher} $steamcompattool/proton
   '';
-
-  patches = [
-    ./decrease-prefix-size.patch
-  ];
 
   allowSubstitutes = false;
   preferLocalBuild = true;

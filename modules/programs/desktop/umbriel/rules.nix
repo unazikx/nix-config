@@ -14,10 +14,10 @@
           window_rule =
             {
               exact = [
-                # {
-                #   match.layout = "stacking";
-                #   title_bar = "on";
-                # }
+                {
+                  match.layout = "stacking";
+                  title_bar = "on";
+                }
                 {
                   match.is_focused = false;
                   opacity = 0.85;
@@ -62,13 +62,6 @@
                   };
                   default_focused = false;
                   default_pinned = true;
-                }
-                {
-                  match.app_id = "ski-chooser";
-                  default_floating_size = {
-                    width = 6;
-                    height = 7;
-                  };
                 }
               ];
 
