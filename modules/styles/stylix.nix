@@ -42,6 +42,7 @@
         stylix = {
           enable = true;
           overlays.enable = true;
+          enableReleaseChecks = false;
 
           images = (
             self'.legacyPackages.images.override {
@@ -85,6 +86,8 @@
             colors = colors.toList;
           };
         };
+
+        home.enableNixpkgsReleaseCheck = false;
 
         xdg.dataFile."fonts/nixos-system".source = pkgs.symlinkJoin {
           name = "all-nixos-fonts";
