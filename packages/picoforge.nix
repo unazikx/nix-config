@@ -8,7 +8,7 @@
 
 appimageTools.wrapAppImage (_final: {
   pname = "picoforge";
-  version = "picoforge-0.9.0-1-unstable-2026-11-29";
+  version = "0.9.0";
 
   src =
     {
@@ -47,13 +47,11 @@ appimageTools.wrapAppImage (_final: {
   extraInstallCommands =
     # bash
     ''
-      install -Dm444 ${_final.src}/in.suyogtandel.picoforge.desktop -t $out/share/applications
-      cp -r ${_final.src}/usr/share/icons $out/share
+      install -Dm444 ${_final.contents}/in.suyogtandel.picoforge.desktop -t $out/share/applications
+      cp -r ${_final.contents}/usr/share/icons $out/share
     '';
 
-  passthru.updateScript = nix-update-script {
-    extraArgs = [ "--version=branch" ];
-  };
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Open source commissioning tool for Pico FIDO security keys";

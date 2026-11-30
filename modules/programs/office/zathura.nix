@@ -19,7 +19,7 @@
       }:
       let
         cfg = config.programs.zathura;
-        zaread = self'.packages.zaread-wrapped;
+        zaread = self'.packages.zaread;
       in
       {
         home.packages = zaread |> lib.singleton;

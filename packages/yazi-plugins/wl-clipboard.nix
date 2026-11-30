@@ -1,19 +1,19 @@
 {
   fetchFromGitHub,
   nix-update-script,
-  yaziPlugins,
+  yazi-plugins,
   lib,
 }:
 
-yaziPlugins.mkYaziPlugin {
+yazi-plugins.builder {
   pname = "wl-clipboard.yazi";
-  version = "git";
+  version = "0-unstable-2026-05-24";
 
   src = fetchFromGitHub {
-    owner = "alterkeyy";
+    owner = "joels-claude-bot";
     repo = "wl-clipboard.yazi";
-    rev = "a22bb04181c4e391a9f474dbba4a866888c73974";
-    hash = "sha256-v7SDA85NAQ6jhB6CELrlXyzi4X+zMgBSdu+Zb7s4DCI=";
+    rev = "5b2f3dd261b585c4c1fbf18bcf141b989b9a099e";
+    hash = "sha256-q+lFRkXIzlVsy5c03fscifcfKKko4DuLE1bTpKDL0Qo=";
   };
 
   passthru.updateScript = nix-update-script {

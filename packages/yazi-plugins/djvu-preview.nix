@@ -1,13 +1,13 @@
 {
   fetchFromGitHub,
   nix-update-script,
-  yaziPlugins,
+  yazi-plugins,
   lib,
 }:
 
-yaziPlugins.mkYaziPlugin {
+yazi-plugins.builder {
   pname = "djvu-view.yazi";
-  version = "git";
+  version = "0-unstable-2026-01-22";
 
   src = fetchFromGitHub {
     owner = "Shallow-Seek";

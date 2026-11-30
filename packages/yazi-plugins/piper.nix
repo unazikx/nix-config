@@ -1,18 +1,18 @@
 {
   fetchFromGitHub,
   nix-update-script,
-  yaziPlugins,
+  yazi-plugins,
   lib,
 }:
 
-yaziPlugins.mkYaziPlugin (_final: {
+yazi-plugins.builder {
   pname = "piper.yazi";
-  version = "1.1.1";
+  version = "1.1.1-unstable-2026-08-16";
 
   src = fetchFromGitHub {
     owner = "alberti42";
     repo = "faster-piper.yazi";
-    rev = "488170b15f2415936ff3529d578a2d0c0d4837ba";
+    rev = "bb90261ce3952762b0de2d5720ea176615c1bbd9";
     hash = "sha256-a7/KTIoIU9idxhYmYFsp6/ezmiBK/mEYfEz9zqZZiEU=";
   };
 
@@ -25,4 +25,4 @@ yaziPlugins.mkYaziPlugin (_final: {
     homepage = "https://github.com/alberti42/faster-piper.yazi";
     license = lib.licenses.mit;
   };
-})
+}

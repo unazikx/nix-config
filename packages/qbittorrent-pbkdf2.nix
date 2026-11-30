@@ -5,8 +5,7 @@
 }:
 
 python3Packages.buildPythonApplication {
-  pname = "qbittorrent-pbkdf2";
-  version = "git";
+  name = "qbittorrent-pbkdf2";
 
   src = fetchurl {
     url = "https://gist.githubusercontent.com/unazikx/b15a46944c43434fa1da828d19a15270/raw/b461e6a109f58709d84ab085a024d1ebba8fbca5/generator.py";

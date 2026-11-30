@@ -1,13 +1,13 @@
 {
   fetchFromGitHub,
   nix-update-script,
-  yaziPlugins,
+  yazi-plugins,
   lib,
 }:
 
-yaziPlugins.mkYaziPlugin {
+yazi-plugins.builder {
   pname = "cba-preview.yazi";
-  version = "0.3.3";
+  version = "0.3.3-unstable-2025-08-06";
 
   src = fetchFromGitHub {
     owner = "navysky12";

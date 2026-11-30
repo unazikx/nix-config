@@ -1,13 +1,13 @@
 {
   fetchFromGitHub,
   nix-update-script,
-  yaziPlugins,
+  yazi-plugins,
   lib,
 }:
 
-yaziPlugins.mkYaziPlugin {
+yazi-plugins.builder {
   pname = "yatline.yazi";
-  version = "0.5.1";
+  version = "0.5.1-unstable-2026-10-06";
 
   src = fetchFromGitHub {
     owner = "imsi32";

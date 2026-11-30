@@ -5,8 +5,7 @@
 }:
 
 python312Packages.buildPythonApplication {
-  pname = "hasher";
-  version = "git";
+  name = "hasher";
 
   src = writeTextFile {
     name = "hasher-raw";

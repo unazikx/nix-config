@@ -1,19 +1,19 @@
 {
   fetchFromGitHub,
   nix-update-script,
-  yaziPlugins,
+  yazi-plugins,
   lib,
 }:
 
-yaziPlugins.mkYaziPlugin {
+yazi-plugins.builder {
   pname = "torrent-preview.yazi";
-  version = "git";
+  version = "0-unstable-2026-08-19";
 
   src = fetchFromGitHub {
     owner = "kirasok";
     repo = "torrent-preview.yazi";
-    rev = "f46528243c458de3ffce38c44607d5a0cde67559";
-    hash = "sha256-VhJvNRKHxVla4v2JJeSnP0MOMBFSm4k7gfqjrHOMVlo=";
+    rev = "d745df633a4a52f9621eeab46e74a54e8c056a56";
+    hash = "sha256-nC8mIGB4wQftDMRXKprvF4SThNdvueCLQ8REiPs8HUY=";
   };
 
   passthru.updateScript = nix-update-script {

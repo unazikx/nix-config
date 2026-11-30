@@ -49,11 +49,11 @@ appimageTools.wrapAppImage (_final: {
   extraInstallCommands =
     # bash
     ''
-      install -Dm444 ${_final.src}/app.heronite.Heronite.desktop -t $out/share/applications
+      install -Dm444 ${_final.contents}/app.heronite.Heronite.desktop -t $out/share/applications
       substituteInPlace $out/share/applications/app.heronite.Heronite.desktop \
         --replace-fail 'Exec=heronite-rs' 'Exec=heronite'
 
-      cp -r ${_final.src}/usr/share/icons $out/share
+      cp -r ${_final.contents}/usr/share/icons $out/share
     '';
 
   passthru.updateScript = nix-update-script { };

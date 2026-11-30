@@ -101,6 +101,10 @@ group = "virtualization"
 url = "github:microvm-nix/microvm.nix"
 group = "virtualization"
 
+[inputs.nix-cursors]
+url = "github:lilleaila/nix-cursors"
+group = "styles"
+
 [inputs.nix-darwin]
 url = "github:nix-darwin/nix-darwin"
 group = "core"
