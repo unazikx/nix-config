@@ -53,11 +53,11 @@ in
 
 stdenv.mkDerivation (_final: {
   pname = "ski";
-  version = "0.7.1";
+  version = "0.7.3";
 
   src = fetchurl {
     url = "https://github.com/ilyamiro/Ski/releases/download/v${_final.version}/ski-${_final.version}-x86_64-linux.tar.gz";
-    sha256 = "sha256-US0XTqSeUcf7rHmzFbOpiz1Z7EGuGNN6/kAu4NJpXHs=";
+    sha256 = "sha256-J+raViqFYOH/2EvThInYUMoG/QFNOWuVq+jKY+0DOgc=";
   };
 
   sourceRoot = "usr";

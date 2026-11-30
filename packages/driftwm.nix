@@ -24,16 +24,16 @@
 
 rustPlatform.buildRustPackage (_final: {
   pname = "driftwm";
-  version = "0.21.0";
+  version = "0.21.1";
 
   src = fetchFromGitHub {
     owner = "malbiruk";
     repo = "driftwm";
     tag = "v${_final.version}";
-    hash = "sha256-/3+YoKyj3lhdD0RPH08UdtyYl5mTODqZ06phqmxw5WY=";
+    hash = "sha256-QuRKOr1yg/QcE6QMimpchqVcSr26CJCeeKv5YYwhvZ4=";
   };
 
-  cargoHash = "sha256-hFu0TgDABUbIeO6j4KfVCrzOcK7IsV0V1/xK2AvDc8Q=";
+  cargoHash = "sha256-Wgvch3PrnbZKxlsHVzUruzdsCBn7rzcN2yDmr2DkANo=";
 
   nativeBuildInputs = [
     pkg-config

@@ -5,7 +5,7 @@
 }:
 
 rbw.overrideAttrs (_final: {
-  version = "git";
+  version = "1.15.0";
 
   src = fetchFromGitHub {
     owner = "rylos";

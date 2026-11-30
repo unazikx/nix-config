@@ -6,11 +6,11 @@
 
 stdenv.mkDerivation (_final: {
   pname = "terra-firma-greg";
-  version = "0.13.18";
+  version = "0.13.19";
 
   src = fetchzip {
     url = "https://github.com/TerraFirmaGreg-Team/Modpack-Modern/releases/download/${_final.version}/TerraFirmaGreg-Modern-${_final.version}-serverpack.zip";
-    sha256 = "sha256-YJYpeKFgzePfbNEVMC2mhhn2d3UIwzW5ADOEpIp3/PA=";
+    sha256 = "sha256-BHIT/AOmcoBlw/YTNP5olteQaCyIpbM5e4Dn/MHzH1k=";
     stripRoot = false;
   };
 

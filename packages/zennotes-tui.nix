@@ -6,13 +6,13 @@
 
 buildGoModule (_final: {
   pname = "zennotes-tui";
-  version = "0.17.1";
+  version = "0.20.0";
 
   src = fetchFromGitHub {
     owner = "zennotes";
     repo = "tui";
     tag = "v${_final.version}";
-    hash = "sha256-PscDWiku6iO+UXGZDWFmyf+0ieU86GZfyGgK/RMCdFU=";
+    hash = "sha256-FU0MlgMdWH4jL+yEuMGXIT3j89LvPinNn4654YfM9+E=";
   };
 
   vendorHash = "sha256-sGHO+48ghb14bx0R8aT1lrYuG85h2MP7ZtIhwL/tzfY=";

@@ -6,7 +6,7 @@
 
 python3Packages.buildPythonApplication (_final: {
   pname = "uvicorn";
-  version = "0.54.0";
+  version = "0.55.0";
   pyproject = true;
 
   src = fetchPypi {
@@ -14,7 +14,7 @@ python3Packages.buildPythonApplication (_final: {
       pname
       version
       ;
-    hash = "sha256-ouM8v6oDBvjmsME+DLidfXoto+YrkMZuGMM9mAeyhiA=";
+    hash = "sha256-tlrl8PMM3LwmoQS5PX0Zcjql9G/sORWmwkfVeVRJMxw=";
   };
 
   build-system = [

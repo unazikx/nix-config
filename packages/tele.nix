@@ -6,16 +6,16 @@
 
 buildGoModule (_final: {
   pname = "tele";
-  version = "2.1.3";
+  version = "2.1.4";
 
   src = fetchFromGitHub {
     owner = "sorokin-vladimir";
     repo = "tele";
     tag = "v${_final.version}";
-    hash = "sha256-gt5RiIL3c4UVNGZv9lKIQjKsTRlG999RzaTahkTmZCY=";
+    hash = "sha256-pKQGAEuBZrYlb4Q3XJoS7OwvhuVs84cgDKxj8mW+nuo=";
   };
 
-  vendorHash = "sha256-LlqzasfGBLoE36Jl7EygkL/0zzeTUJsEM3FB07jqtW8=";
+  vendorHash = "sha256-qS5ble9z/Xur76+kq2nl1S9vH0rahVMUaN6w39Jesps=";
 
   subPackages = [ "cmd/tele" ];
 

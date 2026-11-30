@@ -12,16 +12,16 @@
 
 rustPlatform.buildRustPackage (_final: {
   pname = "aurelia";
-  version = "0.2.5";
+  version = "0.4.0";
 
   src = fetchFromGitHub {
     owner = "Drackrath";
     repo = "Aurelia";
     tag = "v${_final.version}";
-    hash = "sha256-52yt+5kJiXB81sJsYw2hrZy1esvIQDaPgCk3uoiLv0c=";
+    hash = "sha256-foIHeitm6EuQh/4z6KqlntS8Um0SfHdQ0s6S2XaXm34=";
   };
 
-  cargoHash = "sha256-cWq4dOkepOUQ54fCOxxVuzXUhmqWf3IWashuJowAbNA=";
+  cargoHash = "sha256-qlHF1Qvi99/xkFqmM88nKkQuDWkjcj7NVeuk0Cnc8+M=";
 
   nativeBuildInputs = [
     cmake

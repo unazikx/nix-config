@@ -6,7 +6,7 @@
 
 stdenv.mkDerivation {
   pname = "protonhax";
-  version = "git";
+  version = "1.0.5";
 
   src = fetchFromGitHub {
     owner = "jcnils";
