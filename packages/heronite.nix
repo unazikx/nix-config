@@ -1,6 +1,8 @@
 {
   appimageTools,
   fetchurl,
+  nix-update-script,
+  stdenv,
   lib,
 
   withGOG ? true,
@@ -9,18 +11,23 @@
 
 appimageTools.wrapAppImage (_final: {
   pname = "heronite";
-  version = "1.7.0";
+  version = "2.0.0";
 
-  src = appimageTools.extract {
+  src =
+    {
+      x86_64-linux = fetchurl {
+        url = "https://github.com/RafaelGoulartB/Heronite/releases/download/v${_final.version}/Heronite-x86_64.AppImage";
+        hash = "sha256-Xv5aB1VCDAaqkGLqRnaaB18yGEnUKBVDsXmJfz1zM30=";
+      };
+    }
+    .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+
+  contents = appimageTools.extract {
     inherit (_final)
       pname
       version
+      src
       ;
-
-    src = fetchurl {
-      url = "https://github.com/RafaelGoulartB/Heronite/releases/download/v${_final.version}/Heronite-x86_64.AppImage";
-      hash = "sha256-3wOBR33Wx/g2cff92JKZF6lDLC6qDG/o/B/cGziv4Vc=";
-    };
   };
 
   extraPkgs =
@@ -48,6 +55,8 @@ appimageTools.wrapAppImage (_final: {
 
       cp -r ${_final.src}/usr/share/icons $out/share
     '';
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Beautiful game launcher for Linux";

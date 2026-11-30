@@ -27,6 +27,8 @@ writeShellApplication {
   '';
 
   derivationArgs = {
+    passthru.skipUpdate = true;
+
     allowSubstitutes = false;
     preferLocalBuild = true;
   };

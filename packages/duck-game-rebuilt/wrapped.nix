@@ -1,9 +1,7 @@
 {
   buildFHSEnv,
-  makeDesktopItem,
-  mono,
-  SDL2,
   duck-game-rebuilt,
+  makeDesktopItem,
   lib,
 }:
 
@@ -15,8 +13,10 @@ buildFHSEnv (_final: {
     ;
 
   targetPkgs = _pkgs: [
-    mono
-    SDL2
+    _pkgs.mono
+    _pkgs.sdl3
+    _pkgs.fna3d
+    _pkgs.libGL
   ];
 
   runScript = "${duck-game-rebuilt.unwrapped}/bin/DuckGame.sh -norebuiltupdates";
@@ -40,6 +40,8 @@ buildFHSEnv (_final: {
     desktopName = "Duck Game Rebuilt";
     icon = "DuckGame";
   };
+
+  passthru.skipUpdate = true;
 
   allowSubstitutes = false;
   preferLocalBuild = true;

@@ -1,8 +1,8 @@
 {
-  proton-ge-bin,
-  writeShellScript,
   gamemode,
   mangohud,
+  proton-ge-bin,
+  writeShellScript,
   lib,
 }:
 
@@ -28,6 +28,8 @@ proton-ge-bin.overrideAttrs {
     mv $steamcompattool/proton $steamcompattool/proton-real
     install -Dm775 ${dispatcher} $steamcompattool/proton
   '';
+
+  passthru.skipUpdate = true;
 
   allowSubstitutes = false;
   preferLocalBuild = true;

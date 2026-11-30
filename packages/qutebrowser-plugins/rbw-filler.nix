@@ -1,6 +1,6 @@
 {
-  writeTextFile,
   python312Packages,
+  writeTextFile,
   lib,
 }:
 
@@ -146,6 +146,8 @@ python312Packages.buildPythonApplication {
   installPhase = ''
     install -Dm755 $src $out/bin/rbw-filler
   '';
+
+  passthru.skipUpdate = true;
 
   allowSubstitutes = false;
   preferLocalBuild = true;

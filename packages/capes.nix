@@ -2,12 +2,13 @@
   buildGoModule,
   fetchFromGitHub,
   imagemagick,
+  nix-update-script,
   lib,
 }:
 
 buildGoModule (_final: {
   pname = "capes";
-  version = "1.0.0";
+  version = "awesome-unstable-2025-10-10";
 
   src = fetchFromGitHub {
     owner = "dorochadev";
@@ -26,6 +27,10 @@ buildGoModule (_final: {
     "-s"
     "-w"
   ];
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [ "--version=branch" ];
+  };
 
   meta = {
     description = "Display Minecraft capes and player heads";

@@ -1,5 +1,4 @@
 {
-  rustPlatform,
   fetchFromGitHub,
   libdisplay-info,
   libdisplay-info_0_3,
@@ -13,8 +12,10 @@
   libxi,
   libxkbcommon,
   libxrandr,
+  nix-update-script,
   pixman,
   pkg-config,
+  rustPlatform,
   seatd,
   systemd,
   wayland,
@@ -88,6 +89,8 @@ rustPlatform.buildRustPackage (_final: {
 
     substituteInPlace $out/lib/systemd/user/driftwm.service --replace-fail "ExecStart=driftwm" "ExecStart=$out/bin/driftwm"
   '';
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "A trackpad-first infinite canvas Wayland compositor";

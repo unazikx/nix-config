@@ -20,6 +20,8 @@ python3Packages.buildPythonApplication {
     install -Dm755 $src $out/bin/qbittorrent-pbkdf2-generator
   '';
 
+  passthru.skipUpdate = true;
+
   allowSubstitutes = false;
   preferLocalBuild = true;
 

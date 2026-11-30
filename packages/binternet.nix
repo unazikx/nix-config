@@ -1,24 +1,29 @@
 {
-  stdenv,
   fetchFromGitHub,
+  nix-update-script,
+  stdenv,
   lib,
 }:
 
 stdenv.mkDerivation {
   pname = "binternet";
-  version = "git";
+  version = "0-unstable-2026-11-27";
 
   src = fetchFromGitHub {
     owner = "Ahwxorg";
     repo = "Binternet";
-    rev = "c3a3ce76bf12b8dfabebaa14f33e46181ac199d3";
-    hash = "sha256-+uiORW9TDW/rlalzCqzq7VW6s/xJ2KPoG8ojF7ZWPm8=";
+    rev = "df0fb2adba0de24f9e1961613733e54a1e26f9e2";
+    hash = "sha256-iLKhhpDJ/vmPufEGzNcP2UY1a+iwokPuomN0m6Q8Xfw=";
   };
 
   installPhase = ''
     mkdir $out
     cp -r * $out
   '';
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [ "--version=branch" ];
+  };
 
   meta = {
     description = "A custom Pinterest frontend, made in PHP";

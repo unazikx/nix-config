@@ -1,6 +1,5 @@
 {
   writeShellApplication,
-  jq,
   nix,
   nix-update,
   system,
@@ -11,27 +10,33 @@ writeShellApplication {
   name = "update-packages";
 
   runtimeInputs = [
-    jq
     nix
     nix-update
   ];
 
   text = ''
-    # list all packages
     mapfile -t packages < <(
-      nix eval --json ".#packages.${system}" \
-        --apply 'ps: builtins.attrNames ps' |
-        jq -r '.[]'
+      nix eval --raw ".#packages.${system}" --apply '
+        ps:
+          builtins.concatStringsSep "\n" (
+            builtins.filter (
+              name:
+              let
+                pkg = builtins.getAttr name ps;
+              in
+              builtins.isAttrs pkg
+              && (pkg ? version)
+              && !(pkg.passthru.skipUpdate or false)
+            ) (builtins.attrNames ps)
+          )
+      '
     )
 
-    # update every sibgle package
     for pkg in "''${packages[@]}"; do
-      nix eval \
-        ".#packages.${system}.$pkg.version" > /dev/null 2>&1 || continue
-
+      [[ -n "$pkg" ]] || continue
       echo "==> updating $pkg"
 
-      if nix-update --quiet --flake "$pkg" > /dev/null 2>&1; then
+      if nix-update --quiet --flake --use-update-script "$pkg" "$@" > /dev/null 2>&1; then
         echo "    !!! success"
       else
         echo "    !!! failed"
@@ -40,6 +45,8 @@ writeShellApplication {
   '';
 
   derivationArgs = {
+    passthru.skipUpdate = true;
+
     allowSubstitutes = false;
     preferLocalBuild = true;
   };

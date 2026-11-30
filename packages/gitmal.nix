@@ -1,6 +1,7 @@
 {
   buildGoModule,
   fetchFromGitHub,
+  nix-update-script,
   lib,
 }:
 
@@ -21,6 +22,8 @@ buildGoModule (_final: {
     "-s"
     "-w"
   ];
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Static page generator for Git repositories";

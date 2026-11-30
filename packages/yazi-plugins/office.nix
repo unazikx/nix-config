@@ -1,6 +1,7 @@
 {
-  yaziPlugins,
   fetchFromGitHub,
+  nix-update-script,
+  yaziPlugins,
   lib,
 }:
 
@@ -13,6 +14,10 @@ yaziPlugins.mkYaziPlugin {
     repo = "office.yazi";
     rev = "a5db2324cfd09e4ad48a4ac9ee5ea263557f84d6";
     hash = "sha256-x8DXFLS+G6BLQRDJW6pfUCVb81b1IX6LNNii2B8V4bM=";
+  };
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [ "--version=branch" ];
   };
 
   meta = {

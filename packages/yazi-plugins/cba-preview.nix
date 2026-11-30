@@ -1,6 +1,7 @@
 {
-  yaziPlugins,
   fetchFromGitHub,
+  nix-update-script,
+  yaziPlugins,
   lib,
 }:
 
@@ -13,6 +14,10 @@ yaziPlugins.mkYaziPlugin {
     repo = "comicthumb.yazi";
     rev = "fa398e831cab751223084a8dbaac21901b7c165f";
     hash = "sha256-FFPWdQxpyMyvIBJ8nR4v8EP56LDlatzxySCUwVwvGx8=";
+  };
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [ "--version=branch" ];
   };
 
   meta = {

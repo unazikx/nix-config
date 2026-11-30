@@ -1,21 +1,22 @@
 {
-  stdenv,
   fetchFromGitea,
-  pkg-config,
   lua,
+  nix-update-script,
+  pkg-config,
+  stdenv,
   lib,
 }:
 
 stdenv.mkDerivation (_final: {
   pname = "fetchit";
-  version = "git";
+  version = "0-unstable-2026-08-12";
 
   src = fetchFromGitea {
     domain = "codeberg.org";
     owner = "nzuum";
     repo = "fetchit";
-    rev = "25fd005f39087ba6b41bdf897b0ca4063dfb4def";
-    hash = "sha256-0+OjyIHQ+gf/d11ZPLYjpV4qqBzZU/WfEfnmamZ9jYU=";
+    rev = "da3f5cf58fb2807cf3ae2f2cf4cd65c18e685bd7";
+    hash = "sha256-gT+zfJjFxgZcXlCR3crD4QuZlrb5Z9psvdUtAYUTHEo=";
   };
 
   nativeBuildInputs = [
@@ -26,6 +27,10 @@ stdenv.mkDerivation (_final: {
   installFlags = [
     "PREFIX=$(out)"
   ];
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [ "--version=branch" ];
+  };
 
   meta = {
     description = "Simple system fetcher";

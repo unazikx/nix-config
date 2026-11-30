@@ -1,23 +1,28 @@
 {
-  stdenv,
   fetchFromGitHub,
+  nix-update-script,
+  stdenv,
 }:
 
 stdenv.mkDerivation {
   pname = "segoe-ui";
-  version = "git";
+  version = "0-unstable-2024-05-16";
 
   src = fetchFromGitHub {
     owner = "mrbvrz";
     repo = "segoe-ui-linux";
-    rev = "73b3a40c6c433d3b8149d945d4c441d4497d5f79";
-    hash = "sha256-EwsoX6Rz1uaysCIxL11AHTKb2hfwKi/hNIKgG4MzR5o=";
+    rev = "a89213b7136da6dd5c3638db1f2c6e814c40fa84";
+    hash = "sha256-0KXfNu/J1/OUnj0jeQDnYgTdeAIHcV+M+vCPie6AZcU=";
   };
 
   installPhase = ''
     mkdir -p $out/share/fonts/truetype
     install -m644 $src/font/*.ttf $out/share/fonts/truetype/
   '';
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [ "--version=branch" ];
+  };
 
   allowSubstitutes = false;
   preferLocalBuild = true;

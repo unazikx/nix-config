@@ -6,6 +6,13 @@
 {
   flake-file.inputs = {
     # keep-sorted start block=yes newline_separated=yes
+    nix-cursors = {
+      type = "github";
+      owner = "lilleaila";
+      repo = "nix-cursors";
+      group = "styles";
+    };
+
     stylix = {
       type = "github";
       owner = "nix-community";

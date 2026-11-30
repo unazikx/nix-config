@@ -14,8 +14,6 @@ python312Packages.buildPythonApplication {
     text =
       # python
       ''
-        #!/usr/bin/env python
-
         import sys
         import hashlib
         import base64
@@ -56,6 +54,8 @@ python312Packages.buildPythonApplication {
   installPhase = ''
     install -Dm755 $src $out/bin/hasher
   '';
+
+  passthru.skipUpdate = true;
 
   allowSubstitutes = false;
   preferLocalBuild = true;

@@ -1,9 +1,10 @@
 {
   buildGoModule,
   fetchFromGitHub,
-  makeWrapper,
   ffmpeg,
+  makeWrapper,
   mpv,
+  nix-update-script,
   yt-dlp,
   lib,
 }:
@@ -37,6 +38,8 @@ buildGoModule (_final: {
         ]
       }
   '';
+
+  passthru.updateScript = nix-update-script { };
 
   meta = with lib; {
     description = "a beautiful TUI YouTube Downloader";

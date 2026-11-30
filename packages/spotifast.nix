@@ -1,23 +1,35 @@
 {
   appimageTools,
   fetchurl,
+  nix-update-script,
+  stdenv,
   lib,
 }:
 
 appimageTools.wrapAppImage (_final: {
   pname = "spotifast";
-  version = "0.17.0";
+  version = "0.17.3";
 
-  src = appimageTools.extract {
+  src =
+    {
+      x86_64-linux = fetchurl {
+        url = "https://github.com/crmne/spotifast/releases/download/v${_final.version}/spotifast-${_final.version}-x86_64.AppImage";
+        sha256 = "sha256-pd8/UyyBBfuRzML07zqbsVWLh2yrFar9eQ43gzaf5Ds=";
+      };
+
+      aarch64-linux = fetchurl {
+        url = "https://github.com/crmne/spotifast/releases/download/v${_final.version}/spotifast-${_final.version}-aarch64.AppImage";
+        hash = "sha256-XxJIk5EwXHrPC0rWqTCTsLNE4AS2cfVwq40Ij9rQLlE=";
+      };
+    }
+    .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+
+  contents = appimageTools.extract {
     inherit (_final)
       pname
       version
+      src
       ;
-
-    src = fetchurl {
-      url = "https://github.com/crmne/spotifast/releases/download/v${_final.version}/spotifast-${_final.version}-x86_64.AppImage";
-      sha256 = "sha256-T5ZgHaUHiKo3UpA4JLFamJNr5J73DDpRmoLmgqdf5G4=";
-    };
   };
 
   extraPkgs = _pkgs: [
@@ -37,6 +49,8 @@ appimageTools.wrapAppImage (_final: {
       install -Dm444 ${_final.src}/spotifast.desktop -t $out/share/applications
       install -Dm444 ${_final.src}/spotifast.svg -t $out/share/icons
     '';
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Fast native Spotify client with local playback and Spotify Connect";

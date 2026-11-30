@@ -1,6 +1,7 @@
 {
-  suwayomi-server,
   fetchurl,
+  nix-update-script,
+  suwayomi-server,
   temurin-jre-bin-21,
 }:
 
@@ -15,5 +16,7 @@
         url = "https://github.com/Suwayomi/Suwayomi-Server/releases/download/v${_final.version}/Suwayomi-Server-v${_final.version}.jar";
         hash = "sha256-3QXVI8x4W3rPkMn+rAvITFPV+zr1qyozZTZG4gduUhc=";
       };
+
+      passthru.updateScript = nix-update-script { };
     }
   )

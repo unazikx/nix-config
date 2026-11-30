@@ -1,6 +1,7 @@
 {
-  stdenv,
   fetchurl,
+  nix-update-script,
+  stdenv,
   unzip,
   lib,
 }:
@@ -30,6 +31,8 @@ stdenv.mkDerivation (_final: {
   installPhase = ''
     chmod +x $out/bin/DuckGame.sh
   '';
+
+  passthru.updateScript = nix-update-script { };
 
   allowSubstitutes = false;
   preferLocalBuild = true;

@@ -1,23 +1,26 @@
 {
-  stdenv,
   fetchFromGitHub,
+  nix-update-script,
+  stdenv,
   lib,
 }:
 
-stdenv.mkDerivation {
+stdenv.mkDerivation (_final: {
   pname = "protonhax";
   version = "1.0.5";
 
   src = fetchFromGitHub {
     owner = "jcnils";
     repo = "protonhax";
-    rev = "922a7bbade5a93232b3152cc20a7d8422db09c31";
-    hash = "sha256-P6DVRz8YUF4JY2tiEVZx16FtK4i/rirRdKKZBslbJxU=";
+    tag = _final.version;
+    hash = "sha256-5G4MCWuaF/adSc9kpW/4oDWFFRpviTKMXYAuT2sFf9w=";
   };
 
   installPhase = ''
     install -Dm755 protonhax $out/bin/protonhax
   '';
+
+  passthru.updateScript = nix-update-script { };
 
   allowSubstitutes = false;
   preferLocalBuild = true;
@@ -28,4 +31,4 @@ stdenv.mkDerivation {
     license = lib.licenses.bsd3ClauseTso;
     mainProgram = "protonhax";
   };
-}
+})

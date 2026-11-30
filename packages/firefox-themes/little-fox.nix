@@ -496,6 +496,8 @@ writeTextFile {
       }
     '';
 
+  passthru.skipUpdate = true;
+
   meta = {
     description = "Minimalistic, mouse-centered CSS theme for Firefox";
     homepage = "https://github.com/biglavis/LittleFox";

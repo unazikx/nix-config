@@ -1,6 +1,7 @@
 {
-  yaziPlugins,
   fetchFromGitHub,
+  nix-update-script,
+  yaziPlugins,
   lib,
 }:
 
@@ -13,6 +14,10 @@ yaziPlugins.mkYaziPlugin {
     repo = "wl-clipboard.yazi";
     rev = "a22bb04181c4e391a9f474dbba4a866888c73974";
     hash = "sha256-v7SDA85NAQ6jhB6CELrlXyzi4X+zMgBSdu+Zb7s4DCI=";
+  };
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [ "--version=branch" ];
   };
 
   meta = {

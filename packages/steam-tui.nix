@@ -1,7 +1,8 @@
 {
-  stdenv,
-  fetchzip,
   autoPatchelfHook,
+  fetchzip,
+  nix-update-script,
+  stdenv,
   lib,
 }:
 
@@ -31,6 +32,8 @@ stdenv.mkDerivation (_final: {
     cp -r * $out
     runHook postInstall
   '';
+
+  passthru.updateScript = nix-update-script { };
 
   allowSubstitutes = false;
   preferLocalBuild = true;

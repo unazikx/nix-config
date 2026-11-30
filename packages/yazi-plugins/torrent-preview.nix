@@ -1,6 +1,7 @@
 {
-  yaziPlugins,
   fetchFromGitHub,
+  nix-update-script,
+  yaziPlugins,
   lib,
 }:
 
@@ -13,6 +14,10 @@ yaziPlugins.mkYaziPlugin {
     repo = "torrent-preview.yazi";
     rev = "f46528243c458de3ffce38c44607d5a0cde67559";
     hash = "sha256-VhJvNRKHxVla4v2JJeSnP0MOMBFSm4k7gfqjrHOMVlo=";
+  };
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [ "--version=branch" ];
   };
 
   meta = {

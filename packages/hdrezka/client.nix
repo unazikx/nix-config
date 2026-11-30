@@ -1,9 +1,9 @@
 {
-  python3Packages,
   fetchurl,
   fzf,
   hdrezka,
   mpv,
+  python3Packages,
   lib,
 }:
 
@@ -33,6 +33,8 @@ python3Packages.buildPythonApplication {
   installPhase = ''
     install -Dm755 $src $out/bin/rezka-fzf
   '';
+
+  passthru.skipUpdate = true;
 
   allowSubstitutes = false;
   preferLocalBuild = true;

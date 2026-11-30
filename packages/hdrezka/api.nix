@@ -1,6 +1,7 @@
 {
-  python3Packages,
   fetchPypi,
+  nix-update-script,
+  python3Packages,
   lib,
 }:
 
@@ -25,6 +26,8 @@ python3Packages.buildPythonPackage (_final: {
     python3Packages.requests
     python3Packages.beautifulsoup4
   ];
+
+  passthru.updateScript = nix-update-script { };
 
   allowSubstitutes = false;
   preferLocalBuild = true;

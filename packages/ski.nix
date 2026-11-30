@@ -1,7 +1,6 @@
 {
-  stdenv,
-  fetchurl,
   autoPatchelfHook,
+  fetchurl,
   ffmpeg-headless,
   fontconfig,
   gnutar,
@@ -12,44 +11,14 @@
   libxkbcommon,
   libxrandr,
   makeWrapper,
+  nix-update-script,
   p7zip,
   shared-mime-info,
+  stdenv,
   wayland,
   xdg-utils,
   lib,
 }:
-
-let
-  wrapper = {
-    libs = [
-      libGL
-      wayland
-      libxkbcommon
-      libx11
-      libxcursor
-      libxi
-      libxrandr
-      fontconfig
-    ];
-
-    tools = [
-      xdg-utils
-      fontconfig
-      gnutar
-      p7zip
-      ffmpeg-headless
-    ];
-
-    program =
-      # bash
-      ''
-        wrapProgram $out/bin/ski \
-          --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath wrapper.libs} \
-          --prefix PATH : ${lib.makeBinPath wrapper.tools} \
-          --suffix XDG_DATA_DIRS : ${shared-mime-info}/share
-      '';
-  };
-in
 
 stdenv.mkDerivation (_final: {
   pname = "ski";
@@ -84,10 +53,34 @@ stdenv.mkDerivation (_final: {
       substituteInPlace $service --replace-fail /usr/bin/ski $out/bin/ski
     done
 
-    ${wrapper.program}
+    wrapProgram $out/bin/ski \
+      --prefix LD_LIBRARY_PATH : ${
+        lib.makeLibraryPath [
+          libGL
+          wayland
+          libxkbcommon
+          libx11
+          libxcursor
+          libxi
+          libxrandr
+          fontconfig
+        ]
+      } \
+      --prefix PATH : ${
+        lib.makeBinPath [
+          xdg-utils
+          fontconfig
+          gnutar
+          p7zip
+          ffmpeg-headless
+        ]
+      } \
+      --suffix XDG_DATA_DIRS : ${shared-mime-info}/share
 
     runHook postInstall
   '';
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "A small, fast, keyboard-friendly file manager";

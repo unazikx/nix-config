@@ -1,7 +1,8 @@
 {
-  python3Packages,
-  fetchPypi,
   ani-cli-ru,
+  fetchPypi,
+  nix-update-script,
+  python3Packages,
   lib,
 
   withWeb ? false,
@@ -39,6 +40,8 @@ python3Packages.buildPythonApplication (_final: {
     python3Packages.python-multipart
     python3Packages.segno
   ]);
+
+  passthru.updateScript = nix-update-script { };
 
   allowSubstitutes = false;
   preferLocalBuild = true;

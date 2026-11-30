@@ -1,6 +1,7 @@
 {
-  yaziPlugins,
   fetchFromGitHub,
+  nix-update-script,
+  yaziPlugins,
   lib,
 }:
 
@@ -13,6 +14,10 @@ yaziPlugins.mkYaziPlugin {
     repo = "yatline.yazi";
     rev = "dc44b737791c07a8e2de54d8838cfe304853d780";
     hash = "sha256-U7MAZSc0iPiRvLZM8tKbNd749pblarB1Y48lH13uLuU=";
+  };
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [ "--version=branch" ];
   };
 
   meta = {

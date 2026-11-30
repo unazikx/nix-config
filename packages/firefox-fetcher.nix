@@ -104,6 +104,7 @@ writeShellApplication {
       echo "    addonId = $(nixstr "$addonId");"
       echo "    url = $(nixstr "$url");"
       echo "    sha256 = \"$sha256\";"
+      echo "    passthru.skipUpdate = true;"
       echo "    meta = { };"
       echo "  };"
       echo ""
@@ -128,6 +129,8 @@ writeShellApplication {
   '';
 
   derivationArgs = {
+    passthru.skipUpdate = true;
+
     allowSubstitutes = false;
     preferLocalBuild = true;
   };

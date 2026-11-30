@@ -1,6 +1,7 @@
 {
-  python3Packages,
   fetchPypi,
+  nix-update-script,
+  python3Packages,
   lib,
 }:
 
@@ -31,6 +32,8 @@ python3Packages.buildPythonApplication (_final: {
     python3Packages.tqdm
     # keep-sorted end
   ];
+
+  passthru.updateScript = nix-update-script { };
 
   allowSubstitutes = false;
   preferLocalBuild = true;

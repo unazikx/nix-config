@@ -1,7 +1,8 @@
 {
-  writeShellApplication,
   imagemagick,
+  writeShellApplication,
   zip,
+
   outputDir ? toString null,
   colors ? {
     base00 = "#151515";
@@ -61,6 +62,8 @@ writeShellApplication {
   '';
 
   derivationArgs = {
+    passthru.skipUpdate = true;
+
     allowSubstitutes = false;
     preferLocalBuild = true;
   };
