@@ -14,14 +14,93 @@
       let
         meta = zen.programs.desktop.umbriel.meta;
         colors = config.lib.stylix.colors.withHashtag;
+        cfg = config.programs.umbriel;
       in
       {
         programs.umbriel.settings = {
+          include = {
+            files = [
+              "${cfg.package}/share/umbriel/effects/animation/workspace_wipe/effect.toml"
+            ];
+
+            optional.files = [
+              "${config.xdg.configHome}/umbriel/testing.toml"
+            ];
+          };
+
           general = {
             xwayland = true;
             show_cheatsheet = false;
             focus_on_activate = false;
             honor_restored_maximize = false;
+          };
+
+          input = {
+            middle_click_paste = false;
+
+            keyboard = {
+              layout = "us,ru";
+              variant = "";
+              options = "grp:caps_toggle";
+              repeat_rate = 25;
+              repeat_delay = 600;
+              numlock_toggle = true;
+              track_layout = "global";
+            };
+
+            mouse = {
+              natural_scroll = false;
+              sensitivity = 0.0;
+              scroll_wheel_step = 60;
+            };
+
+            cursor = {
+              theme = "";
+              size = 24;
+              hardware_cursor = true;
+              follows_focus = false;
+              hide_when_typing = true;
+              hide_timeout_ms = 1200;
+            };
+
+            focus = {
+              follows_mouse = "off";
+            };
+          };
+
+          output =
+            lib.genAttrs
+              [
+                "HDMI-A-1"
+                "eDP-1"
+              ]
+              (_: {
+                workspaces = meta.workspaceCount;
+              });
+
+          appearance = {
+            prefer_no_csd = true;
+            border_width = 3;
+            corner_radius = 12;
+            drag_opacity = 0.75;
+
+            blur = {
+              enabled = true;
+              optimized = true;
+              passes = 3;
+              radius = 3;
+              noise = 0.02;
+              brightness = 0.9;
+              contrast = 0.9;
+              saturation = 1.1;
+            };
+
+            shadow = {
+              enabled = true;
+              softness = 10;
+              offset_x = 2;
+              offset_y = 2;
+            };
           };
 
           colors = {
@@ -102,31 +181,6 @@
             };
           };
 
-          appearance = {
-            prefer_no_csd = true;
-            border_width = 3;
-            corner_radius = 12;
-            drag_opacity = 0.75;
-
-            blur = {
-              enabled = true;
-              optimized = true;
-              passes = 3;
-              radius = 3;
-              noise = 0.02;
-              brightness = 0.9;
-              contrast = 0.9;
-              saturation = 1.1;
-            };
-
-            shadow = {
-              enabled = true;
-              softness = 10;
-              offset_x = 2;
-              offset_y = 2;
-            };
-          };
-
           overview = {
             zoom = 0.75;
             background_blur = true;
@@ -159,49 +213,6 @@
               center_focused = "on_overflow";
             };
           };
-
-          input = {
-            middle_click_paste = false;
-
-            keyboard = {
-              layout = "us,ru";
-              variant = "";
-              options = "grp:caps_toggle";
-              repeat_rate = 25;
-              repeat_delay = 600;
-              numlock_toggle = true;
-              track_layout = "global";
-            };
-
-            mouse = {
-              natural_scroll = false;
-              sensitivity = 0.0;
-              scroll_wheel_step = 60;
-            };
-
-            cursor = {
-              theme = "";
-              size = 24;
-              hardware_cursor = true;
-              follows_focus = false;
-              hide_when_typing = true;
-              hide_timeout_ms = 1200;
-            };
-
-            focus = {
-              follows_mouse = "off";
-            };
-          };
-
-          output =
-            lib.genAttrs
-              [
-                "HDMI-A-1"
-                "eDP-1"
-              ]
-              (_: {
-                workspaces = meta.workspaceCount;
-              });
         };
       };
   };
