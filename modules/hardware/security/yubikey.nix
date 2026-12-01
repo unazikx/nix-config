@@ -44,8 +44,6 @@
     nixos =
       {
         pkgs,
-        lib,
-        config,
         ...
       }:
       {
@@ -57,20 +55,17 @@
           pkgs.yubikey-manager
         ];
 
-        programs = {
-          yubikey-manager.enable = true;
-          yubikey-touch-detector.enable = true;
+        programs.yubikey-manager = {
+          enable = true;
         };
 
-        services.yubikey-agent = {
+        programs.yubikey-touch-detector = {
           enable = true;
         };
 
         services.pcscd = {
           enable = true;
-          plugins = lib.mkForce [
-            pkgs.ccid
-          ];
+          plugins = [ pkgs.ccid ];
         };
 
         services.udev = {
@@ -80,18 +75,17 @@
             pkgs.yubikey-manager
             pkgs.yubikey-personalization
           ];
+
+          extraRules = ''
+            SUBSYSTEM=="usb", ATTR{idVendor}=="1050", GROUP="pcscd", MODE="0660", TAG+="uaccess"
+            SUBSYSTEM=="usb", ATTR{idVendor}=="1209", ATTR{idProduct}=="f1d2", GROUP="pcscd", MODE="0660", TAG+="uaccess"
+          '';
         };
 
-        systemd.services.pcscd = {
-          serviceConfig = {
-            ExecStartPre = lib.mkForce "-${pkgs.toybox}/bin/pkill -x pcscd";
-            ExecStart = lib.mkForce [
-              ""
-              "${config.services.pcscd.package}/bin/pcscd -f"
-            ];
-
-            Restart = "always";
-          };
+        environment.etc = {
+          "gnupg/scdaemon.conf".text = ''
+            disable-ccid
+          '';
         };
       };
 
@@ -105,26 +99,6 @@
           environment.systemPackages = [
             self'.packages.picoforge
           ];
-
-          # security.pam = {
-          #   u2f = {
-          #     enable = true;
-
-          #     settings = {
-          #       authfile = config.security.nix-secrets.secrets."password-authfile".path;
-          #       control = "required";
-          #       cue = true;
-          #     };
-          #   };
-
-          #   services = {
-          #     login.u2fAuth = true;
-          #   };
-          # };
-
-          # security.nix-secrets.secrets = {
-          #   "password-authfile" = { };
-          # };
         };
     };
   };

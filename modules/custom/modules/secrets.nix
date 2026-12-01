@@ -18,36 +18,79 @@
       }:
       let
         meta = zen.secrets.meta;
+
+        hasSops = host.hasAspect zen.secrets.sopsnix;
+        hasNixSecrets = host.hasAspect zen.secrets.nix-secrets;
       in
       {
         config = lib.mkIf (host.hasAspect zen.hardware.security.yubikey) {
-          system.activationScripts = {
-            setupPcscd.text =
-              # bash
-              ''
-                PATH=$PATH:${lib.makeBinPath [ pkgs.age-plugin-yubikey ]}
-                ${pkgs.runtimeShell} -c "mkdir -p /var/lib/pcsc && ln -sfn ${pkgs.ccid}/pcsc/drivers /var/lib/pcsc/drivers"
-                ${pkgs.toybox}/bin/pgrep pcscd > /dev/null && ${pkgs.toybox}/bin/pkill pcscd
-                ${pkgs.pcsclite}/bin/pcscd
-              '';
+          systemd.services.setup-yubikey-identity = {
+            description = "Generate YubiKey age identity for secret decryption";
 
-            setupYubikeyIdentify = {
-              deps = [ "setupPcscd" ];
-              text =
-                # bash
-                ''
-                  DEST='${meta.yubikey}'
-                  ${lib.getExe pkgs.age-plugin-yubikey} --identity > $DEST
-                '';
+            requires = [
+              "pcscd.socket"
+            ];
+
+            after = [
+              "pcscd.socket"
+              "pcscd.service"
+              "systemd-udev-settle.service"
+            ];
+
+            before =
+              lib.optionals hasSops [
+                "sops-install-secrets.service"
+                "sops-install-secrets-for-users.service"
+              ]
+              ++ lib.optionals hasNixSecrets [
+                "nix-secrets-activate.service"
+                "nix-secrets-activate-for-users.service"
+              ];
+
+            wantedBy = [
+              "multi-user.target"
+            ]
+            ++ lib.optionals hasSops [
+              "sops-install-secrets.service"
+              "sops-install-secrets-for-users.service"
+            ]
+            ++ lib.optionals hasNixSecrets [
+              "nix-secrets-activate.service"
+              "nix-secrets-activate-for-users.service"
+            ];
+
+            path = [
+              pkgs.age-plugin-yubikey
+              pkgs.coreutils
+            ];
+
+            serviceConfig = {
+              Type = "oneshot";
+              RemainAfterExit = true;
+              ExecStart = lib.getExe (
+                pkgs.writeShellApplication {
+                  name = "generate-yubikey-identity";
+
+                  text =
+                    # bash
+                    ''
+                      DEST=${lib.escapeShellArg meta.yubikey}
+                      mkdir -p "$(dirname "$DEST")"
+
+                      TMP_FILE=$(mktemp)
+                      trap 'rm -f "$TMP_FILE"' EXIT
+
+                      age-plugin-yubikey --identity > "$TMP_FILE"
+                      install -m 0444 "$TMP_FILE" "$DEST"
+                    '';
+
+                  derivationArgs = {
+                    allowSubstitutes = false;
+                    preferLocalBuild = true;
+                  };
+                }
+              );
             };
-          }
-          // lib.optionalAttrs (host.hasAspect zen.secrets.sopsnix) {
-            setupSecrets.deps = [ "setupPcscd" ];
-            setupSecretsForUsers.deps = [ "setupPcscd" ];
-          }
-          // lib.optionalAttrs (host.hasAspect zen.secrets.nix-secrets) {
-            nixSecretsActivate.deps = [ "setupPcscd" ];
-            nixSecretsActivateBeforeUsers.deps = [ "setupPcscd" ];
           };
         };
       };

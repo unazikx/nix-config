@@ -56,7 +56,7 @@
 
           cursor = {
             size = 24;
-            name = "googledot-custom";
+            name = "GoogleDot-Custom";
             package = inputs'.nix-cursors.packages.google-cursor.override {
               background_color = colors.withHashtag.base0E;
               outline_color = colors.withHashtag.base00;

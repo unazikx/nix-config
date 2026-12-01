@@ -40,6 +40,8 @@
           inputs.nix-secrets.nixosModules.nix-secrets
         ];
 
+        services.userborn.enable = true;
+
         security.nix-secrets = {
           enable = true;
 
