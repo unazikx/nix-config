@@ -21,6 +21,7 @@
     "import-tree": "github:denful/import-tree",
     "massgravel": "github:massgravel/microsoft-activation-scripts",
     "microvm-nix": "github:microvm-nix/microvm.nix",
+    "nix-bwrapper": "github:naxdy/nix-bwrapper",
     "nix-cursors": "github:lilleaila/nix-cursors",
     "nix-darwin": "github:nix-darwin/nix-darwin",
     "nix-math": "github:xddxdd/nix-math",
@@ -247,6 +248,15 @@
     "rev": "430a46d03ef15f1b8b715fafa85f21847960b783",
     "narHash": "sha256-mruPu1cqOVBxPiRwrh6r1tnX1OAzMggy+rDk6YuqhK8=",
     "lastModified": 1795298370,
+    "public": true
+  },
+  "nix-bwrapper": {
+    "type": "github",
+    "owner": "naxdy",
+    "repo": "nix-bwrapper",
+    "rev": "6c36ea5c9f3a0088efd05d93194515a3ee665883",
+    "narHash": "sha256-67Lbekw9PgYu/PSaKHM54ICCTYPHfCXmptBmZbjGjDQ=",
+    "lastModified": 1795897967,
     "public": true
   },
   "nix-cursors": {

@@ -209,3 +209,7 @@ group = "virtualization"
 [inputs.xmcl]
 url = "github:x45iq/xmcl-nix"
 group = "games"
+
+[inputs.nix-bwrapper]
+url = "github:naxdy/nix-bwrapper"
+group = "core"
