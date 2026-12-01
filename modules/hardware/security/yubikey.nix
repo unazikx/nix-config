@@ -1,5 +1,4 @@
 {
-  zen,
   ...
 }:
 
@@ -8,10 +7,6 @@
     description = ''
       module for
     '';
-
-    includes = [
-      zen.miscellaneous.nur
-    ];
 
     wiki = {
       "Yubikey" = {
@@ -48,9 +43,9 @@
 
     nixos =
       {
-        self',
         pkgs,
         lib,
+        config,
         ...
       }:
       {
@@ -60,7 +55,6 @@
           pkgs.opensc
           pkgs.pcsc-tools
           pkgs.yubikey-manager
-          self'.packages.picoforge
         ];
 
         programs = {
@@ -87,14 +81,31 @@
             pkgs.yubikey-personalization
           ];
         };
+
+        systemd.services.pcscd = {
+          serviceConfig = {
+            ExecStartPre = lib.mkForce "-${pkgs.toybox}/bin/pkill -x pcscd";
+            ExecStart = lib.mkForce [
+              ""
+              "${config.services.pcscd.package}/bin/pcscd -f"
+            ];
+
+            Restart = "always";
+          };
+        };
       };
 
     provides.jetpure = {
       nixos =
         {
+          self',
           ...
         }:
         {
+          environment.systemPackages = [
+            self'.packages.picoforge
+          ];
+
           # security.pam = {
           #   u2f = {
           #     enable = true;
