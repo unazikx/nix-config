@@ -8,7 +8,7 @@
   flake-file.inputs = {
     # keep-sorted start block=yes newline_separated=yes
     nixpkgs-stable = {
-      url = "channel:nixos-26.05";
+      url = "channel:nixos-26.11";
       group = "core";
       patches = [ ];
     };
@@ -46,7 +46,6 @@
             build = rev: import rev _final._branch-config;
           in
           {
-            _master = build inputs.nixpkgs-master;
             _stable = build inputs.nixpkgs-stable;
             _unstable = build inputs.nixpkgs-unstable;
 

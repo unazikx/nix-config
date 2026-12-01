@@ -37,7 +37,6 @@
                 extensions.torrserver-adder
                 extensions.traduzir-paginas-web
                 extensions.ublock-origin
-                extensions.voice-over-translation
                 extensions.youtube-addon
                 # keep-sorted end
               ];

@@ -29,19 +29,21 @@
           # https://github.com/Flowseal/zapret-discord-youtube/issues/1136
           # hosts
           ''
-            31.58.216.201 api.spotify.com
-            31.58.216.201 login5.spotify.com
-            31.58.216.201 encore.scdn.co
-            31.58.216.201 gew1-spclient.spotify.com
-            31.58.216.201 spclient.wg.spotify.com
-            31.58.216.201 api-partner.spotify.com
-            31.58.216.201 aet.spotify.com
-            31.58.216.201 www.spotify.com
-            31.58.216.201 accounts.spotify.com
-            31.58.216.201 open.spotify.com
-            31.58.216.201 accounts.scdn.co
-            31.58.216.201 gew1-dealer.spotify.com
-            31.58.216.201 www-growth.scdn.co
+            143.20.64.55 spotify.com
+            143.20.64.55 www.spotify.com
+            143.20.64.55 api.spotify.com
+            143.20.64.55 login5.spotify.com
+            143.20.64.55 encore.scdn.co
+            143.20.64.55 gew1-spclient.spotify.com
+            143.20.64.55 spclient.wg.spotify.com
+            143.20.64.55 api-partner.spotify.com
+            143.20.64.55 aet.spotify.com
+            143.20.64.55 accounts.spotify.com
+            143.20.64.55 open.spotify.com
+            143.20.64.55 accounts.scdn.co
+            143.20.64.55 gew1-dealer.spotify.com
+            143.20.64.55 www-growth.scdn.co
+            143.20.64.55 i.scdn.co
           '';
       };
 
