@@ -14,7 +14,7 @@ appimageTools.wrapAppImage (_final: {
     {
       x86_64-linux = fetchurl {
         url = "https://github.com/crmne/spotifast/releases/download/v${_final.version}/spotifast-${_final.version}-x86_64.AppImage";
-        sha256 = "sha256-pd8/UyyBBfuRzML07zqbsVWLh2yrFar9eQ43gzaf5Ds=";
+        hash = "sha256-pd8/UyyBBfuRzML07zqbsVWLh2yrFar9eQ43gzaf5Ds=";
       };
 
       aarch64-linux = fetchurl {

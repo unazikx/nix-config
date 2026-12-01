@@ -12,7 +12,7 @@ stdenv.mkDerivation (_final: {
 
   src = fetchurl {
     url = "https://github.com/TheFlyingFoool/DuckGameRebuilt/releases/download/v${_final.version}/DuckGameRebuilt.zip";
-    sha256 = "sha256-L3xgOSQqyOGli2R+DEgmypHTEoHQslRR0NqQfwnLp98=";
+    hash = "sha256-L3xgOSQqyOGli2R+DEgmypHTEoHQslRR0NqQfwnLp98=";
   };
 
   nativeBuildInputs = [

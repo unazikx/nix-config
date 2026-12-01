@@ -12,7 +12,7 @@ stdenv.mkDerivation (_final: {
 
   src = fetchzip {
     url = "https://github.com/vanyapoker/steam-tui/releases/download/v${_final.version}/steam-tui-x86_64-linux.tar.gz";
-    sha256 = "sha256-PVYOFy30g6/HX1bafeC2LLZd2Z4HU3ziw3Vr+WIYZ7Q=";
+    hash = "sha256-PVYOFy30g6/HX1bafeC2LLZd2Z4HU3ziw3Vr+WIYZ7Q=";
     stripRoot = false;
   };
 

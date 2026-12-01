@@ -6,7 +6,7 @@
 lib.extendMkDerivation {
   constructDrv = stdenvNoCC.mkDerivation;
 
-  extendDrvArgs = _: args: {
+  extendDrvArgs = _: _args: {
     dontBuild = true;
     dontConfigure = true;
 

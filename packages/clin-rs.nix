@@ -15,7 +15,7 @@ appimageTools.wrapAppImage (_final: {
     {
       x86_64-linux = fetchurl {
         url = "https://github.com/reekta92/clin-rs/releases/download/v${_final.version}/clin-rs-${_final.version}-x86_64.AppImage";
-        sha256 = "sha256-HtudpjIQJh0bdWjPxnjbZE5TjCyL6OamHH8d/mAv0r4=";
+        hash = "sha256-HtudpjIQJh0bdWjPxnjbZE5TjCyL6OamHH8d/mAv0r4=";
       };
     }
     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");

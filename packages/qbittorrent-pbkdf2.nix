@@ -9,7 +9,7 @@ python3Packages.buildPythonApplication {
 
   src = fetchurl {
     url = "https://gist.githubusercontent.com/unazikx/b15a46944c43434fa1da828d19a15270/raw/b461e6a109f58709d84ab085a024d1ebba8fbca5/generator.py";
-    sha256 = "sha256-DLQ7h8CvpRVj3y0ICPEGyh2FhY06HGS0mER6+BKRo8w=";
+    hash = "sha256-DLQ7h8CvpRVj3y0ICPEGyh2FhY06HGS0mER6+BKRo8w=";
   };
 
   dontUnpack = true;

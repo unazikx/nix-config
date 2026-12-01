@@ -13,6 +13,7 @@ python312Packages.buildPythonApplication {
     text =
       # python
       ''
+        #! /usr/bin/env python
         import sys
         import hashlib
         import base64
