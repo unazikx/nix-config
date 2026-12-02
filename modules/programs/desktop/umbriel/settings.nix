@@ -57,7 +57,7 @@
             cursor = {
               theme = "";
               size = 24;
-              hardware_cursor = true;
+              hardware_cursor = false;
               follows_focus = false;
               hide_when_typing = true;
               hide_timeout_ms = 1200;
