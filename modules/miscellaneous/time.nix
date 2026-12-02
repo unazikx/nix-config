@@ -30,7 +30,10 @@
         systemd.services = {
           set-timezone = {
             wantedBy = [ "multi-user.target" ];
-            after = [ "network.target" ];
+            after = [
+              "network.target"
+              "nix-secrets-activate.service"
+            ];
 
             serviceConfig = {
               Type = "oneshot";

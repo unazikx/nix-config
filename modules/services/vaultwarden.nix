@@ -14,6 +14,7 @@
 
     os =
       {
+        pkgs,
         lib,
         config,
         host,
@@ -39,7 +40,7 @@
             dataFolder = "/var/lib/vaultwarden" |> lib.mkDefault;
           };
 
-          environmentFile = config.security.nix-secrets.secrets."services-vaultwarden".path;
+          environmentFile = config.security.nix-secrets.templates."services-vaultwarden-env".path;
         };
 
         systemd.services.vaultwarden.serviceConfig = {
@@ -61,13 +62,20 @@
             });
 
         security.nix-secrets.secrets = {
-          "services-vaultwarden" = { };
+          "services-vaultwarden" = {
+            generator = "base64";
+            reloadUnits = [ "vaultwarden.service" ];
+          };
         };
 
-        security.nix-secrets.secrets."services-vaultwarden" = {
-          # waiting for rezlization security.nix-secrets
-          #
-          # reloadUnits = [ "vaultwarden.service" ];
+        security.nix-secrets.templates = {
+          "services-vaultwarden-env" = {
+            content =
+              # env
+              ''
+                ADMIN_TOKEN="${config.security.nix-secrets.secrets."services-vaultwarden"}"
+              '';
+          };
         };
       };
   };

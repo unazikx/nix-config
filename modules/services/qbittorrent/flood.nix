@@ -70,12 +70,10 @@
                 FLOOD_OPTION_QBPASS="${config.security.nix-secrets.secrets."services-qbittorrent-password"}"
               '';
 
-            # waiting for security.nix-secrets
-            #
-            # reloadUnits = [
-            #   "qbittorrent.service"
-            #   "flood.service"
-            # ];
+            reloadUnits = [
+              "qbittorrent.service"
+              "flood.service"
+            ];
           };
         };
       };

@@ -104,13 +104,13 @@
           "services-qbittorrent-username" = {
             generator = "random-word";
             owner = cfg.user;
-            # reloadUnits = [ "qbittorrent.service" ];
+            reloadUnits = [ "qbittorrent.service" ];
           };
 
           "services-qbittorrent-password" = {
             generator = "qbittorrent-password";
             owner = cfg.user;
-            # reloadUnits = [ "qbittorrent.service" ];
+            reloadUnits = [ "qbittorrent.service" ];
           };
         };
       };

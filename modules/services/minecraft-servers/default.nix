@@ -66,15 +66,10 @@
 
             owner = cfg.user |> lib.mkForce;
 
-            # waiting for realization in security.nix-secrets
-            #
-            # when u change password
-            # servers will be restarted
-            #
-            # reloadUnits = lib.concatMap (name: [
-            #   "minecraft-server-${name}.socket"
-            #   "minecraft-server-${name}.service"
-            # ]) (lib.attrNames cfg.servers);
+            reloadUnits = lib.concatMap (name: [
+              "minecraft-server-${name}.socket"
+              "minecraft-server-${name}.service"
+            ]) (lib.attrNames cfg.servers);
           };
         };
       };
