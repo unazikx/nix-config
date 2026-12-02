@@ -44,6 +44,7 @@
                         ''
                           nix run .#fetch-all
                           nix fmt
+                          rm -rf ./result
                         '';
                     }
                     {
