@@ -14,7 +14,6 @@
 
     os =
       {
-        pkgs,
         lib,
         config,
         host,

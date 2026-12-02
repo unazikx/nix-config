@@ -2,6 +2,7 @@
 	// keep-sorted start block=yes
 	{ "slug": "bitwarden-password-manager" },
 	{ "slug": "darkreader" },
+	{ "slug": "hdrezka-grabber" },
 	{ "slug": "ipfs-companion" },
 	{ "slug": "keepassxc-browser" },
 	{ "slug": "libredirect" },
@@ -15,6 +16,7 @@
 	{ "slug": "traduzir-paginas-web" },
 	{ "slug": "ublock-origin" },
 	{ "slug": "vicinae" },
+	{ "slug": "voice-over-translation" },
 	{ "slug": "youtube-addon" }
 	// keep-sorted end
 ]
