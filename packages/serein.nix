@@ -68,9 +68,7 @@ appimageTools.wrapAppImage (_final: {
       cp -r ${_final.contents}/usr/share/icons $out/share
     '';
 
-  passthru.updateScript = nix-update-script {
-    extraArgs = [ "--version=unstable" ];
-  };
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Tiny, performant, native Discord client written in Rust (egui/wgpu)";
