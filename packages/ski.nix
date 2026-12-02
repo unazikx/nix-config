@@ -22,11 +22,11 @@
 
 stdenv.mkDerivation (_final: {
   pname = "ski";
-  version = "0.7.3";
+  version = "0.7.4";
 
   src = fetchurl {
     url = "https://github.com/ilyamiro/Ski/releases/download/v${_final.version}/ski-${_final.version}-x86_64-linux.tar.gz";
-    hash = "sha256-J+raViqFYOH/2EvThInYUMoG/QFNOWuVq+jKY+0DOgc=";
+    hash = "sha256-HOgpPqRcoO9GRzkjjdry3plzVLyzeXNh/DJMcvO3JwI=";
   };
 
   sourceRoot = "usr";

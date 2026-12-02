@@ -21,6 +21,16 @@ buildFirefoxXpiAddon:
     meta = { };
   };
 
+  "hdrezka-grabber" = buildFirefoxXpiAddon {
+    pname = "hdrezka-grabber";
+    version = "1.0.2.83";
+    addonId = "{aa263073-4f7e-476a-abc7-21aa4f680d86}";
+    url = "https://addons.mozilla.org/firefox/downloads/file/4765237/hdrezka_grabber-1.0.2.83.xpi";
+    sha256 = "9e8f5cbe4fd4f0b71ecb7a9155ebe56948f60abad882b3e7f8a09d48c9458e78";
+    passthru.skipUpdate = true;
+    meta = { };
+  };
+
   "ipfs-companion" = buildFirefoxXpiAddon {
     pname = "ipfs-companion";
     version = "3.4.0";
@@ -147,6 +157,16 @@ buildFirefoxXpiAddon:
     addonId = "firefox@vicinae.com";
     url = "https://addons.mozilla.org/firefox/downloads/file/5224510/vicinae-1.2.0.xpi";
     sha256 = "a0ef790a2d1e749510ab953e65b34a8e8e04244cc4f84e47d0028882872b2280";
+    passthru.skipUpdate = true;
+    meta = { };
+  };
+
+  "voice-over-translation" = buildFirefoxXpiAddon {
+    pname = "voice-over-translation";
+    version = "1.12.10";
+    addonId = "vot-ext-store@firefox";
+    url = "https://addons.mozilla.org/firefox/downloads/file/5291049/voice_over_translation-1.12.10.xpi";
+    sha256 = "c16dbdc9379c5dde2c04740568272f9acc8d2d498a458992ee1b937c16b8ac24";
     passthru.skipUpdate = true;
     meta = { };
   };

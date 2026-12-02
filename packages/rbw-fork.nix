@@ -6,13 +6,13 @@
 }:
 
 rbw.overrideAttrs (_final: {
-  version = "1.15.0-unstable-2026-11-30";
+  version = "1.15.0-unstable-2026-12-01";
 
   src = fetchFromGitHub {
     owner = "rylos";
     repo = "rbw";
-    rev = "b701992b737502d01a52378ec239dc1512c7dfc1";
-    hash = "sha256-wrtJO5VXjZ81bSd2ynbK8fSBETJ0XVMBzQk0rbwM+Pg=";
+    rev = "b6b80164596baed17bf1c78cd4a9ded4f3dc2bf9";
+    hash = "sha256-L+JJ/kMdz1iP2D87mcpoL3gY92H0qkASAe/J3yWVI7s=";
   };
 
   cargoHash = "sha256-Egq+gR7HfBrL26UBY8dXj5eAW0Gj9RqoW+LtW0nQWUE=";

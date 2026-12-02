@@ -8,13 +8,13 @@
 
 appimageTools.wrapAppImage (_final: {
   pname = "serein";
-  version = "1.0.0-nightly.20261129.108";
+  version = "1.0.0-nightly.20261201.112";
 
   src =
     {
       x86_64-linux = fetchurl {
         url = "https://github.com/ViceVerse-cz/Serein/releases/download/v${_final.version}/serein-v${_final.version}-Linux-X64.AppImage";
-        hash = "sha256-4kKYoEtDfVjiBHGohM1js/zU1IEWK7Ju/wtvSzpAn24=";
+        hash = "sha256-W10neTKjv/KtUgY6cg3Rcib22M47gOitObj3n5TezWw=";
       };
     }
     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
