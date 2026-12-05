@@ -125,9 +125,6 @@
             communityPlugins = [
               # keep-sorted start block=yes
               {
-                pkg = pkgs.obsidianPlugins.prettier-format;
-              }
-              {
                 pkg = pkgs.obsidianPlugins.helix;
                 settings = {
                   "enableHelixKeybindings" = true;
@@ -193,6 +190,9 @@
               }
               {
                 pkg = pkgs.obsidianPlugins.office-viewer;
+              }
+              {
+                pkg = pkgs.obsidianPlugins.prettier-format;
               }
               {
                 pkg = pkgs.obsidianPlugins.style-manager;

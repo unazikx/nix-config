@@ -92,6 +92,7 @@
       zen.programs.cli.ssh
       zen.programs.cli.yazi
       zen.programs.cli.ytsub
+      zen.programs.desktop.driftwm
       zen.programs.desktop.umbriel
       zen.programs.desktop.wayswitch
       zen.programs.editors.helix
