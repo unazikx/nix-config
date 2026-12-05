@@ -23,11 +23,6 @@
                   opacity = 0.85;
                 }
                 {
-                  blur = true;
-                  blur_optimized = false;
-                  default_focused = false;
-                }
-                {
                   match.app_id = "^dev.noctalia.Noctalia$";
                   default_floating = true;
                   # default_size = [

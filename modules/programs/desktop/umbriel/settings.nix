@@ -51,7 +51,7 @@
             mouse = {
               natural_scroll = false;
               sensitivity = 0.0;
-              scroll_wheel_step = 60;
+              # scroll_wheel_step = 60;
             };
 
             cursor = {
@@ -86,6 +86,7 @@
 
             blur = {
               enabled = true;
+              client_requests = true;
               optimized = true;
               passes = 3;
               radius = 3;

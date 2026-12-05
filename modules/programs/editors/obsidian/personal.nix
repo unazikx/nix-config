@@ -125,7 +125,7 @@
             communityPlugins = [
               # keep-sorted start block=yes
               {
-                pkg = pkgs.obsidianPlugins.format-with-prettier;
+                pkg = pkgs.obsidianPlugins.prettier-format;
               }
               {
                 pkg = pkgs.obsidianPlugins.helix;

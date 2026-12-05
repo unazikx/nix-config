@@ -40,6 +40,10 @@ url = "github:immalware/dns.malw.link"
 type = "fetch"
 group = "network"
 
+[inputs.driftwm]
+url = "github:malbiruk/driftwm"
+group = "desktop"
+
 [inputs.erosanix]
 url = "github:emmanuelrosa/erosanix"
 group = "games"
@@ -101,6 +105,10 @@ group = "virtualization"
 url = "github:microvm-nix/microvm.nix"
 group = "virtualization"
 
+[inputs.nix-bwrapper]
+url = "github:naxdy/nix-bwrapper"
+group = "core"
+
 [inputs.nix-cursors]
 url = "github:lilleaila/nix-cursors"
 group = "styles"
@@ -142,7 +150,7 @@ url = "github:fzakaria/nixpkgs-multiverse"
 group = "core"
 
 [inputs.nixpkgs-stable]
-url = "channel:nixos-26.05"
+url = "channel:nixos-26.11"
 group = "core"
 
 [inputs.nixpkgs-unstable]
@@ -209,7 +217,3 @@ group = "virtualization"
 [inputs.xmcl]
 url = "github:x45iq/xmcl-nix"
 group = "games"
-
-[inputs.nix-bwrapper]
-url = "github:naxdy/nix-bwrapper"
-group = "core"

@@ -9,14 +9,12 @@
       {
         pkgs,
         lib,
-        config,
-        osConfig,
+        host,
         user,
         ...
       }:
       let
         meta = zen.programs.desktop.umbriel.meta;
-        noctalia = config.programs.noctalia;
 
         norepeat = action: {
           inherit
@@ -114,7 +112,7 @@
 
             # noctalia integration
             # ^^^ https://docs.noctalia.dev/umbriel/keybinds/?section=example-noctalia-shell-integration#example-noctalia-shell-integration
-            (lib.mkIf noctalia.enable (
+            (lib.mkIf (user.hasAspect zen.programs.desktop.noctalia) (
               {
                 "Print" = "screenshot-region";
                 "Shift+Print" = "screenshot-fullscreen";
@@ -183,7 +181,7 @@
               )
             ))
 
-            (lib.mkIf osConfig.hardware.i2c.enable (
+            (lib.mkIf (host.hasAspect zen.hardware.brightness) (
               {
                 "Mod+Prior" = "ddcutil setvcp 10 + 10";
                 "Mod+Next" = "ddcutil setvcp 10 - 10";
