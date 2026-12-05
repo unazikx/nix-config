@@ -19,11 +19,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ytm-rs";
-  version = "0.4.0";
+  version = "0.4.1";
 
   src = fetchurl {
     url = "https://github.com/grapedjuice/ytm-rs/releases/download/v${finalAttrs.version}/ytm-rs-portable-${finalAttrs.version}-linux-x86_64.tar.gz";
-    hash = "sha256-YLm9qYmXO2u2FRBdCMLHO5Sq/dmaH2ZCLtrk9Q1hWuI=";
+    hash = "sha256-H50QardMhNIdSaCOn8k1q70ILxRjC5bC61TR6959/N8=";
   };
 
   nativeBuildInputs = [

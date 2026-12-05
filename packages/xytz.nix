@@ -11,13 +11,13 @@
 
 buildGoModule (_final: {
   pname = "xytz";
-  version = "0.9.3";
+  version = "0.9.4";
 
   src = fetchFromGitHub {
     owner = "xdagiz";
     repo = "xytz";
     tag = "v${_final.version}";
-    hash = "sha256-5+eJkgLcLAdqcTxm6uQpOJSDbSNPUNsI9TQHDVWi9V8=";
+    hash = "sha256-sIANRdQRzyEFXi4TLTHcxOQNHeEMR5xoXYhPTB3sy9U=";
   };
 
   vendorHash = "sha256-4JEbi+5OO5UPRWrGgKavwGWF48/kPUEUQDd2t2f/24w=";
