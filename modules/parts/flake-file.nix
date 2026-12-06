@@ -19,6 +19,7 @@
 
   imports = [
     inputs.flake-file.flakeModules.tack
+    inputs.flake-file.flakeModules.lon
   ];
 
   flake-file = {
@@ -76,7 +77,7 @@
       }:
       {
         write-tack = config.flake-file.apps.write-tack pkgs;
-        write-lock = config.flake-file.apps.write-lock pkgs;
+        write-lon = config.flake-file.apps.write-lon pkgs;
       };
   };
 }
