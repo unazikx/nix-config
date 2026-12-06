@@ -78,31 +78,28 @@
               # keep-sorted end
             };
 
-          greasemonkey =
-            let
-              fromInputs = [
-                # keep-sorted start
-                "${inputs.qutebrowser-adblocks}/youtube_adblock.js"
-                "${inputs.qutebrowser-adblocks}/youtube_shorts_block.js"
-                "${inputs.qutebrowser-adblocks}/youtube_sponsorblock.js"
-                "${inputs.qutebrowser-hdrezkaplus}/HdRezkaPlus.qtfix.user.js"
-                # keep-sorted end
-              ];
-            in
-            lib.flatten [
-              (map (path: pkgs.writeText (baseNameOf path) (lib.readFile path)) fromInputs)
-              # keep-sorted start block=yes newline_separated=yes
-              (pkgs.fetchurl {
-                url = "https://gist.githubusercontent.com/ilyhalight/6eb5bb4dffc7ca9e3c57d6933e2452f3/raw/7ab38af2228d0bed13912e503bc8a9ee4b11828d/gm-addstyle-polyfill.js";
-                sha256 = "sha256-C4NkK3NGDV0XehzoStm0lTUVT6XUMy4app+vAFpxY0E=";
-              })
-
-              (pkgs.fetchurl {
-                url = "https://raw.githubusercontent.com/Frestein/dotfiles/539243e801264a37442fc2e462b33099529e3d16/home/dot_config/private_qutebrowser/greasemonkey/youtube-sponsorblock.js";
-                sha256 = "sha256-dJPPePmrVzm2fe0BJSaKuCORA7j2Tfly9STaegWWNDY=";
-              })
+          greasemonkey = lib.flatten [
+            (map (path: pkgs.writeText (baseNameOf path) (lib.readFile path)) [
+              # keep-sorted start
+              "${inputs.qutebrowser-adblocks}/youtube_adblock.js"
+              "${inputs.qutebrowser-adblocks}/youtube_shorts_block.js"
+              "${inputs.qutebrowser-adblocks}/youtube_sponsorblock.js"
+              "${inputs.qutebrowser-hdrezkaplus}/HdRezkaPlus.qtfix.user.js"
               # keep-sorted end
-            ];
+            ])
+
+            # keep-sorted start block=yes newline_separated=yes
+            (pkgs.fetchurl {
+              url = "https://gist.githubusercontent.com/ilyhalight/6eb5bb4dffc7ca9e3c57d6933e2452f3/raw/7ab38af2228d0bed13912e503bc8a9ee4b11828d/gm-addstyle-polyfill.js";
+              sha256 = "sha256-C4NkK3NGDV0XehzoStm0lTUVT6XUMy4app+vAFpxY0E=";
+            })
+
+            (pkgs.fetchurl {
+              url = "https://raw.githubusercontent.com/Frestein/dotfiles/539243e801264a37442fc2e462b33099529e3d16/home/dot_config/private_qutebrowser/greasemonkey/youtube-sponsorblock.js";
+              sha256 = "sha256-dJPPePmrVzm2fe0BJSaKuCORA7j2Tfly9STaegWWNDY=";
+            })
+            # keep-sorted end
+          ];
         };
 
         xdg.mimeApps = {
