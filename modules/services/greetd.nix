@@ -16,6 +16,9 @@
         config,
         ...
       }:
+      let
+        toml = pkgs.formats.toml { };
+      in
       {
         services.greetd = {
           enable = true;
@@ -27,38 +30,46 @@
             default_session.command =
               let
                 desktops = config.services.displayManager.sessionData.desktops;
-                sessions = "${desktops}/share/xsessions:${desktops}/share/wayland-sessions";
-                colorScheme =
-                  [
-                    "border=magenta"
-                    "text=cyan"
-                    "prompt=green"
-                    "time=red"
-                    "action=blue"
-                    "button=yellow"
-                    "container=black"
-                    "input=red"
-                  ]
-                  |> lib.concatStringsSep ";";
               in
-              (
-                [
-                  (lib.getExe pkgs.tuigreet)
+              "${lib.getExe pkgs.tuigreet} --config ${
+                {
+                  session = {
+                    sessions_dirs = "${desktops}/share/wayland-sessions" |> lib.singleton;
+                    xsessions_dirs = "${desktops}/share/xsessions" |> lib.singleton;
+                  };
 
-                  "--sessions"
-                  sessions
+                  display = {
+                    show_time = true;
+                    time_format = "%H:%M %Y-%m-%d";
 
-                  "--asterisks"
-                  "--time"
+                    show_title = true;
+                    align_greeting = "center";
+                  };
 
-                  "--remember"
-                  "--remember-session"
+                  remember = {
+                    username = true;
+                    session = true;
+                    user_session = true;
+                  };
 
-                  "--theme"
-                  colorScheme
-                ]
-                |> lib.concatStringsSep " "
-              );
+                  secret = {
+                    mode = "characters";
+                    characters = "*";
+                  };
+
+                  theme = {
+                    border = "white";
+                    text = "white";
+                    prompt = "white";
+                    time = "white";
+                    action = "white";
+                    button = "white";
+                    container = "darkgrey";
+                    input = "white";
+                  };
+                }
+                |> toml.generate "tuigreet-config.toml"
+              }";
           };
         };
 
