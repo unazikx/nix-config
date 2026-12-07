@@ -17,12 +17,12 @@
   lib,
 }:
 
-stdenv.mkDerivation (finalAttrs: {
+stdenv.mkDerivation (_final: {
   pname = "ytm-rs";
   version = "0.4.1";
 
   src = fetchurl {
-    url = "https://github.com/grapedjuice/ytm-rs/releases/download/v${finalAttrs.version}/ytm-rs-portable-${finalAttrs.version}-linux-x86_64.tar.gz";
+    url = "https://github.com/grapedjuice/ytm-rs/releases/download/v${_final.version}/ytm-rs-portable-${_final.version}-linux-x86_64.tar.gz";
     hash = "sha256-H50QardMhNIdSaCOn8k1q70ILxRjC5bC61TR6959/N8=";
   };
 

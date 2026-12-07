@@ -10,14 +10,14 @@
   yt-dlp,
 }:
 
-stdenv.mkDerivation (finalAttrs: {
+stdenv.mkDerivation (_final: {
   pname = "tubetui";
   version = "0.8.8";
 
   src =
     {
       x86_64-linux = fetchzip {
-        url = "https://github.com/polblancoo/tubetui/releases/download/v${finalAttrs.version}/tubetui-x86_64-linux.tar.gz";
+        url = "https://github.com/polblancoo/tubetui/releases/download/v${_final.version}/tubetui-x86_64-linux.tar.gz";
         hash = "sha256-P4uBjfiz2LraHiIxbQwezG3OVsSfu59Ra5Y4ulniyaM=";
       };
     }
