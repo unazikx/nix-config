@@ -51,6 +51,7 @@
       den.batteries.mutual-provider
       den.batteries.primary-user
       den.batteries.self'
+      den.batteries.specialisations
       den.batteries.user-aspects
       # keep-sorted end
     ];

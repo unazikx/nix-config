@@ -31,7 +31,7 @@
               let
                 desktops = config.services.displayManager.sessionData.desktops;
               in
-              "${lib.getExe pkgs.tuigreet} --config ${
+              lib.mkDefault "${lib.getExe pkgs.tuigreet} --config ${
                 {
                   session = {
                     sessions_dirs = "${desktops}/share/wayland-sessions" |> lib.singleton;
