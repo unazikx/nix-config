@@ -15,6 +15,7 @@
       type = "github";
       owner = "denful";
       repo = "den";
+      ref = "feat/specialisations-battery";
       group = "core";
     };
 

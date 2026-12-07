@@ -24,7 +24,7 @@ type = "fetch"
 group = "media"
 
 [inputs.den]
-url = "github:denful/den"
+url = "github:denful/den/feat/specialisations-battery"
 group = "core"
 
 [inputs.devshells]
