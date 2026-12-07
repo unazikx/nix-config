@@ -25,24 +25,19 @@
         ...
       }:
       {
-        # networking.extraHosts =
-        #   # https://github.com/Flowseal/zapret-discord-youtube/issues/1136
-        #   # hosts
-        #   ''
-        #     31.58.216.201 api.spotify.com
-        #     31.58.216.201 login5.spotify.com
-        #     31.58.216.201 encore.scdn.co
-        #     31.58.216.201 gew1-spclient.spotify.com
-        #     31.58.216.201 spclient.wg.spotify.com
-        #     31.58.216.201 api-partner.spotify.com
-        #     31.58.216.201 aet.spotify.com
-        #     31.58.216.201 www.spotify.com
-        #     31.58.216.201 accounts.spotify.com
-        #     31.58.216.201 open.spotify.com
-        #     31.58.216.201 accounts.scdn.co
-        #     31.58.216.201 gew1-dealer.spotify.com
-        #     31.58.216.201 www-growth.scdn.co
-        #   '';
+        networking.extraHosts =
+          # https://github.com/Flowseal/zapret-discord-youtube/issues/1136
+          # hosts
+          ''
+            192.255.159.240 api-partner.spotify.com
+            192.255.159.240 api.spotify.com
+            192.255.159.240 gew1-dealer.spotify.com
+            192.255.159.240 gew1-spclient.spotify.com
+            2.16.56.196 i.scdn.co
+            23.215.2.170 image-cdn-ak.spotifycdn.com
+            199.232.210.250 image-cdn-fa.spotifycdn.com
+            192.255.159.240 spclient.wg.spotify.com
+          '';
       };
 
     homeManagerNixos =
