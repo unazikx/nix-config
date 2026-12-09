@@ -19,8 +19,8 @@
                   title_bar = "on";
                 }
                 {
-                  match.is_focused = false;
-                  opacity = 0.85;
+                  match.is_dialog = true;
+                  title_bar_buttons = [ "close" ];
                 }
                 {
                   match.app_id = "^dev.noctalia.Noctalia$";
@@ -99,6 +99,13 @@
             }
             |> lib.attrValues
             |> lib.flatten;
+
+          layer_rule = [
+            {
+              match.namespace = "^noctalia-panel";
+              blur_ignore_alpha = 1;
+            }
+          ];
         };
       };
   };

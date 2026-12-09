@@ -14,6 +14,7 @@
       let
         meta = zen.programs.desktop.umbriel.meta;
         colors = config.lib.stylix.colors.withHashtag;
+        fonts = config.stylix.fonts;
         cfg = config.programs.umbriel;
       in
       {
@@ -84,6 +85,22 @@
             corner_radius = 12;
             drag_opacity = 0.75;
 
+            title_bar = {
+              height = 32;
+              font = fonts.monospace.name;
+              title_align = "left";
+
+              button_position = "left";
+              buttons = [
+                "maximize"
+                "close"
+              ];
+
+              button_gap = 8;
+              button_glyph = "never";
+              button_background = true;
+            };
+
             blur = {
               enabled = true;
               client_requests = true;
@@ -124,6 +141,16 @@
               # scratchpad_focused = colors.base0C;
               # scratchpad_unfocused = colors.base00;
               outer = colors.base01;
+            };
+
+            title_bar = {
+              background = colors.base00;
+              background_unfocused = colors.base00;
+              text = colors.base05;
+              text_unfocused = colors.base03;
+              close = colors.base08;
+              maximize = colors.base0B;
+              minimize = colors.base0C;
             };
 
             overview = {
@@ -171,8 +198,9 @@
 
             dim_unfocused = {
               enabled = true;
-              duration_ms = 250;
+              duration_ms = 150;
               curve = "linear";
+              dim = 0.6;
             };
 
             layers = {
@@ -185,8 +213,12 @@
           overview = {
             zoom = 0.75;
             background_blur = true;
+            titles = true;
+            close_buttons = false;
             shortcuts = true;
             shortcut_keys = "asdfghjkl";
+
+            spread.all_outputs = false;
           };
 
           layout = {

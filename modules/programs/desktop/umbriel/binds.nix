@@ -47,6 +47,7 @@
 
                   "Space" = norepeat "overview-toggle";
                   "Shift+Space" = norepeat "column-center";
+                  "Alt+Space" = norepeat "overview-toggle spread";
 
                   "T" = "window-toggle-floating";
                   "P" = "window-toggle-pinned";
@@ -106,6 +107,7 @@
               |> lib.concatMapAttrs (
                 key: command: {
                   "Mod+${key}" = "spawn ${command}";
+                  "Mod+Shift+${key}" = "spawn-floating ${command}";
                 }
               )
             )
@@ -119,7 +121,6 @@
                 "Alt+Print" = "screenshot-annotate";
 
                 "Mod+Tab" = "panel-toggle launcher";
-                "Mod+Alt+Space" = "dock-toggle";
 
                 "Mod+A" = "annotate";
                 "Mod+Shift+A" = "caffeine-toggle ";
