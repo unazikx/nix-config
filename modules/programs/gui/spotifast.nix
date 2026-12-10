@@ -27,16 +27,25 @@
       {
         networking.extraHosts =
           # https://github.com/Flowseal/zapret-discord-youtube/issues/1136
+          # https://github.com/Flowseal/zapret-discord-youtube/discussions/12444
           # hosts
           ''
-            192.255.159.240 api-partner.spotify.com
-            192.255.159.240 api.spotify.com
-            192.255.159.240 gew1-dealer.spotify.com
-            192.255.159.240 gew1-spclient.spotify.com
-            2.16.56.196 i.scdn.co
-            23.215.2.170 image-cdn-ak.spotifycdn.com
-            199.232.210.250 image-cdn-fa.spotifycdn.com
-            192.255.159.240 spclient.wg.spotify.com
+            194.110.174.114 spotify.com
+            194.110.174.114 www.spotify.com
+            194.110.174.114 api.spotify.com
+            194.110.174.114 login5.spotify.com
+            194.110.174.114 encore.scdn.co
+            194.110.174.114 gew1-spclient.spotify.com
+            194.110.174.114 spclient.wg.spotify.com
+            194.110.174.114 api-partner.spotify.com
+            194.110.174.114 aet.spotify.com
+            194.110.174.114 accounts.spotify.com
+            194.110.174.114 open.spotify.com
+            194.110.174.114 accounts.scdn.co
+            194.110.174.114 gew1-dealer.spotify.com
+            194.110.174.114 www-growth.scdn.co
+            194.110.174.114 www.scdn.co
+            194.110.174.114 i.scdn.co
           '';
       };
 

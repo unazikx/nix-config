@@ -9,9 +9,8 @@
     # keep-sorted start block=yes newline_separated=yes
     flake-file = {
       type = "github";
-      owner = "mistyttm";
+      owner = "denful";
       repo = "flake-file";
-      ref = "tack-additions";
       group = "core";
     };
     # keep-sorted end

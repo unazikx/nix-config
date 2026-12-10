@@ -65,7 +65,7 @@ url = "github:nixos/flake-compat"
 group = "core"
 
 [inputs.flake-file]
-url = "github:mistyttm/flake-file/tack-additions"
+url = "github:denful/flake-file"
 group = "core"
 
 [inputs.flake-parts]
