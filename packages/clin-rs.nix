@@ -9,13 +9,13 @@
 # appimage until not appeared in nixpkgs
 appimageTools.wrapAppImage (_final: {
   pname = "clin-rs";
-  version = "0.14.2";
+  version = "0.14.3";
 
   src =
     {
       x86_64-linux = fetchurl {
         url = "https://github.com/reekta92/clin-rs/releases/download/v${_final.version}/clin-rs-${_final.version}-x86_64.AppImage";
-        hash = "sha256-HtudpjIQJh0bdWjPxnjbZE5TjCyL6OamHH8d/mAv0r4=";
+        hash = "sha256-soEg4xBojYCvwp8JvnirIkD8mEEPT89nF6EspPBChNs=";
       };
     }
     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");

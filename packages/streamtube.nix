@@ -8,7 +8,7 @@
 
 appimageTools.wrapAppImage (_final: {
   pname = "streamtube";
-  version = "1.0.4";
+  version = "android-v1.2.1";
 
   src =
     {

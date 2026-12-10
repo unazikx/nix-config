@@ -13,10 +13,10 @@ buildFirefoxXpiAddon:
 
   "darkreader" = buildFirefoxXpiAddon {
     pname = "darkreader";
-    version = "4.9.136";
+    version = "4.9.137";
     addonId = "addon@darkreader.org";
-    url = "https://addons.mozilla.org/firefox/downloads/file/5348824/darkreader-4.9.136.xpi";
-    sha256 = "56062910612e7dbc40420539a0b1b9e4b84b0997da5bc4e60e057dfaf0c1050c";
+    url = "https://addons.mozilla.org/firefox/downloads/file/5370005/darkreader-4.9.137.xpi";
+    sha256 = "3706da506ffde8c9f1d4da6bf75b63652d2a2745a597675a598a2e01c397fe3d";
     passthru.skipUpdate = true;
     meta = { };
   };
@@ -103,10 +103,10 @@ buildFirefoxXpiAddon:
 
   "steam-database" = buildFirefoxXpiAddon {
     pname = "steam-database";
-    version = "4.38";
+    version = "4.39";
     addonId = "firefox-extension@steamdb.info";
-    url = "https://addons.mozilla.org/firefox/downloads/file/5354932/steam_database-4.38.xpi";
-    sha256 = "6e55e01ce71a96d9abf8f787efff5c4edf64f82a5408ce909b532abca783bc6f";
+    url = "https://addons.mozilla.org/firefox/downloads/file/5365830/steam_database-4.39.xpi";
+    sha256 = "7325f043584f3b180d290c060416c3614ddb9487fc5a65c1363fd38c5d88cad0";
     passthru.skipUpdate = true;
     meta = { };
   };

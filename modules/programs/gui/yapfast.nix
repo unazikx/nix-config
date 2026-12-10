@@ -15,10 +15,6 @@
         # config,
         ...
       }:
-      let
-        # json = pkgs.formats.json { };
-        # colors = config.lib.stylix.colors.withHashtag;
-      in
       {
         home.packages = [
           self'.packages.yapfast
