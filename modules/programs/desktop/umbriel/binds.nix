@@ -84,12 +84,12 @@
                   "Shift+R" = norepeat "window-cycle-secondary-extent";
                 }
                 // (lib.genAttrs (map (n: toString n) (lib.range 1 meta.workspaceCount)) (
-                  n: "workspace-switch ${n}"
+                  n: "workspace-switch --index ${n}"
                 ))
                 // (lib.listToAttrs (
                   map (n: {
                     name = "Shift+${toString n}";
-                    value = "window-move-to-workspace ${toString n}";
+                    value = "window-move-to-workspace --index ${toString n}";
                   }) (lib.range 1 meta.workspaceCount)
                 ))
               )
