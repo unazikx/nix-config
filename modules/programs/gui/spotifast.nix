@@ -30,22 +30,16 @@
           # https://github.com/Flowseal/zapret-discord-youtube/discussions/12444
           # hosts
           ''
-            194.110.174.114 spotify.com
-            194.110.174.114 www.spotify.com
-            194.110.174.114 api.spotify.com
-            194.110.174.114 login5.spotify.com
-            194.110.174.114 encore.scdn.co
-            194.110.174.114 gew1-spclient.spotify.com
-            194.110.174.114 spclient.wg.spotify.com
-            194.110.174.114 api-partner.spotify.com
-            194.110.174.114 aet.spotify.com
-            194.110.174.114 accounts.spotify.com
-            194.110.174.114 open.spotify.com
-            194.110.174.114 accounts.scdn.co
-            194.110.174.114 gew1-dealer.spotify.com
-            194.110.174.114 www-growth.scdn.co
-            194.110.174.114 www.scdn.co
-            194.110.174.114 i.scdn.co
+            185.4.64.180 api.spotify.com
+            185.4.64.180 login5.spotify.com
+            185.4.64.180 gew1-spclient.spotify.com
+            185.4.64.180 spclient.wg.spotify.com
+            185.4.64.180 api-partner.spotify.com
+            185.4.64.180 aet.spotify.com
+            185.4.64.180 accounts.spotify.com
+            185.4.64.180 open.spotify.com
+            185.4.64.180 gew1-dealer.spotify.com
+            185.4.64.180 i.scdn.co
           '';
       };
 
