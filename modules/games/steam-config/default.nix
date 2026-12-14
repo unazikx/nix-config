@@ -39,6 +39,7 @@
 
     homeManagerNixos =
       {
+        self',
         inputs,
         ...
       }:
@@ -52,7 +53,8 @@
           onSteamRunning = "close";
           # ^^^ close Steam and apply the changes, waiting for any running games to exit first
 
-          defaultCompatTool = "proton_experimental";
+          # defaultCompatTool = "proton_experimental";
+          defaultCompatTool = self'.packages.proton-ge;
 
           displayRatesAsBits = false;
           notifications = true;

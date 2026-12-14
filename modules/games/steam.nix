@@ -77,24 +77,23 @@
             enable = true;
 
             package = pkgs.steam.override {
-              extraPkgs =
-                _:
-                lib.flatten [
-                  config.programs.steam.fontPackages
-                  self'.packages.protonhax
-                ];
+              extraPkgs = _: [
+                self'.packages.protonhax
+              ];
 
-              extraProfile =
-                {
-                  PROTON_ENABLE_WAYLAND = 1;
-                }
-                |> lib.generators.toKeyValue {
-                  mkKeyValue = key: value: "export ${key}=${toString value}";
-                };
+              extraLibraries = _: [
+                config.programs.gamemode.package
+              ];
+
+              extraEnv = {
+                MANGOHUD = "1";
+                PROTON_ENABLE_WAYLAND = "1";
+              };
             };
 
             extraCompatPackages = lib.attrValues {
-              # "GE-Proton" = self'.packages.proton-ge;
+              "Proton-GE" = self'.packages.proton-ge;
+              # "Proton-Cachy" = self'.packages.proton-cachy;
             };
 
             remotePlay.openFirewall = true;
