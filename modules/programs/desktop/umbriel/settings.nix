@@ -55,6 +55,11 @@
               # scroll_wheel_step = 60;
             };
 
+            touchpad = {
+              natural_scroll = false;
+              accel_profile = "adaptive";
+            };
+
             cursor = {
               theme = "";
               size = 24;

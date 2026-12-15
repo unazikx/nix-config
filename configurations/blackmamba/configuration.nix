@@ -68,6 +68,7 @@
       zen.games.hytale
       zen.games.minecraft.prismlauncher
       zen.games.steam
+      zen.hardware.virtualization.winapps
       zen.miscellaneous.bookmarks
       zen.miscellaneous.nix
       zen.miscellaneous.users

@@ -95,6 +95,7 @@
               "/dev/dri"
               "/dev/kvm"
               "/dev/net/tun"
+              "/dev/bus/usb"
             ];
 
             # in NixOS it named -> extraOptions
