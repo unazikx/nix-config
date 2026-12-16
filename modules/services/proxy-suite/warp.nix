@@ -28,36 +28,66 @@
 
     nixos =
       {
-        # self,
-        # lib,
-        # config,
-        # host,
+        config,
         ...
       }:
       {
         services.proxy-suite = {
+          proxy = {
+            enable = true;
+
+            backend = "sing-box";
+            tun.enable = true;
+            # selection = "failover";
+
+            # autoProxy.enable = true;
+
+            # routing = {
+            #   default = "direct";
+
+            #   rules = [
+            #     {
+            #       outbound = "awg-warp";
+
+            #       geoips = [
+            #         # keep-sorted start
+            #         "ru"
+            #         # keep-sorted end
+            #       ];
+
+            #       geosites = [
+            #         # keep-sorted start
+            #         "spotify"
+            #         "google"
+            #         "category-ads-all"
+            #         "youtube"
+            #         # keep-sorted end
+            #       ];
+            #     }
+            #   ];
+            # };
+          };
+
           amneziaWg = {
             enable = true;
 
             profiles = {
-              # llimonix.configFile = config.security.nix-secrets.secrets."llimonix".path;
+              awg-warp = {
+                asOutbound = "interface";
+                configFile = config.security.nix-secrets.secrets."proxy-warp".path;
+              };
             };
+          };
+
+          perAppRouting = {
+            enable = true;
+            tun.enable = true;
           };
         };
 
-        # needs to adapt for security.nix-secrets
-        #
-        # security.nix-secrets.secrets =
-        #   [
-        #     "llimonix"
-        #   ]
-        #   |> (
-        #     list:
-        #     lib.genAttrs list (name: {
-        #       sopsFile = "${self}/secrets/${host.hostName}/${name}.conf";
-        #       format = "binary";
-        #     })
-        #   );
+        security.nix-secrets.secrets = {
+          "proxy-warp" = { };
+        };
       };
   };
 

@@ -49,6 +49,7 @@
       zen.services.caddy
       zen.services.greetd
       zen.services.proxy-suite.tg-ws-proxy
+      zen.services.proxy-suite.warp
       zen.services.proxy-suite.zapret2
       zen.services.qbittorrent
       zen.services.tailscale
