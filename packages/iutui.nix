@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (_final: {
   pname = "iutui";
-  version = "0.5.4";
+  version = "0.6.0";
 
   src =
     {
       x86_64-linux = fetchzip {
         url = "https://github.com/e12jassir/iutui/releases/download/v${_final.version}/iutui_${_final.version}_linux_amd64.tar.gz";
-        hash = "sha256-C8/HG0iXBz9uf0e2PMbEoZjLkQSMpjKxUD4+sS3TuXo=";
+        hash = "sha256-+Cpy6OHBhclxrsRFrMtjn5HUg7zLP5H2kNdr3gEXVW8=";
         stripRoot = false;
       };
     }

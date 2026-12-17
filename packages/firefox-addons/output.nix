@@ -3,10 +3,10 @@ buildFirefoxXpiAddon:
 {
   "bitwarden-password-manager" = buildFirefoxXpiAddon {
     pname = "bitwarden-password-manager";
-    version = "2026.11.0";
+    version = "2026.11.1";
     addonId = "{446900e4-71c2-419f-a6a7-df9c091e268b}";
-    url = "https://addons.mozilla.org/firefox/downloads/file/5278513/bitwarden_password_manager-2026.11.0.xpi";
-    sha256 = "607d6433d9de151a4c51135ad9e70882460d0e0493a9b585f15a9848d5f10b97";
+    url = "https://addons.mozilla.org/firefox/downloads/file/5382183/bitwarden_password_manager-2026.11.1.xpi";
+    sha256 = "ef8bf79f0deb003ff4b1a888327e4dc5122d4e6f8cc14e4920e8246266c815ee";
     passthru.skipUpdate = true;
     meta = { };
   };

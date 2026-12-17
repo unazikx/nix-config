@@ -8,13 +8,13 @@
 
 appimageTools.wrapAppImage (_final: {
   pname = "yapfast";
-  version = "0.5.0";
+  version = "0.5.1";
 
   src =
     {
       x86_64-linux = fetchurl {
         url = "https://github.com/yapfast/yapfast/releases/download/v${_final.version}/Yapfast-${_final.version}-x86_64.AppImage";
-        hash = "sha256-1AUHfUAQbGKg6RB25L/JSXFzt9T0ZtDnA3IkD72bKww=";
+        hash = "sha256-RM4lv7MO8gP2e02nZVKGqjFh+WJwSA7xzwcHQGrLEzA=";
       };
     }
     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");

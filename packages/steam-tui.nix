@@ -8,11 +8,11 @@
 
 stdenv.mkDerivation (_final: {
   pname = "steam-tui";
-  version = "0.5.0";
+  version = "0.5.1";
 
   src = fetchzip {
     url = "https://github.com/vanyapoker/steam-tui/releases/download/v${_final.version}/steam-tui-x86_64-linux.tar.gz";
-    hash = "sha256-PVYOFy30g6/HX1bafeC2LLZd2Z4HU3ziw3Vr+WIYZ7Q=";
+    hash = "sha256-K+lpZLGgZLKWeI+OFSky69JbwzBgMgfaiS71Y5ssmXI=";
     stripRoot = false;
   };
 

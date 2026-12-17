@@ -8,13 +8,13 @@
 
 appimageTools.wrapAppImage (_final: {
   pname = "picoforge";
-  version = "0.9.0";
+  version = "0.11.0-edge.20261216.g5b4d283";
 
   src =
     {
       x86_64-linux = fetchurl {
         url = "https://github.com/librekeys/picoforge/releases/download/v${_final.version}/picoforge_${_final.version}_glibc-2.28_x86-64.AppImage";
-        hash = "sha256-gcEvEpzw5VvJMvlNuXgSBKJauRnZTphe0WAnAU9mv/U=";
+        hash = "sha256-j0BZx4F0Pw6MUEj+0te+oqQkseauY5fQi97ob33AZH4=";
       };
 
       aarch64-linux = fetchurl {

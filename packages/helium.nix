@@ -8,13 +8,13 @@
 
 appimageTools.wrapAppImage (_final: {
   pname = "helium";
-  version = "0.23.1.1";
+  version = "0.23.3.1";
 
   src =
     {
       x86_64-linux = fetchurl {
         url = "https://github.com/imputnet/helium-linux/releases/download/${_final.version}/helium-${_final.version}-x86_64.AppImage";
-        hash = "sha256-wnixBfFwhBQCVGAizUwTXXyxfsbfLhK9olcHcfwMsLY=";
+        hash = "sha256-2Xxfcx017x7F1S7w1cErx8FFkMgvWcKZdZG8EKZOt7Q=";
       };
 
       aarch64-linux = fetchurl {
