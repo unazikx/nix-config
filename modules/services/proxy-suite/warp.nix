@@ -11,6 +11,11 @@
 
     wiki = {
       "AmneziaWG" = {
+        extra = ''
+          if u want use telegram bot you should login to "Личный кабинет"
+          and send your ip from 2ip.io
+        '';
+
         links = [
           {
             name = "warp-generator";

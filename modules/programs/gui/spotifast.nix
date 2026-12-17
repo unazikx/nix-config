@@ -20,35 +20,12 @@
       zen.custom.spotifast
     ];
 
-    nixos =
-      {
-        ...
-      }:
-      {
-        networking.extraHosts =
-          # https://github.com/Flowseal/zapret-discord-youtube/issues/1136
-          # https://github.com/Flowseal/zapret-discord-youtube/discussions/12444
-          # hosts
-          ''
-            185.4.64.180 api.spotify.com
-            185.4.64.180 login5.spotify.com
-            185.4.64.180 gew1-spclient.spotify.com
-            185.4.64.180 spclient.wg.spotify.com
-            185.4.64.180 api-partner.spotify.com
-            185.4.64.180 aet.spotify.com
-            185.4.64.180 accounts.spotify.com
-            185.4.64.180 open.spotify.com
-            185.4.64.180 gew1-dealer.spotify.com
-            185.4.64.180 i.scdn.co
-          '';
-      };
-
     homeManagerNixos =
       {
         self',
         lib,
         config,
-        # host,
+        host,
         # user,
         ...
       }:
@@ -60,7 +37,22 @@
         programs.spotifast = {
           enable = true;
 
-          package = self'.packages.spotifast; # appimage
+          package =
+            if (host.hasAspect zen.services.proxy-suite.warp) then
+              self'.packages.spotifast.overrideAttrs (
+                _final: _prev: {
+                  extraInstallCommands =
+                    (_prev.extraInstallCommands)
+                    +
+                    # bash
+                    ''
+                      substituteInPlace $out/share/applications/spotifast.desktop \
+                        --replace-fail 'Exec=spotifast' 'Exec=proxy-ctl apps run --via awg-warp spotifast'
+                    '';
+                }
+              )
+            else
+              self'.packages.spotifast; # appimage
 
           generate = false;
 
