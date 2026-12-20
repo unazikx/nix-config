@@ -7,13 +7,13 @@
 
 rbw.overrideAttrs (
   _final: _prev: {
-    version = "1.15.0-unstable-2026-12-01";
+    version = "1.15.0-unstable-2026-12-18";
 
     src = fetchFromGitHub {
       owner = "rylos";
       repo = "rbw";
-      rev = "b6b80164596baed17bf1c78cd4a9ded4f3dc2bf9";
-      hash = "sha256-L+JJ/kMdz1iP2D87mcpoL3gY92H0qkASAe/J3yWVI7s=";
+      rev = "98013a4af196c6aee7991cbb20f94a501677b30c";
+      hash = "sha256-WS6/X4ptuVebHu3PpbZ+0PidvSi8fP8W6kLa0PXKrQk=";
     };
 
     cargoHash = "sha256-Egq+gR7HfBrL26UBY8dXj5eAW0Gj9RqoW+LtW0nQWUE=";

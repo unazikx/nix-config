@@ -3,10 +3,10 @@ buildFirefoxXpiAddon:
 {
   "bitwarden-password-manager" = buildFirefoxXpiAddon {
     pname = "bitwarden-password-manager";
-    version = "2026.11.1";
+    version = "2026.11.2";
     addonId = "{446900e4-71c2-419f-a6a7-df9c091e268b}";
-    url = "https://addons.mozilla.org/firefox/downloads/file/5382183/bitwarden_password_manager-2026.11.1.xpi";
-    sha256 = "ef8bf79f0deb003ff4b1a888327e4dc5122d4e6f8cc14e4920e8246266c815ee";
+    url = "https://addons.mozilla.org/firefox/downloads/file/5423211/bitwarden_password_manager-2026.11.2.xpi";
+    sha256 = "c14295d6e4f72220ad9123eb4ea79e081292c8573b7cb35aaa08febdbb843448";
     passthru.skipUpdate = true;
     meta = { };
   };
@@ -43,10 +43,10 @@ buildFirefoxXpiAddon:
 
   "keepassxc-browser" = buildFirefoxXpiAddon {
     pname = "keepassxc-browser";
-    version = "1.10.4.1";
+    version = "1.10.5";
     addonId = "keepassxc-browser@keepassxc.org";
-    url = "https://addons.mozilla.org/firefox/downloads/file/5078406/keepassxc_browser-1.10.4.1.xpi";
-    sha256 = "ae41157a3f017b0773abba2097d5b0056241631d0a38ad36d68d0b24b1a409c1";
+    url = "https://addons.mozilla.org/firefox/downloads/file/5433959/keepassxc_browser-1.10.5.xpi";
+    sha256 = "9fd78c9a71d998fe66976db4baa51a65d317a2eb87075fb9040cebd3755710c1";
     passthru.skipUpdate = true;
     meta = { };
   };
