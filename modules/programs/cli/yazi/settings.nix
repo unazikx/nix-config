@@ -184,7 +184,7 @@
                   jump-to-char
                   mount
                   ouch
-                  restore
+                  # restore # deprecated
                   smart-enter
                   smart-paste
                   toggle-pane
@@ -318,8 +318,6 @@
                   }
                 },
               })
-
-              require("restore"):setup({ show_confirm = true, })
             '';
         };
       };

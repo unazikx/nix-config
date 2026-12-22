@@ -242,14 +242,6 @@
               {
                 on = [
                   "d"
-                  "u"
-                ];
-                run = "plugin restore";
-                desc = "Restore last deleted files";
-              }
-              {
-                on = [
-                  "d"
                   "U"
                 ];
                 run = "shell --block -- clear && trash-restore --overwrite";

@@ -12,7 +12,7 @@ flake-compat = "flake-compat"
 flake-parts = "flake-parts"
 flake-utils = "flake-utils"
 home-manager = "home-manager"
-nixpkgs = ["nixpkgs-lib", "nixpkgs-unstable"]
+nixpkgs = ["nixpkgs", "nixpkgs-lib"]
 
 [inputs.artcraft-flake]
 url = "github:hy4ri/artcraft-flake"
@@ -24,7 +24,7 @@ type = "fetch"
 group = "media"
 
 [inputs.den]
-url = "github:denful/den/feat/specialisations-battery"
+url = "github:denful/den"
 group = "core"
 
 [inputs.devshells]
@@ -145,16 +145,16 @@ group = "games"
 url = "github:nixos/nixos-hardware"
 group = "core"
 
+[inputs.nixpkgs]
+url = "channel:nixos-unstable"
+group = "core"
+
 [inputs.nixpkgs-multiverse]
 url = "github:fzakaria/nixpkgs-multiverse"
 group = "core"
 
 [inputs.nixpkgs-stable]
 url = "channel:nixos-26.11"
-group = "core"
-
-[inputs.nixpkgs-unstable]
-url = "channel:nixos-unstable"
 group = "core"
 
 [inputs.nur]
@@ -166,7 +166,7 @@ url = "github:drupol/pkgs-by-name-for-flake-parts"
 group = "core"
 
 [inputs.proxy-suite-flake]
-url = "github:fufsob/proxy-suite-flake"
+url = "github:fufsob/proxy-suite-flake/ci/update-dependencies"
 group = "service"
 
 [inputs.qutebrowser-adblocks]

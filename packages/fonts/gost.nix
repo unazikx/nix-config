@@ -1,44 +1,26 @@
 {
-  fetchurl,
-  stdenv,
-  unzip,
-  lib,
+  fetchFromGitHub,
+  stdenvNoCC,
 }:
 
-stdenv.mkDerivation (_final: {
-  name = "gost-fonts";
-  version = "20260513003902";
+stdenvNoCC.mkDerivation (_final: {
+  pname = "gost-fonts";
+  version = "0-unstable-2020-10-01";
 
-  srcs =
-    let
-      archive = "https://web.archive.org/web/${_final.version}";
-    in
-    [
-      (fetchurl {
-        url = "${archive}/https://stroydocs.com/web/info/gost_fonts/files/GOST_type_A.zip";
-        hash = "sha256-R6JxAeUi4JNUNdLqqebmg4Lc0QRf3OcaZU6gmC7gkYQ=";
-      })
-      (fetchurl {
-        url = "${archive}/http://stroydocs.com/web/info/gost_fonts/files/GOST_type_B.zip";
-        hash = "sha256-XLADDt2gW0wxaZbJJd/J7Y27hv8DkG9FZPDwJI79myg=";
-      })
-      (fetchurl {
-        url = "${archive}/https://stroydocs.com/web/info/gost_fonts/files/isocpeur.zip";
-        hash = "sha256-RbkrLkOySqICXuB/BkW+EbVckm8tYbUrPztiYU5G9bI=";
-      })
-    ];
+  src = fetchFromGitHub {
+    owner = "Lakovshchikov";
+    repo = "gost-fonts";
+    rev = "37498dccb53439fd0714ba5d8654f6dc46375013";
+    hash = "sha256-evryi5VNGyUhDEmqzZ9OKLorranc1eWkkxuiZ72hYEU=";
+  };
 
+  dontConfigure = true;
   dontBuild = true;
 
-  unpackPhase = ''
-    for src in $srcs; do
-      ${lib.getExe unzip} -j $src
-    done
-  '';
-
   installPhase = ''
-    install -d $out/share/fonts/gost
-    install -m655 *.ttf $out/share/fonts/gost
+    runHook preInstall
+    install -Dm644 *.TTF -t $out/share/fonts/truetype/gost
+    runHook postInstall
   '';
 
   passthru.skipUpdate = true;
@@ -47,8 +29,8 @@ stdenv.mkDerivation (_final: {
   preferLocalBuild = true;
 
   meta = {
-    description = "Russian engineering fonts";
-    homepage = "https://stroydocs.com/info/gost_fonts";
+    description = "Russian GOST 2.304-81 engineering and symbol fonts";
+    homepage = "https://github.com/Lakovshchikov/gost-fonts";
     license = {
       tag = "custom";
       shortName = "copyright";

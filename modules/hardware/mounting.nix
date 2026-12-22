@@ -33,7 +33,6 @@
 
     homeManager =
       {
-        lib,
         user,
         ...
       }:
@@ -46,7 +45,13 @@
               tray = true;
               menu = "flat";
               notify = true;
-              file_manager = lib.mkIf (user.hasAspect zen.programs.gui.nemo) "nemo";
+              file_manager =
+                if (user.hasAspect zen.programs.gui.ski) then
+                  "ski"
+                else if (user.hasAspect zen.programs.gui.nemo) then
+                  "nemo"
+                else
+                  throw "Import file-manager";
             };
           };
         };

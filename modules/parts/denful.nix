@@ -15,7 +15,7 @@
       type = "github";
       owner = "denful";
       repo = "den";
-      ref = "feat/specialisations-battery";
+      # ref = "feat/specialisations-battery";
       group = "core";
     };
 
@@ -51,7 +51,7 @@
       den.batteries.mutual-provider
       den.batteries.primary-user
       den.batteries.self'
-      den.batteries.specialisations
+      # den.batteries.specialisations
       den.batteries.user-aspects
       # keep-sorted end
     ];

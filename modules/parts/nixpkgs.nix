@@ -7,14 +7,14 @@
 {
   flake-file.inputs = {
     # keep-sorted start block=yes newline_separated=yes
-    nixpkgs-stable = {
-      url = "channel:nixos-26.11";
+    nixpkgs = {
+      url = "channel:nixos-unstable";
       group = "core";
       patches = [ ];
     };
 
-    nixpkgs-unstable = {
-      url = "channel:nixos-unstable";
+    nixpkgs-stable = {
+      url = "channel:nixos-26.11";
       group = "core";
       patches = [ ];
     };
@@ -24,8 +24,8 @@
   flake-file.tack = {
     allFollow = {
       nixpkgs = [
+        "nixpkgs"
         "nixpkgs-lib"
-        "nixpkgs-unstable"
       ];
     };
 
