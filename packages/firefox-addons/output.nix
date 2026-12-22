@@ -13,10 +13,10 @@ buildFirefoxXpiAddon:
 
   "darkreader" = buildFirefoxXpiAddon {
     pname = "darkreader";
-    version = "4.9.137";
+    version = "4.9.138";
     addonId = "addon@darkreader.org";
-    url = "https://addons.mozilla.org/firefox/downloads/file/5370005/darkreader-4.9.137.xpi";
-    sha256 = "3706da506ffde8c9f1d4da6bf75b63652d2a2745a597675a598a2e01c397fe3d";
+    url = "https://addons.mozilla.org/firefox/downloads/file/5448875/darkreader-4.9.138.xpi";
+    sha256 = "a0dc9c656e3de2bdc1a99353bf7c0c4108b4d1ad2bee63d82b3af801e8c24394";
     passthru.skipUpdate = true;
     meta = { };
   };
@@ -43,10 +43,10 @@ buildFirefoxXpiAddon:
 
   "keepassxc-browser" = buildFirefoxXpiAddon {
     pname = "keepassxc-browser";
-    version = "1.10.5";
+    version = "1.10.5.1";
     addonId = "keepassxc-browser@keepassxc.org";
-    url = "https://addons.mozilla.org/firefox/downloads/file/5433959/keepassxc_browser-1.10.5.xpi";
-    sha256 = "9fd78c9a71d998fe66976db4baa51a65d317a2eb87075fb9040cebd3755710c1";
+    url = "https://addons.mozilla.org/firefox/downloads/file/5444121/keepassxc_browser-1.10.5.1.xpi";
+    sha256 = "a75986b38f3872d237d88f49a12495226cdeccd1afe19211676d09857809ecbb";
     passthru.skipUpdate = true;
     meta = { };
   };
@@ -113,10 +113,10 @@ buildFirefoxXpiAddon:
 
   "styl-us" = buildFirefoxXpiAddon {
     pname = "styl-us";
-    version = "2.4.19";
+    version = "2.4.20";
     addonId = "{7a7a4a92-a2a0-41d1-9fd7-1e92480d612d}";
-    url = "https://addons.mozilla.org/firefox/downloads/file/5307848/styl_us-2.4.19.xpi";
-    sha256 = "3261b7482ff352783138221387ad9495b3d8d3ddb90ccb99454a0fcd3f47941f";
+    url = "https://addons.mozilla.org/firefox/downloads/file/5439920/styl_us-2.4.20.xpi";
+    sha256 = "1cd88ede475ce540cd8bbbea027e1a82b03384d4d761f8d03f47b33d0cef632f";
     passthru.skipUpdate = true;
     meta = { };
   };
@@ -143,10 +143,10 @@ buildFirefoxXpiAddon:
 
   "ublock-origin" = buildFirefoxXpiAddon {
     pname = "ublock-origin";
-    version = "1.77.4";
+    version = "1.78.0";
     addonId = "uBlock0@raymondhill.net";
-    url = "https://addons.mozilla.org/firefox/downloads/file/5316374/ublock_origin-1.77.4.xpi";
-    sha256 = "5ffd52b863d5a02a639423e90252f7a7f8866c5599e360970f4d1f69dfc4b74a";
+    url = "https://addons.mozilla.org/firefox/downloads/file/5440433/ublock_origin-1.78.0.xpi";
+    sha256 = "47351e2b1a14e7843153a2b8a7dc16d58b9152348abbf81562b631c818d06c2d";
     passthru.skipUpdate = true;
     meta = { };
   };

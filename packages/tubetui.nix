@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (_final: {
   pname = "tubetui";
-  version = "0.13.16";
+  version = "0.13.17";
 
   src =
     {
       x86_64-linux = fetchzip {
         url = "https://github.com/polblancoo/tubetui/releases/download/v${_final.version}/tubetui-x86_64-linux.tar.gz";
-        hash = "sha256-54raeeUM4t5yhcRP6V3lfFHfdJoWsAHqmivLk2zZ3LE=";
+        hash = "sha256-T9gNzL1HR07gwqma6tGnWGRzL15/u9/RRqPkTaZy42E=";
       };
     }
     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
