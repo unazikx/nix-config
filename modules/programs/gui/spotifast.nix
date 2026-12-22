@@ -18,6 +18,7 @@
 
     includes = [
       zen.custom.spotifast
+      zen.services.proxy-suite.warp
     ];
 
     homeManagerNixos =
@@ -25,7 +26,7 @@
         self',
         lib,
         config,
-        host,
+        osConfig,
         # user,
         ...
       }:
@@ -37,22 +38,9 @@
         programs.spotifast = {
           enable = true;
 
-          package =
-            if (host.hasAspect zen.services.proxy-suite.warp) then
-              self'.packages.spotifast.overrideAttrs (
-                _final: _prev: {
-                  extraInstallCommands =
-                    (_prev.extraInstallCommands)
-                    +
-                    # bash
-                    ''
-                      substituteInPlace $out/share/applications/spotifast.desktop \
-                        --replace-fail 'Exec=spotifast' 'Exec=proxy-ctl apps run --via awg-warp spotifast'
-                    '';
-                }
-              )
-            else
-              self'.packages.spotifast; # appimage
+          package = osConfig.lib.proxy-suite.wrapPerApp {
+            profile = "warp";
+          } self'.packages.spotifast; # appimage
 
           generate = false;
 

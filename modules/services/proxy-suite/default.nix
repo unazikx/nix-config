@@ -9,6 +9,7 @@
       type = "github";
       owner = "fufsob";
       repo = "proxy-suite-flake";
+      ref = "ci/update-dependencies";
       group = "service";
     };
     # keep-sorted end
@@ -33,7 +34,26 @@
 
         services.proxy-suite = {
           enable = true;
+
+          userControl = {
+            enable = true;
+            scopes = [
+              "amneziaWg"
+              "outbounds"
+              "perApp"
+              "services"
+              "zapret"
+            ];
+          };
         };
+      };
+
+    user =
+      {
+        ...
+      }:
+      {
+        extraGroups = [ "proxy-admins" ];
       };
   };
 }

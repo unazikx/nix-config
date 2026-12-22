@@ -77,8 +77,8 @@
             enable = true;
 
             profiles = {
-              awg-warp = {
-                asOutbound = "interface";
+              warp = {
+                # asOutbound = "interface";
                 configFile = config.security.nix-secrets.secrets."proxy-warp".path;
               };
             };
@@ -87,6 +87,14 @@
           perAppRouting = {
             enable = true;
             tun.enable = true;
+
+            profiles = [
+              {
+                name = "warp";
+                outbound = "awg:warp";
+                keepRunning = true;
+              }
+            ];
           };
         };
 
