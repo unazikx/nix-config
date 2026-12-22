@@ -16,8 +16,12 @@
         pkgs,
         lib,
         host,
+        config,
         ...
       }:
+      let
+        cfg = config.programs.steam.config;
+      in
       {
         programs.steam.config = {
           apps =
@@ -131,7 +135,7 @@
 
               "1262580" = {
                 name = "Need For Speed: Payback";
-                compatTool = "proton_experimental";
+                compatTool = cfg.defaultCompatTool;
                 language = "russian";
                 env.PROTON_EAC_RUNTIME = 1;
                 args = [ "-skip-launcher" ];
@@ -417,7 +421,7 @@
                   "proxy-ctl"
                   "apps"
                   "run"
-                  "warp"
+                  "home"
                 ];
               };
 
@@ -1049,6 +1053,7 @@
 
               "785790" = {
                 name = "WHAT THE GOLF";
+                compatTool = cfg.defaultCompatTool;
               };
 
               "80" = {
@@ -1159,6 +1164,7 @@
               # keep-sorted end
             }
             |> lib.mkGames {
+              # compatTool = cfg.defaultCompatTool |> lib.mkDefault;
               allowDownloadsWhileRunning = "always" |> lib.mkDefault;
             };
         };

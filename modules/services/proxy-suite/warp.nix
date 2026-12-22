@@ -38,47 +38,10 @@
       }:
       {
         services.proxy-suite = {
-          proxy = {
-            enable = true;
-
-            backend = "sing-box";
-            tun.enable = true;
-            # selection = "failover";
-
-            # autoProxy.enable = true;
-
-            # routing = {
-            #   default = "direct";
-
-            #   rules = [
-            #     {
-            #       outbound = "awg-warp";
-
-            #       geoips = [
-            #         # keep-sorted start
-            #         "ru"
-            #         # keep-sorted end
-            #       ];
-
-            #       geosites = [
-            #         # keep-sorted start
-            #         "spotify"
-            #         "google"
-            #         "category-ads-all"
-            #         "youtube"
-            #         # keep-sorted end
-            #       ];
-            #     }
-            #   ];
-            # };
-          };
-
           amneziaWg = {
             enable = true;
-
             profiles = {
               warp = {
-                # asOutbound = "interface";
                 configFile = config.security.nix-secrets.secrets."proxy-warp".path;
               };
             };
@@ -86,13 +49,10 @@
 
           perAppRouting = {
             enable = true;
-            tun.enable = true;
-
             profiles = [
               {
-                name = "warp";
+                name = "home";
                 outbound = "awg:warp";
-                keepRunning = true;
               }
             ];
           };

@@ -39,7 +39,7 @@
           enable = true;
 
           package = osConfig.lib.proxy-suite.wrapPerApp {
-            profile = "warp";
+            profile = "home";
           } self'.packages.spotifast; # appimage
 
           generate = false;
