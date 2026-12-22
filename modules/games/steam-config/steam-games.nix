@@ -1,4 +1,5 @@
 {
+  zen,
   ...
 }:
 
@@ -14,6 +15,7 @@
       {
         pkgs,
         lib,
+        host,
         ...
       }:
       {
@@ -84,6 +86,10 @@
                 name = "Gloomwood";
               };
 
+              "115100" = {
+                name = "Costume Quest";
+              };
+
               "1154810" = {
                 name = "Going Under";
                 language = "russian";
@@ -131,8 +137,13 @@
                 args = [ "-skip-launcher" ];
               };
 
+              "1274230" = {
+                name = "Legend of Kendor";
+              };
+
               "1296360" = {
                 name = "Archvale";
+                language = "russian";
               };
 
               "1304680" = {
@@ -150,6 +161,10 @@
               "1337520" = {
                 name = "Risk of Rain: Returns";
                 language = "russian";
+              };
+
+              "1364690" = {
+                name = "First Racer";
               };
 
               "1390190" = {
@@ -207,6 +222,10 @@
 
               "1640300" = {
                 name = "Project Warlock 2";
+              };
+
+              "1656780" = {
+                name = "Hero's Hour";
               };
 
               "1657630" = {
@@ -345,6 +364,10 @@
                 name = "The Elder Scrolls IV: Oblivion";
               };
 
+              "2237970" = {
+                name = "Outpath";
+              };
+
               "22600" = {
                 name = "Worms: Reloaded";
                 language = "russian";
@@ -378,9 +401,24 @@
                 language = "russian";
               };
 
+              "238460" = {
+                name = "BattleBlock Theater";
+                language = "russian";
+              };
+
               "239140" = {
                 name = "Dying Light";
                 language = "russian";
+              };
+
+              "2406770" = {
+                name = "Bodycam";
+                wrappers = lib.mkIf (host.hasAspect zen.services.proxy-suite.warp) [
+                  "proxy-ctl"
+                  "apps"
+                  "run"
+                  "warp"
+                ];
               };
 
               "242760" = {
@@ -435,18 +473,12 @@
                 language = "russian";
               };
 
+              "261640" = {
+                name = "Borderlands The PreSequel";
+              };
+
               "2617700" = {
                 name = "Tinkerlands";
-                files = {
-                  prefix.patch = {
-                    "drive_c/users/steamuser/AppData/Local/Tinkerlands/useroptions.conf" = {
-                      format = "json";
-                      content = {
-                        language = 9.0; # russian
-                      };
-                    };
-                  };
-                };
               };
 
               "2629230" = {
@@ -473,6 +505,14 @@
                 name = "Parking Garage Rally Circuit";
               };
 
+              "2747550" = {
+                name = "Bloodshed";
+              };
+
+              "275180" = {
+                name = "Costume Quest: 2";
+              };
+
               "275850" = {
                 name = "No Man's Sky";
                 language = "russian";
@@ -480,6 +520,10 @@
 
               "2764460" = {
                 name = "Sandustry";
+              };
+
+              "280220" = {
+                name = "Creeper World 3: Arc Eternal";
               };
 
               "2873080" = {
@@ -532,6 +576,10 @@
                 name = "Coffee Talk Tokyo";
               };
 
+              "3165740" = {
+                name = "Minato";
+              };
+
               "321400" = {
                 name = "Supraball";
               };
@@ -550,6 +598,10 @@
 
               "322500" = {
                 name = "SUPERHOT";
+              };
+
+              "3247750" = {
+                name = "Mycopunk";
               };
 
               "325210" = {
@@ -627,6 +679,10 @@
                 name = "ASTRONEER";
               };
 
+              "362890" = {
+                name = "Black_";
+              };
+
               "367520" = {
                 name = "Hollow Knight";
               };
@@ -670,6 +726,10 @@
                 betaBranch = "x86-64";
               };
 
+              "4026250" = {
+                name = "Project PITT";
+              };
+
               "4075620" = {
                 name = "Combolands";
               };
@@ -711,6 +771,10 @@
                 language = "russian";
               };
 
+              "4364930" = {
+                name = "Birb";
+              };
+
               "446020" = {
                 name = "Jalopy";
               };
@@ -738,8 +802,12 @@
                 language = "russian";
               };
 
+              "4654120" = {
+                name = "Graveyard Orbit";
+              };
+
               "4890770" = {
-                name = "Intravenous: Borderline";
+                name = "Intravenous 3: Borderline";
               };
 
               "489830" = {
@@ -804,7 +872,7 @@
               };
 
               "5228920" = {
-                name = "Brick by Brick";
+                name = "Brick by Brick Tidy Up the Small Town";
                 language = "russian";
               };
 
@@ -812,13 +880,34 @@
                 name = "Satisfactory";
               };
 
+              "5295330" = {
+                name = "Water TD";
+              };
+
               "5331850" = {
                 name = "FLYBRAIN LAB";
                 language = "russian";
               };
 
+              "5345040" = {
+                name = "Stick A Fork";
+              };
+
+              "5520870" = {
+                name = "Carrot Planet";
+              };
+
+              "5527800" = {
+                name = "No Asteroids";
+                language = "russian";
+              };
+
               "562860" = {
                 name = "Ion Fury";
+              };
+
+              "5711280" = {
+                name = "Vampire Party";
               };
 
               "571740" = {
@@ -940,6 +1029,10 @@
                 language = "russian";
               };
 
+              "743450" = {
+                name = "Monster Prom";
+              };
+
               "751780" = {
                 name = "Forager";
               };
@@ -952,6 +1045,10 @@
                 name = "Scarlet Nexus";
                 compatTool = "proton_8";
                 language = "russian";
+              };
+
+              "785790" = {
+                name = "WHAT THE GOLF";
               };
 
               "80" = {
@@ -1021,6 +1118,10 @@
                 language = "russian";
               };
 
+              "8980" = {
+                name = "Borderlands Game of the Year";
+              };
+
               "914800" = {
                 name = "Coffee Talk";
               };
@@ -1032,6 +1133,11 @@
 
               "932850" = {
                 name = "Simmiland";
+              };
+
+              "940710" = {
+                name = "Colt Canyon";
+                language = "russian";
               };
 
               "962130" = {
