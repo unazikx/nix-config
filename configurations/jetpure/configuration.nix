@@ -65,6 +65,7 @@
   zen.users.nixzoid = {
     includes = [
       # keep-sorted start
+      zen.games.cordial
       zen.games.gale
       zen.games.heroic
       zen.games.heronite
