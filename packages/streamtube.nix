@@ -51,7 +51,9 @@ appimageTools.wrapAppImage (_final: {
   extraInstallCommands =
     # bash
     ''
-      install -Dm444 ${_final.contents}/io.github.avaneesh_inamdar.StreamTube.desktop -t $out/share/applications
+      install -Dm444 ${_final.contents}/io.github.avaneesh_inamdar.StreamTube.desktop \
+        -t $out/share/applications
+
       cp -r ${_final.contents}/usr/share/icons $out/share
     '';
 

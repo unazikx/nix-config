@@ -43,7 +43,7 @@ appimageTools.wrapAppImage (_final: {
          -t $out/share/applications
 
       substituteInPlace $out/share/applications/io.github.luohoa97.Cordial.desktop \
-        --replace 'Exec=cordial-shell' 'Exec=cordial'
+        --replace-fail 'Exec=cordial-shell' 'Exec=cordial'
 
       cp -r ${_final.contents}/usr/share/icons $out/share
     '';

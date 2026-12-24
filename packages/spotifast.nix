@@ -46,7 +46,9 @@ appimageTools.wrapAppImage (_final: {
   extraInstallCommands =
     # bash
     ''
-      install -Dm444 ${_final.contents}/spotifast.desktop -t $out/share/applications
+      install -Dm444 ${_final.contents}/spotifast.desktop \
+        -t $out/share/applications
+
       cp -r ${_final.contents}/usr/share/icons $out/share
     '';
 

@@ -50,6 +50,7 @@ appimageTools.wrapAppImage (_final: {
     # bash
     ''
       install -Dm444 ${_final.contents}/app.heronite.Heronite.desktop -t $out/share/applications
+
       substituteInPlace $out/share/applications/app.heronite.Heronite.desktop \
         --replace-fail 'Exec=heronite-rs' 'Exec=heronite'
 

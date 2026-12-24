@@ -37,7 +37,7 @@ appimageTools.wrapAppImage (_final: {
     ''
       install -Dm444 ${_final.contents}/helium.desktop -t $out/share/applications
       substituteInPlace $out/share/applications/helium.desktop \
-        --replace 'Exec=AppRun' 'Exec=helium'
+        --replace-fail 'Exec=AppRun' 'Exec=helium'
 
       cp -r ${_final.contents}/usr/share/icons $out/share
     '';

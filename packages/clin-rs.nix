@@ -36,6 +36,18 @@ appimageTools.wrapAppImage (_final: {
     _pkgs.curl
   ];
 
+  extraInstallCommands =
+    # bash
+    ''
+      install -Dm444 ${_final.contents}/usr/share/applications/clin.desktop \
+         -t $out/share/applications
+
+      substituteInPlace $out/share/applications/clin.desktop \
+        --replace-fail 'Exec=clin' 'Exec=clin-rs'
+
+      cp -r ${_final.contents}/usr/share/icons $out/share
+    '';
+
   passthru.updateScript = nix-update-script { };
 
   meta = {
