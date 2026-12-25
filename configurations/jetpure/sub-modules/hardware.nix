@@ -22,7 +22,7 @@
         ];
 
         boot = {
-          kernelPackages = lib.mkForce pkgs.linuxPackages_xanmod;
+          kernelPackages = lib.mkForce pkgs.linuxPackages_zen;
 
           # kernelPackages =
           #   (pkgs.linuxKernel.packagesFor (
