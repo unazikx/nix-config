@@ -13,13 +13,16 @@
 
     includes = [
       zen.custom._64gram
+      zen.services.proxy-suite.warp
       zen.styles.walogram
     ];
 
     homeManager =
       {
+        pkgs,
         lib,
         config,
+        osConfig,
         ...
       }:
       let
@@ -28,6 +31,10 @@
       {
         programs._64gram = {
           enable = true;
+
+          package = osConfig.lib.proxy-suite.wrapPerApp {
+            profile = "home";
+          } pkgs._64gram;
 
           settings = {
             # keep-sorted start block=yes
