@@ -105,6 +105,10 @@
               match.namespace = "^noctalia-panel";
               blur_ignore_alpha = 1;
             }
+            {
+              match.namespace = "^noctalia-osd";
+              blur_ignore_alpha = 1;
+            }
           ];
         };
       };
