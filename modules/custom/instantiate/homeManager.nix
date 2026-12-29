@@ -29,13 +29,6 @@
 
             pkgs = inputs.nixpkgs.legacyPackages.${home.system};
 
-            lib = import ./_lib.nix {
-              inherit
-                inputs
-                lib
-                ;
-            };
-
             extraSpecialArgs = {
               inherit
                 self

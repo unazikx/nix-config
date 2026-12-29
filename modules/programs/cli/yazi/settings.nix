@@ -52,28 +52,40 @@
             ] (_: "center");
 
             plugin = {
-              prepend_previewers =
-                [
-                  (lib.yazi.mkPluginMime "office" [
-                    "application/ms-*"
-                    "application/msword"
-                    "application/oasis.*"
-                    "application/openxmlformats-officedocument.*"
-                  ])
-                  (lib.yazi.mkPluginMime "ouch --archive-icon=''" [
-                    "application/{*zip,tar,bzip2,7z*,rar,xz,zstd,java-archive}"
-                  ])
-                  (lib.yazi.mkPluginUrl ''faster-piper -- CLICOLOR_FORCE=1 glow -w=$w -s=dracula -- "$1"'' [
-                    "*.md"
-                  ])
-                  (lib.yazi.mkPluginUrl "comicthumb" [
-                    "*.cb[7rz]"
-                  ])
-                  (lib.yazi.mkPluginMime "djvu-view" [
-                    "image/djvu"
-                  ])
-                ]
-                |> lib.mkMerge;
+              prepend_previewers = [
+                {
+                  mime = "application/ms-*";
+                  run = "office";
+                }
+                {
+                  mime = "application/msword";
+                  run = "office";
+                }
+                {
+                  mime = "application/oasis.*";
+                  run = "office";
+                }
+                {
+                  mime = "application/openxmlformats-officedocument.*";
+                  run = "office";
+                }
+                {
+                  mime = "application/{*zip,tar,bzip2,7z*,rar,xz,zstd,java-archive}";
+                  run = "ouch --archive-icon=''";
+                }
+                {
+                  url = "*.md";
+                  run = ''faster-piper -- CLICOLOR_FORCE=1 glow -w=$w -s=dracula -- "$1"'';
+                }
+                {
+                  url = "*.cb[7rz]";
+                  run = "comicthumb";
+                }
+                {
+                  mime = "image/djvu";
+                  run = "djvu-view";
+                }
+              ];
 
               prepend_fetchers = [
                 {

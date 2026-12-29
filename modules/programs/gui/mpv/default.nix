@@ -12,10 +12,10 @@
     '';
 
     includes = [
-      zen.programs.gui.mpv.anime4k
       zen.programs.gui.mpv.bindings
       zen.programs.gui.mpv.scripts
       zen.programs.gui.mpv.settings
+      zen.programs.gui.mpv.shaders
       zen.programs.gui.mpv.theme
     ];
 

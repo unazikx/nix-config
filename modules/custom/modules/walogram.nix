@@ -2,6 +2,7 @@
   zen.custom.walogram = {
     homeManager =
       {
+        inputs,
         pkgs,
         lib,
         config,
@@ -9,7 +10,7 @@
       }:
       {
         imports = lib.singleton (
-          lib.stylix.mkTarget
+          import "${inputs.stylix}/stylix/mk-target.nix"
             {
               name = "walogram";
               humanName = "walogram";

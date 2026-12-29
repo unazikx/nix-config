@@ -12,6 +12,7 @@
       }:
       let
         colors = config.lib.stylix.colors;
+        mkHSL = import ./_mkHSL.nix lib colors;
       in
       {
         services.glance.settings = {
@@ -34,28 +35,28 @@
           theme =
             {
               contrast-multiplier = 1.0;
-              background-color = lib.mkHsl colors "base00";
-              primary-color = lib.mkHsl colors "base05";
-              positive-color = lib.mkHsl colors "base0A";
-              negative-color = lib.mkHsl colors "base08";
+              background-color = mkHSL "base00";
+              primary-color = mkHSL "base05";
+              positive-color = mkHSL "base0A";
+              negative-color = mkHSL "base08";
               light = false;
 
               presets = {
                 stylix-dark = {
                   contrast-multiplier = 1.0;
-                  background-color = lib.mkHsl colors "base00";
-                  primary-color = lib.mkHsl colors "base05";
-                  positive-color = lib.mkHsl colors "base0A";
-                  negative-color = lib.mkHsl colors "base08";
+                  background-color = mkHSL "base00";
+                  primary-color = mkHSL "base05";
+                  positive-color = mkHSL "base0A";
+                  negative-color = mkHSL "base08";
                   light = false;
                 };
 
                 stylix-light = {
                   contrast-multiplier = 1.0;
-                  background-color = lib.mkHsl colors "base05";
-                  primary-color = lib.mkHsl colors "base00";
-                  positive-color = lib.mkHsl colors "base0B";
-                  negative-color = lib.mkHsl colors "base08";
+                  background-color = mkHSL "base05";
+                  primary-color = mkHSL "base00";
+                  positive-color = mkHSL "base0B";
+                  negative-color = mkHSL "base08";
                   light = true;
                 };
               };
@@ -205,7 +206,7 @@
                               {
                                 title = "General links...";
                                 same-tab = true;
-                                color = lib.mkHsl colors "base08";
+                                color = mkHSL "base08";
                                 links = [
                                   (website "mail.google.com" {
                                     title = "Gmail";
@@ -236,7 +237,7 @@
                               {
                                 title = "NixOS useful...";
                                 same-tab = true;
-                                color = lib.mkHsl colors "base0D";
+                                color = mkHSL "base0D";
                                 links = [
                                   (website "search.nixos.org/options?channel=unstable" {
                                     title = "NixOS Search";
@@ -258,7 +259,7 @@
                               {
                                 title = "Social...";
                                 same-tab = true;
-                                color = lib.mkHsl colors "base0B";
+                                color = mkHSL "base0B";
                                 links = [
                                   (website "anilist.co" {
                                     title = "Anilist";

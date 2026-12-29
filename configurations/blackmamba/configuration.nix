@@ -1,4 +1,5 @@
 {
+  den,
   zen,
   ...
 }:
@@ -64,6 +65,7 @@
   zen.users.hackerx = {
     includes = [
       # keep-sorted start
+      den.batteries.primary-user
       zen.games.heronite
       zen.games.hytale
       zen.games.minecraft.prismlauncher

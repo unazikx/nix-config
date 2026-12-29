@@ -27,13 +27,6 @@
               modules
               ;
 
-            lib = import ./_lib.nix {
-              inherit
-                inputs
-                lib
-                ;
-            };
-
             specialArgs = {
               inherit
                 self

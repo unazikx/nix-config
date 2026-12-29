@@ -2,12 +2,13 @@
   zen.custom.obs-studio = {
     homeManager =
       {
+        inputs,
         lib,
         ...
       }:
       {
         imports = lib.singleton (
-          lib.stylix.mkTarget
+          import "${inputs.stylix}/stylix/mk-target.nix"
             {
               name = "obs-studio";
               humanName = "OBS Studio";

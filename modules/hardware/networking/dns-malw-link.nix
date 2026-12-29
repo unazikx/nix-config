@@ -60,7 +60,8 @@
                   "gew1-dealer.spotify.com"
                   "www-growth.scdn.co"
                 ]
-                |> lib.escapeDomains
+                |> map (domain: " -e'/.*${lib.escapeRegex domain}.*/d'")
+                |> lib.concatStringsSep " "
               } $source > $out
             ''
           )

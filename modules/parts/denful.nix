@@ -45,11 +45,11 @@
       # http://den.denful.dev/reference/batteries
       # keep-sorted start
       den.batteries.define-user
+      den.batteries.flake-scope
       den.batteries.host-aspects
       den.batteries.hostname
       den.batteries.inputs'
       den.batteries.mutual-provider
-      den.batteries.primary-user
       den.batteries.self'
       # den.batteries.specialisations
       den.batteries.user-aspects

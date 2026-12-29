@@ -18,12 +18,24 @@
       let
         steamapps = "${config.xdg.dataHome}/Steam/steamapps";
         cfg = config.programs.steam.config;
+
+        mkGames = (
+          options:
+          lib.mapAttrs (
+            _: attrs:
+            [
+              options
+              attrs
+            ]
+            |> lib.mkMerge
+          )
+        );
       in
       {
         programs.steam.config = {
           nonSteamApps =
             [
-              (lib.mkGames
+              (mkGames
                 {
                   enable = lib.mkDefault false; # by default disabled
                   env = {
@@ -37,7 +49,7 @@
                 }
               )
 
-              (lib.mkGames
+              (mkGames
                 {
                   enable = lib.mkDefault false; # by default disabled
                   compatTool = cfg.defaultCompatTool;

@@ -2,6 +2,7 @@
   zen.custom.blockbench = {
     homeManager =
       {
+        inputs,
         pkgs,
         lib,
         config,
@@ -13,7 +14,7 @@
       in
       {
         imports = lib.singleton (
-          lib.stylix.mkTarget
+          import "${inputs.stylix}/stylix/mk-target.nix"
             {
               name = "blockbench";
               humanName = "Blockbench";

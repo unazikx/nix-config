@@ -2,12 +2,13 @@
   zen.custom.eilmeldung = {
     homeManager =
       {
+        inputs,
         lib,
         ...
       }:
       {
         imports = lib.singleton (
-          lib.stylix.mkTarget
+          import "${inputs.stylix}/stylix/mk-target.nix"
             {
               name = "spotatui";
               humanName = "Spotatui";

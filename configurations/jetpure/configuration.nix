@@ -1,4 +1,5 @@
 {
+  den,
   zen,
   ...
 }:
@@ -64,6 +65,7 @@
   zen.users.nixzoid = {
     includes = [
       # keep-sorted start
+      den.batteries.primary-user
       zen.games.cordial
       zen.games.gale
       zen.games.heroic

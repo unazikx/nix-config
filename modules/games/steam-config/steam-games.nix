@@ -21,6 +21,25 @@
       }:
       let
         cfg = config.programs.steam.config;
+
+        mkGames = (
+          options:
+          lib.mapAttrs (
+            _: attrs:
+            [
+              options
+              attrs
+            ]
+            |> lib.mkMerge
+          )
+        );
+
+        viaWarp = lib.mkIf (host.hasAspect zen.services.proxy-suite.warp) [
+          "proxy-ctl"
+          "apps"
+          "run"
+          "home"
+        ];
       in
       {
         programs.steam.config = {
@@ -230,6 +249,7 @@
 
               "1656780" = {
                 name = "Hero's Hour";
+                compatTool = cfg.defaultCompatTool;
               };
 
               "1657630" = {
@@ -417,12 +437,7 @@
 
               "2406770" = {
                 name = "Bodycam";
-                wrappers = lib.mkIf (host.hasAspect zen.services.proxy-suite.warp) [
-                  "proxy-ctl"
-                  "apps"
-                  "run"
-                  "home"
-                ];
+                wrappers = viaWarp;
               };
 
               "242760" = {
@@ -528,6 +543,7 @@
 
               "280220" = {
                 name = "Creeper World 3: Arc Eternal";
+                compatTool = cfg.defaultCompatTool;
               };
 
               "2873080" = {
@@ -1163,7 +1179,7 @@
               };
               # keep-sorted end
             }
-            |> lib.mkGames {
+            |> mkGames {
               # compatTool = cfg.defaultCompatTool |> lib.mkDefault;
               allowDownloadsWhileRunning = "always" |> lib.mkDefault;
             };
