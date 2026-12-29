@@ -21,7 +21,7 @@ stdenv.mkDerivation (_final: {
         hash = "sha256-T9gNzL1HR07gwqma6tGnWGRzL15/u9/RRqPkTaZy42E=";
       };
     }
-    .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+    ."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
 
   nativeBuildInputs = [
     autoPatchelfHook

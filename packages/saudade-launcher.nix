@@ -16,7 +16,7 @@ appimageTools.wrapAppImage (_final: {
         hash = "sha256-+9jhZXXI20od/1VZdX8U0UZkaG7oQKc0bfIbdEWbqjM=";
       };
     }
-    .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+    ."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
 
   contents = appimageTools.extract {
     inherit (_final)
