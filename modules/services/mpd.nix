@@ -15,7 +15,7 @@
       zen.services.playerctld
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         lib,
         config,

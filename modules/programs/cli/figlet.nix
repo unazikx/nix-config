@@ -19,7 +19,7 @@
       generate cool stylished words
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         ...

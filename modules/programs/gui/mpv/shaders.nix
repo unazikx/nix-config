@@ -15,7 +15,7 @@
           };
       in
       {
-        nixzoid.homeManager =
+        nixzoid.homeManagerNixos =
           {
             pkgs,
             lib,
@@ -42,7 +42,7 @@
             };
           };
 
-        hackerx.homeManager =
+        hackerx.homeManagerNixos =
           {
             pkgs,
             lib,

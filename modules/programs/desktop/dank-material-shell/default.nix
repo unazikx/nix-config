@@ -34,7 +34,7 @@
       zen.programs.desktop.dank-material-shell.theme
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         inputs,
         pkgs,

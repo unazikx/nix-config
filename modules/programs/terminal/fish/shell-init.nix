@@ -4,7 +4,7 @@
 
 {
   zen.programs.terminal.fish.shell-init = {
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

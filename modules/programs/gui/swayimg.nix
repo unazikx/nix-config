@@ -10,7 +10,7 @@
       glitches on niri?
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         lib,
         config,

@@ -20,7 +20,7 @@
       zen.programs.gui.easy-effects.thinkpadT14
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         inputs,
         pkgs,

@@ -1,6 +1,6 @@
 {
   zen.custom.portproton-qt = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

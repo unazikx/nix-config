@@ -24,7 +24,7 @@
       zen.custom.xmcl
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         inputs,
         pkgs,

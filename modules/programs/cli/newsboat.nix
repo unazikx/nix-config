@@ -9,7 +9,7 @@
       for youtube feeds use pkg yt-id
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

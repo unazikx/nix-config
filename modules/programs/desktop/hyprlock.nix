@@ -16,7 +16,7 @@
         security.pam.services.hyprlock = { };
       };
 
-    homeManager =
+    homeManagerNixos =
       {
         self',
         lib,

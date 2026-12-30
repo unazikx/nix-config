@@ -1,6 +1,6 @@
 {
   zen.custom.sunsetr = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

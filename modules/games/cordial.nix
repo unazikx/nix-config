@@ -34,7 +34,7 @@
       native roblox launcher for linux
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         self',
         pkgs,

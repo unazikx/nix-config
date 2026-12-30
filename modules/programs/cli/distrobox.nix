@@ -15,7 +15,7 @@
       zen.hardware.virtualization.podman
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

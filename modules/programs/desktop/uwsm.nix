@@ -18,7 +18,7 @@
         };
       };
 
-    homeManager =
+    homeManagerNixos =
       {
         config,
         ...

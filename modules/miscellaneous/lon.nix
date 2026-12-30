@@ -21,7 +21,7 @@
         };
       };
 
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         ...

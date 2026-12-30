@@ -14,7 +14,7 @@
       zen.custom.spotatui
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

@@ -4,7 +4,7 @@
 
 {
   zen.programs.gui.librewolf.extensions = {
-    homeManager =
+    homeManagerNixos =
       {
         self',
         config,

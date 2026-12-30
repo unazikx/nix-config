@@ -4,7 +4,7 @@
 
 {
   zen.programs.desktop.niri.settings = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

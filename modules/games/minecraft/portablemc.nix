@@ -9,7 +9,7 @@
       by default uses ~/.minecraft
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

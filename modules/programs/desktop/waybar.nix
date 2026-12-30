@@ -9,7 +9,7 @@
       nothing garbage
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

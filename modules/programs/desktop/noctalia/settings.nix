@@ -5,7 +5,7 @@
 
 {
   zen.programs.desktop.noctalia.settings = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

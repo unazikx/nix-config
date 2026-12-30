@@ -1,6 +1,6 @@
 {
   zen.custom.strom = {
-    homeManager =
+    homeManagerNixos =
       {
         lib,
         config,

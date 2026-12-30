@@ -14,7 +14,7 @@
       zen.custom.blockbench
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

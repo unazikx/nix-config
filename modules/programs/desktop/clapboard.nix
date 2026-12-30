@@ -15,7 +15,7 @@
       zen.programs.desktop.tofi
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

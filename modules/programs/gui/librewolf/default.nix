@@ -34,7 +34,7 @@
       zen.programs.gui.librewolf.settings
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

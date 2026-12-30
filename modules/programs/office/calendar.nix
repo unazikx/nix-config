@@ -9,7 +9,7 @@
       zen.programs.office.vdirsyncer
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         config,
         ...

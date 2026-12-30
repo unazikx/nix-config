@@ -10,7 +10,7 @@
       > cd pcRyaz<ENTER>
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

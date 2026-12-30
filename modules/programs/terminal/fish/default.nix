@@ -36,7 +36,7 @@
         programs.fish.enable = true;
       };
 
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

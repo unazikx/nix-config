@@ -1,6 +1,6 @@
 {
   zen.custom.davinci-resolve = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

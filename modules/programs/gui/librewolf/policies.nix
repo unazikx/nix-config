@@ -4,7 +4,7 @@
 
 {
   zen.programs.gui.librewolf.policies = {
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

@@ -4,7 +4,7 @@
 
 {
   zen.programs.desktop.niri.waybar = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

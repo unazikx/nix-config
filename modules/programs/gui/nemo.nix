@@ -11,7 +11,7 @@
       > dconf dump /org/nemo/
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

@@ -19,7 +19,7 @@
       raycast like launcher
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         inputs',
         pkgs,

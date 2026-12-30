@@ -4,7 +4,7 @@
 
 {
   zen.programs.editors.helix.settings = {
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

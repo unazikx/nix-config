@@ -13,7 +13,7 @@
       zen.custom.lowfi
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

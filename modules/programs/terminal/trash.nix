@@ -16,7 +16,7 @@
       zen.custom.trash
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

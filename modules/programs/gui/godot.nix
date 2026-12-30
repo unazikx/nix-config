@@ -9,7 +9,7 @@
       works on GDScript and C#
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

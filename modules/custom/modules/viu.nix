@@ -1,6 +1,6 @@
 {
   zen.custom.viu = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

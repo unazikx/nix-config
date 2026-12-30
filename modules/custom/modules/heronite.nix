@@ -1,6 +1,6 @@
 {
   zen.custom.heronite = {
-    homeManager =
+    homeManagerNixos =
       {
         inputs,
         pkgs,

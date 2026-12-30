@@ -1,6 +1,6 @@
 {
   zen.custom._64gram = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

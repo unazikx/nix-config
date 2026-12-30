@@ -1,6 +1,6 @@
 {
   zen.custom.occt = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

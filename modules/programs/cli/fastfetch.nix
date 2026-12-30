@@ -12,7 +12,7 @@
       > fastfetch --list-presets
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

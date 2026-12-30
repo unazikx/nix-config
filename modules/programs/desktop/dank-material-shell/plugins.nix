@@ -4,7 +4,7 @@
 
 {
   zen.programs.desktop.dank-material-shell.plugins = {
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

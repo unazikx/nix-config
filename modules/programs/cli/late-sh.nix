@@ -20,7 +20,7 @@
       companion CLI for local audio playback
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         inputs',
         ...

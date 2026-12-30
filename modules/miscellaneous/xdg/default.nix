@@ -12,7 +12,7 @@
       zen.miscellaneous.xdg.user-dirs
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

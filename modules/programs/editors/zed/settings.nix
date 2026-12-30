@@ -8,7 +8,7 @@
       just audio visualizer
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         lib,
         config,

@@ -13,7 +13,7 @@
       zen.programs.desktop.tofi
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

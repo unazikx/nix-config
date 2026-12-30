@@ -4,7 +4,7 @@
 
 {
   zen.programs.gui.librewolf.bookmarks = {
-    homeManager =
+    homeManagerNixos =
       {
         lib,
         user,

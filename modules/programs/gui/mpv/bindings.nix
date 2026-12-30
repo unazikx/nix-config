@@ -4,7 +4,7 @@
 
 {
   zen.programs.gui.mpv.bindings = {
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

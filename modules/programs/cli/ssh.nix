@@ -12,7 +12,7 @@
       then see check ~/.ssh/id_ed25519.pub
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         lib,
         ...

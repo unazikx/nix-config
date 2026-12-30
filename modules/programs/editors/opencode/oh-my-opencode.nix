@@ -4,7 +4,7 @@
 
 {
   zen.programs.editors.opencode.oh-my-opencode = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         ...

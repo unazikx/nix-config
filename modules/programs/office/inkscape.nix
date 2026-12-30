@@ -9,7 +9,7 @@
       vector graphic
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

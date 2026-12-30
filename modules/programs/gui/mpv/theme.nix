@@ -4,7 +4,7 @@
 
 {
   zen.programs.gui.mpv.theme = {
-    homeManager =
+    homeManagerNixos =
       {
         lib,
         config,

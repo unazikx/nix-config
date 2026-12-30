@@ -17,7 +17,7 @@
       zen.programs.editors.helix.theme
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

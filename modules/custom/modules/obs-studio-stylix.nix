@@ -1,6 +1,6 @@
 {
   zen.custom.obs-studio = {
-    homeManager =
+    homeManagerNixos =
       {
         inputs,
         lib,

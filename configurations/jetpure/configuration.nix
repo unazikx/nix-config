@@ -66,7 +66,7 @@
     includes = [
       # keep-sorted start
       den.batteries.primary-user
-      zen.games.cordial
+      # zen.games.cordial # url errors
       zen.games.gale
       zen.games.heroic
       zen.games.heronite

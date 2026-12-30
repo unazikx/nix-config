@@ -1,6 +1,6 @@
 {
   zen.custom.halley = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

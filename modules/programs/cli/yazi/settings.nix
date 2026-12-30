@@ -5,7 +5,7 @@
 
 {
   zen.programs.cli.yazi.settings = {
-    homeManager =
+    homeManagerNixos =
       {
         self',
         pkgs,

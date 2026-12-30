@@ -4,7 +4,7 @@
 
 {
   zen.programs.gui.mpv.scripts = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         ...

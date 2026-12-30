@@ -1,6 +1,6 @@
 {
   zen.custom.portablemc = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

@@ -11,7 +11,7 @@
       p.s. trans is transgender?
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

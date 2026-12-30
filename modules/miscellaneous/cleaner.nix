@@ -8,7 +8,7 @@
       auto cleaner directories by timer
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         config,
         ...

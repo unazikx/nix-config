@@ -4,7 +4,7 @@
 
 {
   zen.programs.editors.opencode.superpowers = {
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

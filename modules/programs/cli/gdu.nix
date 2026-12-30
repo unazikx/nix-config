@@ -14,7 +14,7 @@
       zen.custom.gdu
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         config,
         ...

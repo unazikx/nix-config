@@ -17,7 +17,7 @@
         };
       };
 
-    homeManager =
+    homeManagerNixos =
       {
         lib,
         ...

@@ -13,7 +13,7 @@
       zen.custom.foliate
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         lib,
         config,

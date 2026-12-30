@@ -5,9 +5,10 @@
 
 {
   zen.programs.gui.qutebrowser.quickmarks = {
-    homeManager =
+    homeManagerNixos =
       {
         lib,
+        osConfig,
         ...
       }:
       let
@@ -15,36 +16,28 @@
       in
       {
         programs.qutebrowser = {
-          quickmarks = browsers.meta.bookmarks |> lib.mapAttrs (_: domain: "https://${domain}");
-        };
-      };
+          quickmarks = lib.mkMerge [
+            (browsers.meta.bookmarks |> lib.mapAttrs (_: domain: "https://${domain}"))
 
-    homeManagerNixos =
-      {
-        lib,
-        osConfig,
-        ...
-      }:
-      {
-        programs.qutebrowser = {
-          quickmarks =
             (
-              (lib.listToAttrs (
-                map (
+              (
+                lib.attrNames osConfig.services.caddy.virtualHosts
+                |> map (
                   domain:
                   let
-                    withoutSuffix = lib.head (builtins.split "\\.jetpure\\.local" domain);
+                    withoutSuffix = lib.removeSuffix ".local" domain;
                     withUnderscores = lib.replaceStrings [ "." ] [ "_" ] withoutSuffix;
                   in
                   {
                     name = "_${withUnderscores}Local";
-                    value = domain;
+                    value = "https://${domain}";
                   }
-                ) (lib.attrNames osConfig.services.caddy.virtualHosts)
-              ))
-              |> lib.mapAttrs (_: value: "https://${value}")
+                )
+                |> lib.listToAttrs
+              )
+              |> lib.mkIf osConfig.services.caddy.enable
             )
-            |> lib.mkIf osConfig.services.caddy.enable;
+          ];
         };
       };
   };

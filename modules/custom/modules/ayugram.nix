@@ -1,6 +1,6 @@
 {
   zen.custom.ayugram-desktop = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

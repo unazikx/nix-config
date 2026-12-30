@@ -16,7 +16,7 @@
       zen.custom.heroic
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         self',
         lib,

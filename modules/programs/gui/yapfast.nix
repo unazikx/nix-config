@@ -8,7 +8,7 @@
       rust based discord client
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         self',
         # pkgs,

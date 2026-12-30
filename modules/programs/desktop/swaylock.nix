@@ -8,7 +8,7 @@
       simple lock manager
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         config,
         ...

@@ -5,7 +5,7 @@
 
 {
   zen.programs.desktop.umbriel.binds = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

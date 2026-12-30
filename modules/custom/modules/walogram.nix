@@ -1,6 +1,6 @@
 {
   zen.custom.walogram = {
-    homeManager =
+    homeManagerNixos =
       {
         inputs,
         pkgs,

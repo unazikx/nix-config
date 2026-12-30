@@ -1,6 +1,6 @@
 {
   zen.custom.foliate = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

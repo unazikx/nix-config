@@ -27,11 +27,12 @@
         ] (_: [ 25565 ]);
       };
 
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,
         config,
+        osConfig,
         user,
         ...
       }:
@@ -64,6 +65,7 @@
             CustomGLFWPath = "${pkgs.glfw3-minecraft}/lib/libglfw.so";
             DownloadsDir = config.xdg.userDirs.download;
             DownloadsDirWatchRecursive = false;
+            EnableFeralGamemode = osConfig.programs.gamemode.enable;
             EnableMangoHud = config.programs.mangohud.enable;
             IconTheme =
               if (config.stylix.polarity == "dark") then
@@ -79,6 +81,7 @@
             InstanceDir = "instances";
             JavaDir = "java";
             JavaPath = lib.getExe pkgs.temurin-jre-bin;
+            Language = lib.head (lib.split "\\." osConfig.i18n.defaultLocale);
             LastHostname = user.userName;
             LaunchMaximized = false;
             MenuBarInsteadOfToolBar = true;
@@ -116,21 +119,6 @@
 
         xdg.mimeApps = {
           defaultApplicationPackages = cfg.package |> lib.singleton;
-        };
-      };
-
-    homeManagerNixos =
-      {
-        lib,
-        osConfig,
-        ...
-      }:
-      {
-        programs.prismlauncher = {
-          settings = {
-            EnableFeralGamemode = osConfig.programs.gamemode.enable;
-            Language = lib.head (lib.split "\\." osConfig.i18n.defaultLocale);
-          };
         };
       };
   };

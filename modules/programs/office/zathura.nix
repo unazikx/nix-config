@@ -9,7 +9,7 @@
       with zaread -> converts office into pdf
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         self',
         pkgs,

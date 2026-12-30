@@ -4,7 +4,7 @@
 
 {
   zen.programs.cli.yazi.theme = {
-    homeManager =
+    homeManagerNixos =
       {
         config,
         ...

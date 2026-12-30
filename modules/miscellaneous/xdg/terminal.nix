@@ -4,7 +4,7 @@
 
 {
   zen.miscellaneous.xdg.terminal = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         ...

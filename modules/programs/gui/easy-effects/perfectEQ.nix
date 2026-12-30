@@ -4,7 +4,7 @@
 
 {
   zen.programs.gui.easy-effects.perfectEQ = {
-    homeManager =
+    homeManagerNixos =
       {
         lib,
         ...

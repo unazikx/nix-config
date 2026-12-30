@@ -14,7 +14,7 @@
       zen.services.mpd
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

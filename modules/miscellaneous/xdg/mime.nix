@@ -4,7 +4,7 @@
 
 {
   zen.miscellaneous.xdg.mime = {
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

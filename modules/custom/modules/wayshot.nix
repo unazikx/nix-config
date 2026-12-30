@@ -1,6 +1,6 @@
 {
   zen.custom.wayshot = {
-    homeManager =
+    homeManagerNixos =
       {
         inputs,
         pkgs,

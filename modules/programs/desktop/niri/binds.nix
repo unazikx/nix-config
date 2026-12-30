@@ -4,7 +4,7 @@
 
 {
   zen.programs.desktop.niri.binds = {
-    homeManager =
+    homeManagerNixos =
       {
         lib,
         config,

@@ -15,7 +15,7 @@
         system.nixos.tags = [ config.networking.hostName ];
       };
 
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

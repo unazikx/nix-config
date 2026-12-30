@@ -8,7 +8,7 @@
       wine and winetricks
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

@@ -25,7 +25,7 @@
       expires 04.09.2026
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         inputs,
         inputs',

@@ -73,7 +73,7 @@
         };
       };
 
-    homeManager =
+    homeManagerNixos =
       {
         self',
         pkgs,

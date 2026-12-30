@@ -43,7 +43,7 @@
       zen.programs.gui.qutebrowser.userstyles
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         inputs,
         pkgs,

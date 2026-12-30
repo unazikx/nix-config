@@ -5,13 +5,14 @@
 
 {
   zen.programs.gui.librewolf.profiles = {
-    homeManager =
+    homeManagerNixos =
       {
         self',
         inputs,
         pkgs,
         lib,
         config,
+        osConfig,
         user,
         ...
       }:
@@ -50,12 +51,32 @@
             bookmarks = {
               force = true;
 
-              settings = lib.mapAttrsToList (name: domain: {
-                inherit
-                  name
-                  ;
-                url = "https://${domain}";
-              }) browsers.meta.bookmarks;
+              settings = lib.mkMerge [
+                (
+                  lib.mapAttrsToList (name: domain: {
+                    inherit name;
+                    url = "https://${domain}";
+                  }) browsers.meta.bookmarks
+                  |> lib.flatten
+                )
+
+                (
+                  lib.attrNames osConfig.services.caddy.virtualHosts
+                  |> lib.filter (lib.hasSuffix ".local")
+                  |> map (
+                    domain:
+                    let
+                      withoutSuffix = lib.removeSuffix ".local" domain;
+                      withUnderscores = lib.replaceStrings [ "." ] [ "_" ] withoutSuffix;
+                    in
+                    {
+                      name = "_${withUnderscores}Local";
+                      url = "https://${domain}";
+                    }
+                  )
+                  |> lib.mkIf osConfig.services.caddy.enable
+                )
+              ];
             };
 
             userChrome = lib.readFile self'.legacyPackages.firefox-themes.little-fox;
@@ -104,39 +125,6 @@
                 |> map (file: lib.readFile file)
               )
               |> lib.concatStringsSep "\n";
-          };
-        };
-      };
-
-    homeManagerNixos =
-      {
-        lib,
-        osConfig,
-        user,
-        ...
-      }:
-      {
-        programs.librewolf = {
-          profiles.${user.userName} = {
-            bookmarks = {
-              settings =
-                (
-                  lib.attrNames osConfig.services.caddy.virtualHosts
-                  |> lib.filter (lib.hasSuffix ".local")
-                  |> map (
-                    domain:
-                    let
-                      withoutSuffix = lib.removeSuffix ".local" domain;
-                      withUnderscores = lib.replaceStrings [ "." ] [ "_" ] withoutSuffix;
-                    in
-                    {
-                      name = "_${withUnderscores}Local";
-                      url = "https://${domain}";
-                    }
-                  )
-                )
-                |> lib.mkIf osConfig.services.caddy.enable;
-            };
           };
         };
       };

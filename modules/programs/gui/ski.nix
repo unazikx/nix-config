@@ -9,7 +9,7 @@
       another best gui file manager
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         self',
         pkgs,

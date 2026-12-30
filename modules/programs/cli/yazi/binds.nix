@@ -4,10 +4,11 @@
 
 {
   zen.programs.cli.yazi.binds = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,
+        host,
         ...
       }:
       {
@@ -68,6 +69,14 @@
                 on = [ "<A-j>" ];
                 run = "plugin parent-arrow 1";
                 desc = "Navigation in the parent directory down";
+              }
+              {
+                on = [
+                  "b"
+                  "f"
+                ];
+                run = "cd ${host.flakeDir}";
+                desc = "Go to flake main dir";
               }
               {
                 on = [
@@ -438,28 +447,6 @@
               {
                 on = [ "<C-k>" ];
                 run = "arrow -1";
-              }
-            ];
-          };
-        };
-      };
-
-    homeManagerNixos =
-      {
-        host,
-        ...
-      }:
-      {
-        programs.yazi.keymap = {
-          mgr = {
-            prepend_keymap = [
-              {
-                on = [
-                  "b"
-                  "f"
-                ];
-                run = "cd ${host.flakeDir}";
-                desc = "Go to flake main dir";
               }
             ];
           };

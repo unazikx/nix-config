@@ -21,7 +21,7 @@
       declarative, ye
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

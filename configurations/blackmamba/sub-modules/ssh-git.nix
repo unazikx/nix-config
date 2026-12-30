@@ -4,7 +4,7 @@
 
 {
   zen.users.hackerx = {
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

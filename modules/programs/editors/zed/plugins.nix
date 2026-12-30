@@ -4,7 +4,7 @@
 
 {
   zen.programs.editors.zed.plugins = {
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

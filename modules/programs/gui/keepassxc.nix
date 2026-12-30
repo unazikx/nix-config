@@ -9,7 +9,7 @@
       very good/goon ahahah
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

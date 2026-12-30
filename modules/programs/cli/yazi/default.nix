@@ -17,7 +17,7 @@
       zen.programs.cli.yazi.theme
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

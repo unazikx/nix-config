@@ -1,6 +1,6 @@
 {
   zen.custom.lowfi = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

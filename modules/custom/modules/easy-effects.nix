@@ -1,6 +1,6 @@
 {
   zen.custom.easy-effects = {
-    homeManager =
+    homeManagerNixos =
       {
         config,
         pkgs,

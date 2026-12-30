@@ -4,7 +4,7 @@
 
 {
   zen.programs.gui.easy-effects.thinkpadT14 = {
-    homeManager =
+    homeManagerNixos =
       {
         lib,
         ...

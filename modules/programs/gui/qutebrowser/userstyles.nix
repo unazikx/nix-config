@@ -4,7 +4,7 @@
 
 {
   zen.programs.gui.qutebrowser.userstyles = {
-    homeManager =
+    homeManagerNixos =
       {
         config,
         ...

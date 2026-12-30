@@ -4,7 +4,7 @@
 
 {
   zen.programs.gui.qutebrowser.theme = {
-    homeManager =
+    homeManagerNixos =
       {
         config,
         lib,

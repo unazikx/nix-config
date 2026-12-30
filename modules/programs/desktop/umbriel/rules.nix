@@ -4,7 +4,7 @@
 
 {
   zen.programs.desktop.umbriel.rules = {
-    homeManager =
+    homeManagerNixos =
       {
         lib,
         ...

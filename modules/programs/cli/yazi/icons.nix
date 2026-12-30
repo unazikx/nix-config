@@ -4,7 +4,7 @@
 
 {
   zen.programs.cli.yazi.icons = {
-    homeManager =
+    homeManagerNixos =
       {
         config,
         ...

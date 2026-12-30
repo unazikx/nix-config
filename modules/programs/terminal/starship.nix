@@ -11,7 +11,7 @@
       ❯ 
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         lib,
         ...

@@ -1,6 +1,6 @@
 {
   zen.custom.eilmeldung = {
-    homeManager =
+    homeManagerNixos =
       {
         inputs,
         lib,

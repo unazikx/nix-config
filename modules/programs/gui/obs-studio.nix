@@ -13,7 +13,7 @@
       zen.custom.obs-studio
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         ...

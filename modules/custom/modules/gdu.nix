@@ -1,6 +1,6 @@
 {
   zen.custom.gdu = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

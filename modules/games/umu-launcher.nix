@@ -9,7 +9,7 @@
       based on steam container
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         config,

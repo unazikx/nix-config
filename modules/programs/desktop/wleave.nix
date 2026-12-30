@@ -8,7 +8,7 @@
       best actions for system management
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         lib,
         config,

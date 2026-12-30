@@ -1,6 +1,6 @@
 {
   zen.custom.spotatui = {
-    homeManager =
+    homeManagerNixos =
       {
         inputs,
         pkgs,

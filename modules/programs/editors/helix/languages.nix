@@ -4,7 +4,7 @@
 
 {
   zen.programs.editors.helix.languages = {
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

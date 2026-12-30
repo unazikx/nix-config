@@ -13,7 +13,7 @@
       zen.custom.walogram
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         self',
         ...

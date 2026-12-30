@@ -4,7 +4,7 @@
 
 {
   zen.programs.terminal.fish.plugins = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         ...

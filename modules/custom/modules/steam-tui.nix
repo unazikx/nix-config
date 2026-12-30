@@ -1,6 +1,6 @@
 {
   zen.custom.steam-tui = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

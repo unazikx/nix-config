@@ -8,7 +8,7 @@
       idle ivents for swaywm
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

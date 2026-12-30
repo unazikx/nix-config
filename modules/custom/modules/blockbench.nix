@@ -1,6 +1,6 @@
 {
   zen.custom.blockbench = {
-    homeManager =
+    homeManagerNixos =
       {
         inputs,
         pkgs,

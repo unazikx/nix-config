@@ -8,7 +8,7 @@
       blyat just perfect notificate
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         lib,
         config,

@@ -13,7 +13,7 @@
       zen.programs.cli.handlr
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

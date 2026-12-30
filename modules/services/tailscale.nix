@@ -24,7 +24,7 @@
         };
       };
 
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

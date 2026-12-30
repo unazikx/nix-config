@@ -1,6 +1,6 @@
 {
   zen.custom.spotifast = {
-    homeManager =
+    homeManagerNixos =
       {
         inputs,
         pkgs,

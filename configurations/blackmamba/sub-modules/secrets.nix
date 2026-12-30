@@ -21,7 +21,7 @@
   };
 
   zen.users.hackerx = {
-    homeManager =
+    homeManagerNixos =
       {
         # self,
         # host,

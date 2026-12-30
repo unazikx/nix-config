@@ -21,7 +21,7 @@
       nurl -> prefetch repos and other
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         ...

@@ -10,7 +10,7 @@
       ex: ~~very strange font and colors~~
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

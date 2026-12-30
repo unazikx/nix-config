@@ -9,7 +9,7 @@
       and goon video montage
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

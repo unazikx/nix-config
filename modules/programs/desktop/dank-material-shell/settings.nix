@@ -4,7 +4,7 @@
 
 {
   zen.programs.desktop.dank-material-shell.settings = {
-    homeManager =
+    homeManagerNixos =
       {
         lib,
         config,

@@ -9,7 +9,7 @@
       for viewing series and movies via mpv
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         self',
         ...

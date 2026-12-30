@@ -9,7 +9,7 @@
       and syncer
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

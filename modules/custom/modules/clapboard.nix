@@ -1,6 +1,6 @@
 {
   zen.custom.clapboard = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

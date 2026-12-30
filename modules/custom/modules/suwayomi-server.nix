@@ -1,6 +1,6 @@
 {
   zen.custom.suwayomi-server = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

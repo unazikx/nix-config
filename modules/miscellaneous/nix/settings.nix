@@ -53,7 +53,7 @@
           };
         };
 
-      homeManager =
+      homeManagerNixos =
         {
           lib,
           config,

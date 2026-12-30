@@ -1,6 +1,6 @@
 {
   zen.custom.hyprism = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

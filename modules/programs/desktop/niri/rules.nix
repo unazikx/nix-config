@@ -4,7 +4,7 @@
 
 {
   zen.programs.desktop.niri.rules = {
-    homeManager =
+    homeManagerNixos =
       {
         config,
         ...

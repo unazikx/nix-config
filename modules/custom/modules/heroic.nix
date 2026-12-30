@@ -1,6 +1,6 @@
 {
   zen.custom.heroic = {
-    homeManager =
+    homeManagerNixos =
       {
         inputs,
         pkgs,

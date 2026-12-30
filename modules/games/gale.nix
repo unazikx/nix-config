@@ -15,7 +15,7 @@
       zen.custom.gale
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         lib,
         config,

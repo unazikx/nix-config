@@ -13,7 +13,7 @@
       zen.custom.wayshot
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

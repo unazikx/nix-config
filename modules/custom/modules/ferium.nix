@@ -1,6 +1,6 @@
 {
   zen.custom.ferium = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

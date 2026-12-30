@@ -4,7 +4,7 @@
 
 {
   zen.styles.qt = {
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

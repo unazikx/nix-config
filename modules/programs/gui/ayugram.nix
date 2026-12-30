@@ -20,7 +20,7 @@
       zen.styles.walogram
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         lib,
         config,

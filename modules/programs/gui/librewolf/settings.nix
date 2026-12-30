@@ -4,11 +4,16 @@
 
 {
   zen.programs.gui.librewolf.settings = {
-    homeManager =
+    homeManagerNixos =
       {
+        lib,
         user,
+        osConfig,
         ...
       }:
+      let
+        glanceCfg = osConfig.services.glance;
+      in
       {
         programs.librewolf = {
           profiles.${user.userName} = {
@@ -63,35 +68,19 @@
               "svg.context-properties.content.enabled" = true;
               "ui.key.menuAccessKeyFocuses" = false;
               # keep-sorted end
-            };
-          };
-        };
-      };
 
-    homeManagerNixos =
-      {
-        lib,
-        osConfig,
-        user,
-        ...
-      }:
-      let
-        glanceCfg = osConfig.services.glance;
-      in
-      {
-        programs.librewolf = {
-          profiles.${user.userName}.settings = {
-            "browser.startup.homepage" =
-              if glanceCfg.enable then
-                (
-                  [
-                    glanceCfg.settings.server.host
-                    (toString glanceCfg.settings.server.port)
-                  ]
-                  |> lib.concatStringsSep ":"
-                )
-              else
-                "about:home";
+              "browser.startup.homepage" =
+                if glanceCfg.enable then
+                  (
+                    [
+                      glanceCfg.settings.server.host
+                      (toString glanceCfg.settings.server.port)
+                    ]
+                    |> lib.concatStringsSep ":"
+                  )
+                else
+                  "about:home";
+            };
           };
         };
       };

@@ -12,7 +12,7 @@
       https://github.com/vypivshiy/anicli-api/issues/42#issuecomment-2889017544
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         self',
         ...

@@ -15,7 +15,7 @@
       zen.programs.editors.zed.settings
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

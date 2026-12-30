@@ -14,7 +14,7 @@
       zen.custom.viu
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         lib,
         config,

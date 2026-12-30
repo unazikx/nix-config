@@ -17,7 +17,7 @@
       zen.styles.walogram
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

@@ -27,7 +27,7 @@
         ];
       };
 
-    homeManager =
+    homeManagerNixos =
       {
         inputs,
         ...

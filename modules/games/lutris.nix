@@ -9,7 +9,7 @@
       and oldest launcher for wine
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         self',
         config,

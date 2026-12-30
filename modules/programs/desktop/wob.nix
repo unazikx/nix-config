@@ -12,7 +12,7 @@
       (or $WOBSOCK)
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         lib,
         config,

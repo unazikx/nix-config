@@ -1,6 +1,6 @@
 {
   zen.custom.ytsub = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

@@ -20,7 +20,7 @@
         };
       };
 
-    homeManager =
+    homeManagerNixos =
       {
         host,
         ...

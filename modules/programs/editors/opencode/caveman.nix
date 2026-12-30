@@ -4,7 +4,7 @@
 
 {
   zen.programs.editors.opencode.caveman = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         ...

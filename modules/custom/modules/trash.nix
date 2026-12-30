@@ -1,6 +1,6 @@
 {
   zen.custom.trash = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

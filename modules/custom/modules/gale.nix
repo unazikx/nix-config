@@ -1,6 +1,6 @@
 {
   zen.custom.gale = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

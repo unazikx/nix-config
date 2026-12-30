@@ -14,7 +14,7 @@
       zen.custom.fetchit
     ];
 
-    homeManager =
+    homeManagerNixos =
       {
         self',
         pkgs,

@@ -1,6 +1,6 @@
 {
   zen.custom.qutebrowser = {
-    homeManager =
+    homeManagerNixos =
       {
         pkgs,
         lib,

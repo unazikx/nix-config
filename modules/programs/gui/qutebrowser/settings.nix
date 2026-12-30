@@ -4,10 +4,26 @@
 
 {
   zen.programs.gui.qutebrowser.settings = {
-    homeManager =
+    homeManagerNixos =
       {
+        lib,
+        osConfig,
         ...
       }:
+      let
+        glanceCfg = osConfig.services.glance;
+        page =
+          if glanceCfg.enable then
+            (
+              [
+                glanceCfg.settings.server.host
+                (toString glanceCfg.settings.server.port)
+              ]
+              |> lib.concatStringsSep ":"
+            )
+          else
+            "qute://start";
+      in
       {
         programs.qutebrowser = {
           settings = {
@@ -77,6 +93,11 @@
               "hx"
               "{file}:{line}:{column0}"
             ];
+
+            url = {
+              start_pages = page;
+              default_page = page;
+            };
           };
 
           extraConfig = # python
@@ -93,35 +114,6 @@
                   "userscript:_qute_js": [ "*TrustedHTML*" ]
               }
             '';
-        };
-      };
-
-    homeManagerNixos =
-      {
-        lib,
-        osConfig,
-        ...
-      }:
-      let
-        glanceCfg = osConfig.services.glance;
-        page =
-          if glanceCfg.enable then
-            (
-              [
-                glanceCfg.settings.server.host
-                (toString glanceCfg.settings.server.port)
-              ]
-              |> lib.concatStringsSep ":"
-            )
-          else
-            "qute://start";
-      in
-      {
-        programs.qutebrowser = {
-          settings.url = {
-            start_pages = page;
-            default_page = page;
-          };
         };
       };
   };

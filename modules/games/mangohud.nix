@@ -9,7 +9,7 @@
       monitoring in games and apps
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         ...
       }:

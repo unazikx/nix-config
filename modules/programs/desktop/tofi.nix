@@ -8,7 +8,7 @@
       just GOAT launcher
     '';
 
-    homeManager =
+    homeManagerNixos =
       {
         config,
         ...
