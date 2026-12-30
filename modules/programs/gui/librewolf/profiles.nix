@@ -1,4 +1,5 @@
 {
+  zen,
   ...
 }:
 
@@ -14,6 +15,9 @@
         user,
         ...
       }:
+      let
+        browsers = zen.programs.gui.browsers;
+      in
       {
         programs.librewolf = {
           profiles.${user.userName} = {
@@ -41,6 +45,17 @@
                   };
                 };
               };
+            };
+
+            bookmarks = {
+              force = true;
+
+              settings = lib.mapAttrsToList (name: domain: {
+                inherit
+                  name
+                  ;
+                url = "https://${domain}";
+              }) browsers.meta.bookmarks;
             };
 
             userChrome = lib.readFile self'.legacyPackages.firefox-themes.little-fox;
@@ -89,6 +104,39 @@
                 |> map (file: lib.readFile file)
               )
               |> lib.concatStringsSep "\n";
+          };
+        };
+      };
+
+    homeManagerNixos =
+      {
+        lib,
+        osConfig,
+        user,
+        ...
+      }:
+      {
+        programs.librewolf = {
+          profiles.${user.userName} = {
+            bookmarks = {
+              settings =
+                (
+                  lib.attrNames osConfig.services.caddy.virtualHosts
+                  |> lib.filter (lib.hasSuffix ".local")
+                  |> map (
+                    domain:
+                    let
+                      withoutSuffix = lib.removeSuffix ".local" domain;
+                      withUnderscores = lib.replaceStrings [ "." ] [ "_" ] withoutSuffix;
+                    in
+                    {
+                      name = "_${withUnderscores}Local";
+                      url = "https://${domain}";
+                    }
+                  )
+                )
+                |> lib.mkIf osConfig.services.caddy.enable;
+            };
           };
         };
       };
