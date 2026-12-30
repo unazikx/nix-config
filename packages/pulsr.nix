@@ -7,13 +7,13 @@
 
 rustPlatform.buildRustPackage (_final: {
   pname = "pulsr";
-  version = "0.1.3";
+  version = "0.1.4";
 
   src = fetchFromGitHub {
     owner = "1337raspberry";
     repo = "pulsr";
     tag = "v${_final.version}";
-    hash = "sha256-Qy70g0uMpfhwkosMfjcBGIyWLs73Id0W20UVI8/kN7k=";
+    hash = "sha256-zw062g5sl1/H/uqyQ5QORQlU/nvq9OrbKurAf7QTKGI=";
   };
 
   cargoLock.lockFile = "${_final.src}/Cargo.lock";

@@ -8,13 +8,13 @@
 
 appimageTools.wrapAppImage (_final: {
   pname = "streamtube";
-  version = "android-v1.2.3";
+  version = "1.2.5";
 
   src =
     {
       x86_64-linux = fetchurl {
         url = "https://github.com/Avaneesh-Inamdar/Stream-Tube-Desktop/releases/download/v${_final.version}/StreamTube-${_final.version}-x86_64.AppImage";
-        hash = "sha256-0i8mzdC9TJ0dGFBwK4pXfos8v7XeqxK5AYtVMhFQROg=";
+        hash = "sha256-bTf5o7orQR0N8R3lY65gsruPokYPVPaJbdcHMciA6nQ=";
       };
     }
     ."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");

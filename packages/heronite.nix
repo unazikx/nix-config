@@ -11,13 +11,13 @@
 
 appimageTools.wrapAppImage (_final: {
   pname = "heronite";
-  version = "2.3.0";
+  version = "2.5.0";
 
   src =
     {
       x86_64-linux = fetchurl {
         url = "https://github.com/RafaelGoulartB/Heronite/releases/download/v${_final.version}/Heronite-x86_64.AppImage";
-        hash = "sha256-vUke275ZVgZAfEcSVnOz7n08jbqXttjpslROlQNRjE8=";
+        hash = "sha256-jqeqGWAtwYwGxRL+vxbt+s7l+Lk2GHhnop/nCd9f5sw=";
       };
     }
     ."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");

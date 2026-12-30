@@ -8,7 +8,7 @@
 
 appimageTools.wrapAppImage (_final: {
   pname = "cordial";
-  version = "0.36.2";
+  version = "0.37.7";
 
   src =
     {

@@ -3,10 +3,10 @@ buildFirefoxXpiAddon:
 {
   "bitwarden-password-manager" = buildFirefoxXpiAddon {
     pname = "bitwarden-password-manager";
-    version = "2026.11.2";
+    version = "2026.11.3";
     addonId = "{446900e4-71c2-419f-a6a7-df9c091e268b}";
-    url = "https://addons.mozilla.org/firefox/downloads/file/5423211/bitwarden_password_manager-2026.11.2.xpi";
-    sha256 = "c14295d6e4f72220ad9123eb4ea79e081292c8573b7cb35aaa08febdbb843448";
+    url = "https://addons.mozilla.org/firefox/downloads/file/5492877/bitwarden_password_manager-2026.11.3.xpi";
+    sha256 = "a0dd86d3aaac4ac187ca7a28d79b4afa07768a8a0ef5dc0c2be2dd26cbccada0";
     passthru.skipUpdate = true;
     meta = { };
   };
@@ -113,10 +113,10 @@ buildFirefoxXpiAddon:
 
   "styl-us" = buildFirefoxXpiAddon {
     pname = "styl-us";
-    version = "2.4.20";
+    version = "2.4.21";
     addonId = "{7a7a4a92-a2a0-41d1-9fd7-1e92480d612d}";
-    url = "https://addons.mozilla.org/firefox/downloads/file/5439920/styl_us-2.4.20.xpi";
-    sha256 = "1cd88ede475ce540cd8bbbea027e1a82b03384d4d761f8d03f47b33d0cef632f";
+    url = "https://addons.mozilla.org/firefox/downloads/file/5485084/styl_us-2.4.21.xpi";
+    sha256 = "3458096a17a446ef9772efc165ee1a3ea6b25f7fedee0105ba9bbfa9d4aaddd4";
     passthru.skipUpdate = true;
     meta = { };
   };
@@ -143,30 +143,30 @@ buildFirefoxXpiAddon:
 
   "ublock-origin" = buildFirefoxXpiAddon {
     pname = "ublock-origin";
-    version = "1.78.0";
+    version = "1.78.2";
     addonId = "uBlock0@raymondhill.net";
-    url = "https://addons.mozilla.org/firefox/downloads/file/5440433/ublock_origin-1.78.0.xpi";
-    sha256 = "47351e2b1a14e7843153a2b8a7dc16d58b9152348abbf81562b631c818d06c2d";
+    url = "https://addons.mozilla.org/firefox/downloads/file/5456990/ublock_origin-1.78.2.xpi";
+    sha256 = "8e2ab7a53250b3543318fe5bf98c5017333296b5d24d6070add67142818d10fe";
     passthru.skipUpdate = true;
     meta = { };
   };
 
   "vicinae" = buildFirefoxXpiAddon {
     pname = "vicinae";
-    version = "1.2.0";
+    version = "1.3.0";
     addonId = "firefox@vicinae.com";
-    url = "https://addons.mozilla.org/firefox/downloads/file/5224510/vicinae-1.2.0.xpi";
-    sha256 = "a0ef790a2d1e749510ab953e65b34a8e8e04244cc4f84e47d0028882872b2280";
+    url = "https://addons.mozilla.org/firefox/downloads/file/5458502/vicinae-1.3.0.xpi";
+    sha256 = "e2bc4ab09526c1e3fd5669846af2238e9cd828dadb8c3d0c980c7fc7964703eb";
     passthru.skipUpdate = true;
     meta = { };
   };
 
   "voice-over-translation" = buildFirefoxXpiAddon {
     pname = "voice-over-translation";
-    version = "1.12.10";
+    version = "1.12.11";
     addonId = "vot-ext-store@firefox";
-    url = "https://addons.mozilla.org/firefox/downloads/file/5291049/voice_over_translation-1.12.10.xpi";
-    sha256 = "c16dbdc9379c5dde2c04740568272f9acc8d2d498a458992ee1b937c16b8ac24";
+    url = "https://addons.mozilla.org/firefox/downloads/file/5486219/voice_over_translation-1.12.11.xpi";
+    sha256 = "bef3ad0a4bf46e07026baaf0b88f27533c03dbd89b9cfece14fc638a712c0286";
     passthru.skipUpdate = true;
     meta = { };
   };

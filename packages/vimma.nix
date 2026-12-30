@@ -8,13 +8,13 @@
 
 appimageTools.wrapAppImage (_final: {
   pname = "vimma";
-  version = "0.1.35";
+  version = "0.1.36";
 
   src =
     {
       x86_64-linux = fetchurl {
         url = "https://github.com/vimma-browser/vimma/releases/download/v${_final.version}/vimma-${_final.version}-x86_64.AppImage";
-        hash = "sha256-ole3ofMJfxSNuhGpBNkJax+KJboqAAnQmM6Wa6ejXew=";
+        hash = "sha256-X7ozS1AHlLln/FblWDmFjh65dcjsyi/NF4bXCHxLZOU=";
       };
     }
     ."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
