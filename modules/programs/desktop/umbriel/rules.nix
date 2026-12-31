@@ -62,7 +62,12 @@
 
               workspaces = [
                 {
-                  match.app_id = "org.qutebrowser.qutebrowser";
+                  match.app_id =
+                    [
+                      "vimma-vimma"
+                      "org.qutebrowser.qutebrowser"
+                    ]
+                    |> lib.concatStringsSep "|";
                   default_workspace = 2;
                 }
                 {

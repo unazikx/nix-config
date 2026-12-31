@@ -34,6 +34,10 @@
             }
             {
               open-on-workspace = toString 2;
+              matches = [ { app-id = "vimma-vimma"; } ];
+            }
+            {
+              open-on-workspace = toString 2;
               matches = [ { app-id = "librewolf"; } ];
             }
             {

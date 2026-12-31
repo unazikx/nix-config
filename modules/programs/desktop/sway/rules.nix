@@ -20,11 +20,8 @@
               {
                 # keep-sorted start block=yes newline_separated=yes
                 "2" = [
-                  "firefox"
-                  "chromium"
+                  "vimma-vimma"
                   "org.qutebrowser.qutebrowser"
-                  "zen-alpha"
-                  "zen-beta"
                 ];
 
                 "3" = [
