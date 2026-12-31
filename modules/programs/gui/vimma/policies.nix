@@ -75,24 +75,6 @@
               OfflineApps = true;
               Sessions = false;
             };
-            SearchEngines = {
-              Default = "Google";
-              Remove = [
-                "Amazon.com"
-                "Bing"
-                "DuckDuckGo"
-                "DuckDuckGo Lite"
-                "eBay"
-                "MetaGer"
-                "Mojeek"
-                "Perplexity"
-                "SearXNG - searx.be"
-                "StartPage"
-                "Twitter"
-                "Wikipedia"
-                "Wikipedia (en)"
-              ];
-            };
             ShowHomeButton = false;
             # keep-sorted end
           };

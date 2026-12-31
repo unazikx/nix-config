@@ -73,7 +73,7 @@
                   "${inputs.betterfox}/Fastfox.js"
                   "${inputs.betterfox}/Peskyfox.js"
                   "${inputs.betterfox}/Securefox.js"
-                  "${inputs.betterfox}/Smoothfox.js"
+                  # "${inputs.betterfox}/Smoothfox.js"
                   "${inputs.betterfox}/user.js"
                   # keep-sorted end
                 ]

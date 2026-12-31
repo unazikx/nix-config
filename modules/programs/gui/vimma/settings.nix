@@ -126,6 +126,7 @@
                 "shift+n" = "find.previous";
 
                 "b" = "toggle_bookmarks";
+                "shift+b" = "bookmark.open_tab";
                 "prefix+?" = "show_keybinds";
                 "prefix+space" = "goto.picker";
                 "prefix+a" = "addons.picker";
