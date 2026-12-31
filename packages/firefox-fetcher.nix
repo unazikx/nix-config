@@ -52,24 +52,6 @@ writeShellApplication {
       printf '"%s"\n' "$s"
     }
 
-    lic() {
-      case "$1" in
-        MPL-2.0) printf "licenses.mpl20" ;;
-        MIT) printf "licenses.mit" ;;
-        ISC) printf "licenses.isc" ;;
-        Apache-2.0) printf "licenses.asl20" ;;
-        BSD-2-Clause) printf "licenses.bsd2" ;;
-        BSD-3-Clause) printf "licenses.bsd3" ;;
-        GPL-2.0*) printf "licenses.gpl2" ;;
-        GPL-3.0*) printf "licenses.gpl3" ;;
-        LGPL-2.0*|LGPL-2.1*) printf "licenses.lgpl21" ;;
-        LGPL-3.0*) printf "licenses.lgpl3" ;;
-        AGPL-3.0*) printf "licenses.agpl3" ;;
-        CC0-1.0) printf "licenses.cc0" ;;
-        *) printf "licenses.unfree" ;;
-      esac
-    }
-
     fetch() {
       local slug="$1" tmp
       local pname addonId version url sha256
