@@ -96,7 +96,7 @@
       zen.programs.cli.ytsub
       zen.programs.desktop.umbriel
       zen.programs.desktop.wayswitch
-      zen.programs.editors.helix
+      zen.programs.editors.helix.steelix
       zen.programs.editors.obsidian.personal
       zen.programs.gui._64gram
       zen.programs.gui.easy-effects

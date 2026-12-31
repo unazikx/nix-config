@@ -76,6 +76,10 @@ group = "core"
 url = "github:numtide/flake-utils"
 group = "core"
 
+[inputs.helix-plugins-nix]
+url = "github:maxschipper/helix-plugins-nix"
+group = "media"
+
 [inputs.hjem]
 url = "github:feel-co/hjem"
 group = "core"

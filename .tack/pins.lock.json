@@ -15,6 +15,7 @@
     "flake-file": "github:denful/flake-file",
     "flake-parts": "github:hercules-ci/flake-parts",
     "flake-utils": "github:numtide/flake-utils",
+    "helix-plugins-nix": "github:maxschipper/helix-plugins-nix",
     "hjem": "github:feel-co/hjem",
     "hjem-rum": "github:snugnug/hjem-rum",
     "home-manager": "github:nix-community/home-manager",
@@ -191,6 +192,15 @@
     "rev": "cd489559845d81f673a12885576016c65cbe9363",
     "narHash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU=",
     "lastModified": 1794427683,
+    "public": true
+  },
+  "helix-plugins-nix": {
+    "type": "github",
+    "owner": "maxschipper",
+    "repo": "helix-plugins-nix",
+    "rev": "31001111b14134330a2315378a024daaa95c66f7",
+    "narHash": "sha256-yFSfc2bQeXTeB4kKiUxuWdkMvZr2hhVEuIGM1NQZoPw=",
+    "lastModified": 1795705166,
     "public": true
   },
   "hjem": {

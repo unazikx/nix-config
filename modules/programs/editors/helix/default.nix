@@ -78,10 +78,6 @@
             "text/*" = "Helix.desktop";
           };
         };
-
-        stylix.targets = {
-          helix.enable = false;
-        };
       };
   };
 }
