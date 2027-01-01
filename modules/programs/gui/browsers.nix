@@ -12,13 +12,16 @@
     '';
 
     meta = {
-      defaultSearch = "google";
+      defaultSearch = {
+        qute = "googles";
+        furry = "google.com";
+      };
 
       search = {
         # keep-sorted start
         anilist = "anilist.co/search?search";
         github = "github.com/search?q";
-        google = "google.com/search?search";
+        googles = "google.com/search?q";
         nixpkgs = "search.nixos.org/packages?channel=unstable&query";
         youtube = "www.youtube.com/results?search_query";
         # keep-sorted end

@@ -9,6 +9,7 @@
       {
         inputs,
         lib,
+        config,
         osConfig,
         user,
         ...
@@ -16,6 +17,8 @@
       let
         browsers = zen.programs.gui.browsers;
         glanceCfg = osConfig.services.glance;
+
+        cfg = config.programs.vimma-browser;
       in
       {
         programs.vimma-browser = {
@@ -112,6 +115,8 @@
               "middlemouse.paste" = false;
               "mousebutton.4th.enabled" = false;
               "mousebutton.5th.enabled" = false;
+              "mousewheel.default.delta_multiplier_x" = cfg.vimmaConfig.scroll.step;
+              "mousewheel.default.delta_multiplier_y" = cfg.vimmaConfig.scroll.step;
               "narrate.enabled" = false;
               "reader.content_width" = 5;
               "reader.text_alignment" = "justify";

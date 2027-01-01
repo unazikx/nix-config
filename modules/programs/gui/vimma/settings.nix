@@ -151,7 +151,7 @@
             };
 
             search = {
-              default = browsers.meta.defaultSearch;
+              default = browsers.meta.defaultSearch.furry;
               aliases = (browsers.meta.search |> lib.mapAttrs (_: domain: "https://${domain}=%s"));
             };
 

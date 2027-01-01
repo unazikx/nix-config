@@ -30,7 +30,9 @@
       {
         programs.vimma-browser = {
           enable = true;
-          package = self'.packages.vimma;
+          package = self'.packages.vimma.override {
+            extraPolicies = cfg.policies;
+          };
         };
 
         xdg.mimeApps = {

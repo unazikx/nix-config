@@ -42,6 +42,7 @@
                   match.title = "^(Picture-in-Picture|Picture in picture)$";
                   default_floating = true;
                   default_maximize = false;
+                  default_pinned = true;
                   default_position = {
                     x = 20;
                     y = 20;
@@ -50,13 +51,13 @@
                 }
                 {
                   match.title = "^notificationtoasts_.+_desktop";
+                  default_focused = false;
+                  default_pinned = true;
                   default_position = {
                     x = 0;
                     y = 0;
                     anchor = "bottom_right";
                   };
-                  default_focused = false;
-                  default_pinned = true;
                 }
               ];
 

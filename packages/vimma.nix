@@ -1,10 +1,24 @@
 {
   appimageTools,
   fetchurl,
+  formats,
   nix-update-script,
   stdenv,
   lib,
+
+  extraPolicies ? { },
 }:
+
+let
+  jsonFormat = formats.json { };
+
+  policiesFile = jsonFormat.generate "vimma-policies.json" {
+    policies = {
+      DisableAppUpdate = true;
+    }
+    // extraPolicies;
+  };
+in
 
 appimageTools.wrapAppImage (_final: {
   pname = "vimma";
@@ -26,6 +40,12 @@ appimageTools.wrapAppImage (_final: {
       src
       ;
   };
+
+  extraBwrapArgs = lib.optionals (extraPolicies != { }) [
+    "--ro-bind"
+    "${policiesFile}"
+    "/etc/vimma/policies/policies.json"
+  ];
 
   extraInstallCommands =
     # bash

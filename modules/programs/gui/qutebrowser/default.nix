@@ -68,7 +68,7 @@
             in
             engines
             // {
-              DEFAULT = engines."${browsers.meta.defaultSearch}";
+              DEFAULT = engines."${browsers.meta.defaultSearch.qute}";
             };
 
           greasemonkey = lib.flatten [
