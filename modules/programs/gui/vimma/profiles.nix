@@ -15,11 +15,22 @@
       }:
       let
         browsers = zen.programs.gui.browsers;
+        glanceCfg = osConfig.services.glance;
       in
       {
         programs.vimma-browser = {
           profiles.${user.userName} = {
-            search.force = true;
+            search = {
+              force = true;
+
+              engines = {
+                google.metaData.hidden = true;
+                bing.metaData.hidden = true;
+                ddg.metaData.hidden = true;
+                perplexity.metaData.hidden = true;
+                wikipedia.metaData.hidden = true;
+              };
+            };
 
             bookmarks = {
               force = true;
@@ -66,20 +77,55 @@
                 /* soon */
               '';
 
-            extraConfig =
+            preConfig =
               (
                 [
                   # keep-sorted start
                   "${inputs.betterfox}/Fastfox.js"
                   "${inputs.betterfox}/Peskyfox.js"
                   "${inputs.betterfox}/Securefox.js"
-                  # "${inputs.betterfox}/Smoothfox.js"
+                  "${inputs.betterfox}/Smoothfox.js"
                   "${inputs.betterfox}/user.js"
                   # keep-sorted end
                 ]
                 |> map (file: lib.readFile file)
               )
               |> lib.concatStringsSep "\n";
+
+            settings = {
+              # keep-sorted start
+              "browser.autofocus" = false;
+              "browser.display.use_system_colors" = true;
+              "browser.ml.linkPreview.enabled" = false;
+              "browser.search.suggest.enabled" = true;
+              "browser.search.suggest.enabled.private" = true;
+              "browser.tabs.groups.enabled" = false;
+              "browser.tabs.hoverPreview.showThumbnails" = false;
+              "browser.tabs.inTitlebar" = 0;
+              "browser.translations.enable" = false;
+              "browser.uidensity" = 2;
+              "browser.uitour.enabled" = false;
+              "browser.urlbar.suggest.engines" = true;
+              "extensions.autoDisableScopes" = 0;
+              "extensions.update.enabled" = false;
+              "general.smoothScroll" = false;
+              "middlemouse.paste" = false;
+              "mousebutton.4th.enabled" = false;
+              "mousebutton.5th.enabled" = false;
+              "narrate.enabled" = false;
+              "reader.content_width" = 5;
+              "reader.text_alignment" = "justify";
+              "svg.context-properties.content.enabled" = true;
+              "ui.key.menuAccessKeyFocuses" = false;
+              "vimma.agent.cli.enabled" = false;
+              # keep-sorted end
+
+              "browser.startup.homepage" =
+                if glanceCfg.enable then
+                  "http://${glanceCfg.settings.server.host}:${toString glanceCfg.settings.server.port}"
+                else
+                  "about:home";
+            };
           };
         };
       };

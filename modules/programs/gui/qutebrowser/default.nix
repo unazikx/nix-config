@@ -53,6 +53,7 @@
       }:
       let
         cfg = config.programs.qutebrowser;
+        browsers = zen.programs.gui.browsers;
       in
       {
         programs.qutebrowser = {
@@ -62,20 +63,12 @@
           # package = self'.packages.qutebrowser-fido2;
 
           searchEngines =
-            # PLEASE SORRY FOR REC
-            rec # OOOOOOHHHH NOOOOO FUUUUUUUCCCCKKKK
-            # PLEEEEEASEEEESESE SSSSOOOOORRRRRYYYYY
-            {
-              DEFAULT = google;
-              # keep-sorted start
-              anilist = "${cfg.quickmarks.anilist}/search?search={}";
-              forget = "${cfg.quickmarks.forget}/web?s={}";
-              github = "${cfg.quickmarks.github}/search?q={}";
-              google = "${cfg.quickmarks.google}/search?q={}";
-              nixpkgs = "${cfg.quickmarks.nixpkgs}&query={}";
-              nixsearch = "${cfg.quickmarks.nixSearch}/?q={}";
-              youtube = "${cfg.quickmarks.youtube}/results?search_query={}";
-              # keep-sorted end
+            let
+              engines = browsers.meta.search |> lib.mapAttrs (_: domain: "https://${domain}={}");
+            in
+            engines
+            // {
+              DEFAULT = engines."${browsers.meta.defaultSearch}";
             };
 
           greasemonkey = lib.flatten [

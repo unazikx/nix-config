@@ -1,4 +1,5 @@
 {
+  zen,
   ...
 }:
 
@@ -7,69 +8,26 @@
     homeManagerNixos =
       {
         self',
+        lib,
         config,
-        osConfig,
-        user,
         ...
       }:
       let
+        browsers = zen.programs.gui.browsers;
+
         extensions = self'.legacyPackages.firefox-addons;
-        glanceCfg = osConfig.services.glance;
 
         colors = config.lib.stylix.colors.withHashtag;
         fonts = config.stylix.fonts;
       in
       {
         programs.vimma-browser = {
-          profiles.${user.userName} = {
-            settings = {
-              # keep-sorted start
-              "browser.autofocus" = false;
-              "browser.display.use_system_colors" = true;
-              "browser.ml.linkPreview.enabled" = false;
-              "browser.tabs.groups.enabled" = false;
-              "browser.tabs.hoverPreview.showThumbnails" = false;
-              "browser.tabs.inTitlebar" = 0;
-              "browser.translations.enable" = false;
-              "browser.uidensity" = 2;
-              "browser.uitour.enabled" = false;
-              "browser.urlbar.quicksuggest.enabled" = false;
-              "browser.urlbar.quicksuggest.online.enabled" = false;
-              "browser.urlbar.suggest.bookmark" = false;
-              "browser.urlbar.suggest.calculator" = false;
-              "browser.urlbar.suggest.clipboard" = false;
-              "browser.urlbar.suggest.engines" = false;
-              "browser.urlbar.suggest.openpage" = false;
-              "browser.urlbar.suggest.quickactions" = false;
-              "browser.urlbar.suggest.searches" = false;
-              "browser.urlbar.suggest.topsites" = false;
-              "extensions.autoDisableScopes" = 0;
-              "extensions.update.autoUpdateDefault" = false;
-              "extensions.update.enabled" = false;
-              "general.smoothScroll" = false;
-              "middlemouse.paste" = false;
-              "mousebutton.4th.enabled" = false;
-              "mousebutton.5th.enabled" = false;
-              "narrate.enabled" = false;
-              "reader.content_width" = 5;
-              "reader.text_alignment" = "justify";
-              "svg.context-properties.content.enabled" = true;
-              "ui.key.menuAccessKeyFocuses" = false;
-              "vimma.agent.cli.enabled" = false;
-              # keep-sorted end
-
-              "browser.startup.homepage" =
-                if glanceCfg.enable then
-                  "http://${glanceCfg.settings.server.host}:${toString glanceCfg.settings.server.port}"
-                else
-                  "about:home";
-            };
-          };
-
           # default config
           # \ https://github.com/vimma-browser/vimma/blob/main/packages/vimma-core/defaults.toml
           # \ https://github.com/vimma-browser/vimma/blob/main/packages/vimma-core/src/config/defaults.ts
           vimmaConfig = {
+            import = [ "?testing.toml" ];
+
             unbind.all = true;
             firefox.disable = "all";
 
@@ -189,6 +147,11 @@
 
             addons.keys = {
               "${extensions.traduzir-paginas-web.addonId}/hotkey-toggle-translation" = "prefix+t";
+            };
+
+            search = {
+              default = browsers.meta.defaultSearch;
+              aliases = (browsers.meta.search |> lib.mapAttrs (_: domain: "https://${domain}=%s"));
             };
 
             bookmarks = {

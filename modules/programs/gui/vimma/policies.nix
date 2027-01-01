@@ -12,30 +12,21 @@
         programs.vimma-browser = {
           policies = {
             # keep-sorted start block=yes
-            AppAutoUpdate = false;
             AutofillAddressEnabled = false;
             AutofillCreditCardEnabled = false;
-            BackgroundAppUpdate = false;
             CaptivePortal = false;
-            DisableAppUpdate = true;
-            DisableBuiltinPDFViewer = true;
+            DisableBuiltinPDFViewer = true; # если используешь внешний PDF-вьюер (zathura и т.д.)
             DisableFirefoxScreenshots = true;
             DisableFirefoxStudies = true;
             DisableFormHistory = true;
-            DisableMasterPasswordCreation = true;
-            DisablePasswordReveal = true;
             DisablePocket = true;
-            DisableProfileRefresh = true;
-            DisableSetDesktopBackground = true;
             DisableTelemetry = true;
-            DisplayBookmarksToolbar = false;
-            DisplayMenuBar = "never";
             DontCheckDefaultBrowser = true;
             EnableTrackingProtection = {
               Value = true;
               Locked = true;
               Cryptomining = true;
-              Fingerprinting = false; # true -> force light theme
+              Fingerprinting = false;
               EmailTracking = true;
             };
             ExtensionSettings = {
@@ -56,16 +47,8 @@
               Locked = false;
             };
             HardwareAcceleration = true;
-            LegacyProfiles = true;
-            ManualAppUpdateOnly = true;
             NetworkPrediction = false;
-            OfferToSaveLogins = false;
-            OfferToSaveLoginsDefault = false;
             PDFjs.Enabled = false;
-            PasswordManagerEnabled = false;
-            PictureInPicture.Enabled = true;
-            PrimaryPassword = false;
-            PromptForDownloadLocation = false;
             SanitizeOnShutdown = {
               Cache = true;
               Cookies = false;
@@ -75,7 +58,15 @@
               OfflineApps = true;
               Sessions = false;
             };
-            ShowHomeButton = false;
+            SearchEngines = {
+              Remove = [
+                "Google"
+                "Bing"
+                "DuckDuckGo"
+                "Perplexity"
+                "Wikipedia (en)"
+              ];
+            };
             # keep-sorted end
           };
         };

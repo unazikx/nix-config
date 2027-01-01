@@ -33,25 +33,25 @@
             };
           })
 
-          (
-            let
-              attrset = {
-                name = "vimma-browser";
-                humanName = "Vimma Browser";
-              };
-            in
-            lib.modules.importApply "${inputs.stylix}/modules/firefox/each-config.nix" {
-              # i dont fucking know!!!
-              # why is this shit so weird?
-              # https://github.com/nix-community/stylix/blob/49808b874996eaaa83cf252f04768272180b78d6/modules/firefox/each-config.nix#L15
-              # https://github.com/nix-community/stylix/blob/49808b874996eaaa83cf252f04768272180b78d6/stylix/mk-target.nix#L154
-              mkTarget = import "${inputs.stylix}/stylix/mk-target.nix" attrset;
-              inherit (attrset)
-                name
-                humanName
-                ;
-            }
-          )
+          # (
+          #   let
+          #     attrset = {
+          #       name = "vimma-browser";
+          #       humanName = "Vimma Browser";
+          #     };
+          #   in
+          #   lib.modules.importApply "${inputs.stylix}/modules/firefox/each-config.nix" {
+          #     # i dont fucking know!!!
+          #     # why is this shit so weird?
+          #     # https://github.com/nix-community/stylix/blob/49808b874996eaaa83cf252f04768272180b78d6/modules/firefox/each-config.nix#L15
+          #     # https://github.com/nix-community/stylix/blob/49808b874996eaaa83cf252f04768272180b78d6/stylix/mk-target.nix#L154
+          #     mkTarget = import "${inputs.stylix}/stylix/mk-target.nix" attrset;
+          #     inherit (attrset)
+          #       name
+          #       humanName
+          #       ;
+          #   }
+          # )
         ];
 
         options = lib.setAttrByPath modulePath {

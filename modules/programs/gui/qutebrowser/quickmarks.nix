@@ -18,7 +18,6 @@
         programs.qutebrowser = {
           quickmarks = lib.mkMerge [
             (browsers.meta.bookmarks |> lib.mapAttrs (_: domain: "https://${domain}"))
-
             (
               (
                 lib.attrNames osConfig.services.caddy.virtualHosts
