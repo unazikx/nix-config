@@ -70,6 +70,7 @@
                 "shift+p p" = "page.open_clipboard_new_tab";
                 "yy" = "page.yank_url";
                 "yg" = "link.yank";
+                "gi" = "page.focus_input";
 
                 "i" = "mode.insert";
                 ":" = "command.open";
@@ -83,8 +84,8 @@
                 "n" = "find.next";
                 "shift+n" = "find.previous";
 
-                "b" = "toggle_bookmarks";
-                "shift+b" = "bookmark.open_tab";
+                "b" = "bookmark.open_tab";
+                "shift+b" = "toggle_bookmarks";
                 "prefix+?" = "show_keybinds";
                 "prefix+space" = "goto.picker";
                 "prefix+a" = "addons.picker";
@@ -191,7 +192,7 @@
             };
 
             panel.numbers = "hybrid";
-            scroll.step = 100;
+            scroll.step = 50;
 
             updates = {
               check = false;

@@ -68,13 +68,13 @@
               ''
                 * { outline: none !important; }
                 #statuspanel { display: none !important; }
-                #vimma-statusbar { visibility: collapse; }
+                /* #vimma-statusbar { visibility: collapse; } */
               '';
 
             userContent =
               # css
               ''
-                /* soon */
+                .hint { visibility: collapse; }
               '';
 
             preConfig =
