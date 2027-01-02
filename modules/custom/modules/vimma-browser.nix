@@ -1,5 +1,5 @@
 {
-  zen.custom.vimma = {
+  zen.custom.vimma-browser = {
     homeManagerNixos =
       {
         inputs,

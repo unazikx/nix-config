@@ -12,10 +12,7 @@
     '';
 
     meta = {
-      defaultSearch = {
-        qute = "googles";
-        furry = "google.com";
-      };
+      defaultSearch = "googles";
 
       search = {
         # keep-sorted start

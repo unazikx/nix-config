@@ -4,29 +4,134 @@
 }:
 
 {
-  zen.programs.gui.vimma-browser.settings = {
+  zen.programs.gui.firefox.vimma-browser = {
+    description = ''
+      firefox based browser with vi keys
+    '';
+
+    includes = [
+      zen.custom.vimma-browser
+      (zen.programs.gui.firefox.boilerplate "vimma-browser")
+    ];
+
     homeManagerNixos =
       {
         self',
+        inputs,
         lib,
         config,
+        user,
         ...
       }:
       let
-        browsers = zen.programs.gui.browsers;
+        cfg = config.programs.vimma-browser;
 
         extensions = self'.legacyPackages.firefox-addons;
-
         colors = config.lib.stylix.colors.withHashtag;
         fonts = config.stylix.fonts;
       in
       {
         programs.vimma-browser = {
-          # default config
-          # \ https://github.com/vimma-browser/vimma/blob/main/packages/vimma-core/defaults.toml
-          # \ https://github.com/vimma-browser/vimma/blob/main/packages/vimma-core/src/config/defaults.ts
+          package = self'.packages.vimma.override {
+            extraPolicies = cfg.policies;
+          };
+
+          profiles."${user.userName}" = {
+            settings = {
+              "mousewheel.default.delta_multiplier_x" = cfg.vimmaConfig.scroll.step;
+              "mousewheel.default.delta_multiplier_y" = cfg.vimmaConfig.scroll.step;
+            };
+
+            userChrome =
+              # css
+              ''
+                * { outline: none !important; }
+                #statuspanel { display: none !important; }
+                /* #vimma-statusbar { visibility: collapse; } */
+              '';
+
+            userContent =
+              # css
+              ''
+                .hint { visibility: collapse; }
+              '';
+
+            preConfig =
+              (
+                [
+                  # keep-sorted start
+                  "${inputs.betterfox}/Fastfox.js"
+                  "${inputs.betterfox}/Peskyfox.js"
+                  "${inputs.betterfox}/Securefox.js"
+                  "${inputs.betterfox}/Smoothfox.js"
+                  "${inputs.betterfox}/user.js"
+                  # keep-sorted end
+                ]
+                |> map (file: lib.readFile file)
+              )
+              |> lib.concatStringsSep "\n";
+
+            extensions.settings = {
+              # keep-sorted start block=yes newline_separated=yes
+              "84z74tXJKt8OUrTD@TSA".settings = {
+                "selected_profile" = "1";
+                "profiles"."1" = {
+                  "profile_name" = user.userName;
+                  "profile_color" = colors.base0B;
+                  "TS_address" = "http://localhost:8223";
+                  "catch_links" = 1;
+                  "category_idx" = 0;
+                  "clearing" = false;
+                };
+              };
+
+              "uBlock0@raymondhill.net".settings = {
+                selectedFilterLists = [
+                  "ublock-filters"
+                  "ublock-badware"
+                  "ublock-privacy"
+                  "ublock-unbreak"
+                  "ublock-quick-fixes"
+                ];
+              };
+
+              "{036a55b4-5e72-4d05-a06c-cba2dfcc134a}".settings = {
+                hotkeys = {
+                  hotkey-toggle-translation = "";
+                  hotkey-translate-selected-text = "";
+                  hotkey-swap-page-translation-service = "";
+                  hotkey-show-original = "";
+                  hotkey-translate-page-1 = "";
+                  hotkey-translate-page-2 = "";
+                  hotkey-translate-page-3 = "";
+                  hotkey-hot-translate-selected-text = "";
+                };
+
+                autoTranslateWhenClickingALink = "no";
+                neverTranslateLangs = [ "ru" ];
+                originalUserAgent = "Mozilla/5.0 (X11; Linux x86_64; rv=146.0) Gecko/20100101 Firefox/146.0";
+                pageTranslatorService = "google";
+                popupPanelSection = 2;
+                showButtonInTheAddressBar = "yes";
+                showReleaseNotes = "no";
+                showTranslateSelectedContextMenu = "no";
+                targetLanguage = "ru";
+                targetLanguages = [ "ru" ];
+                translateClickingOnce = "yes";
+                translateSelectedWhenPressTwice = "no";
+                translateTextOverMouseWhenPressTwice = "no";
+                useOldPopup = "no";
+              };
+
+              "{7a7a4a92-a2a0-41d1-9fd7-1e92480d612d}".settings = {
+                dbInChromeStorage = true;
+              };
+              # keep-sorted end
+            };
+          };
+
           vimmaConfig = {
-            import = [ "?testing.toml" ];
+            import = [ "?imperative.toml" ];
 
             unbind.all = true;
             firefox.disable = "all";
@@ -150,10 +255,10 @@
               "${extensions.traduzir-paginas-web.addonId}/hotkey-toggle-translation" = "prefix+t";
             };
 
-            search = {
-              default = browsers.meta.defaultSearch.furry;
-              aliases = (browsers.meta.search |> lib.mapAttrs (_: domain: "https://${domain}=%s"));
-            };
+            # search = {
+            #   default = browsers.meta.defaultSearch.furry;
+            #   aliases = (browsers.meta.search |> lib.mapAttrs (_: domain: "https://${domain}=%s"));
+            # };
 
             bookmarks = {
               root = "all";

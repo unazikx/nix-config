@@ -15,6 +15,7 @@
     "flake-file": "github:denful/flake-file",
     "flake-parts": "github:hercules-ci/flake-parts",
     "flake-utils": "github:numtide/flake-utils",
+    "glide-browser-nix": "github:glide-browser/glide.nix",
     "helix-plugins-nix": "github:maxschipper/helix-plugins-nix",
     "hjem": "github:feel-co/hjem",
     "hjem-rum": "github:snugnug/hjem-rum",
@@ -67,10 +68,6 @@
     "rev": "067172a4b0dc90e78e5b8b94d9abfe6430c6a7be",
     "narHash": "sha256-mIP/WcXUcGrJsWCJzR4zqPOmt0BbbpTZVaN/MbIwBbw=",
     "lastModified": 1788713351,
-    "archive": {
-      "hash": "sha256-XIRvKRgna0vWqUDPXrnR2u7Rejixg4zqsajOYEygIq0=",
-      "outHash": "sha256-4fbjjsyxJ/Yz3JVuJdCELN8701Xa3ahB3We0Qa4Pk8U="
-    },
     "public": true
   },
   "den": {
@@ -192,6 +189,15 @@
     "rev": "cd489559845d81f673a12885576016c65cbe9363",
     "narHash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU=",
     "lastModified": 1794427683,
+    "public": true
+  },
+  "glide-browser-nix": {
+    "type": "github",
+    "owner": "glide-browser",
+    "repo": "glide.nix",
+    "rev": "86a95392b31c7727c812dab055d1178306ff0815",
+    "narHash": "sha256-/XQ5Tu3GrFh2PbiDIS2Ft03bMMQOaNWj3YexDSh8YnY=",
+    "lastModified": 1798484730,
     "public": true
   },
   "helix-plugins-nix": {

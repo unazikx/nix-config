@@ -93,11 +93,11 @@
       zen.programs.editors.obsidian.personal
       zen.programs.gui._64gram
       zen.programs.gui.easy-effects
+      zen.programs.gui.firefox.vimma-browser
       zen.programs.gui.nemo
       zen.programs.gui.obs-studio
       zen.programs.gui.spotifast
       zen.programs.gui.throne
-      zen.programs.gui.vimma-browser
       zen.programs.office.artcraft
       zen.programs.office.email
       zen.programs.office.zathura
