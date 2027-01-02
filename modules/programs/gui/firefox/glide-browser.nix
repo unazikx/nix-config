@@ -160,8 +160,8 @@
 
               // Firefox CSS hacks
               const REMOTE_CSS = [
+                // keep-sorted start
                 "autohide_navigation_button",
-                "centered_tab_content",
                 "compact_extensions_panel",
                 "hide_tabs_with_one_tab",
                 "iconized_main_menu",
@@ -175,6 +175,7 @@
                 "tabs_fill_available_width",
                 "urlbar_centered_text",
                 "urlbar_popup_full_width",
+                // keep-sorted end
               ].map(
                 (n) => "https://mrotherguy.github.io/firefox-csshacks/chrome/" + n + ".css",
               );
@@ -184,51 +185,52 @@
               );
 
               // Helpers
-              const getNotifyStack = () => {
-                const existing = document.getElementById("glide-notify-stack");
-                if (existing) return existing;
-
-                return Object.assign(
-                  document.documentElement.appendChild(
-                    Object.assign(document.createElement("div"), {
-                      style: [
-                        "position: fixed",
-                        "bottom: 12px",
-                        "right: 12px",
-                        "display: flex",
-                        "flex-direction: column",
-                        "gap: 8px",
-                        "align-items: flex-end",
-                        "z-index: 999999",
-                        "pointer-events: none",
-                      ].join("; "),
-                    }),
-                  ),
-                  { id: "glide-notify-stack" },
+              const getNotifyStack = () =>
+                document.getElementById("glide-notify-stack") ??
+                document.documentElement.appendChild(
+                  Object.assign(document.createElement("div"), {
+                    id: "glide-notify-stack",
+                    style: [
+                      "position: fixed",
+                      "bottom: 12px",
+                      "right: 12px",
+                      "display: flex",
+                      "flex-direction: column",
+                      "gap: 8px",
+                      "align-items: flex-end",
+                      "z-index: 999999",
+                      "pointer-events: none",
+                    ].join("; "),
+                  }),
                 );
-              };
 
               const notify = (text: string) => {
-                const stack = getNotifyStack();
-                const el = document.createElement("div");
-                Object.assign(el, {
-                  textContent: text,
-                  style: [
-                    "padding: 8px 14px",
-                    "border-radius: 8px",
-                    "background: var(--glide-bg)",
-                    "color: var(--glide-fg)",
-                    "border: 2px solid var(--glide-of-bg)",
-                    "font: 14px Inter",
-                    "max-width: 40vw",
-                    "overflow: hidden",
-                    "text-overflow: ellipsis",
-                    "white-space: nowrap",
-                    "pointer-events: auto",
-                  ].join("; "),
-                });
-                stack.appendChild(el);
+                const el = getNotifyStack().appendChild(
+                  Object.assign(document.createElement("div"), {
+                    textContent: text,
+                    style: [
+                      "padding: 8px 14px",
+                      "border-radius: 8px",
+                      "background: var(--glide-bg)",
+                      "color: var(--glide-fg)",
+                      "border: 2px solid var(--glide-of-bg)",
+                      "font: 14px Inter",
+                      "max-width: 40vw",
+                      "overflow: hidden",
+                      "text-overflow: ellipsis",
+                      "white-space: nowrap",
+                      "pointer-events: auto",
+                    ].join("; "),
+                  }),
+                );
                 setTimeout(() => el.remove(), 2000);
+              };
+
+              const yank = async (pick: (tab: glide.Tab) => string | undefined) => {
+                const val = pick(await glide.tabs.active());
+                if (!val) return;
+                await navigator.clipboard.writeText(val);
+                notify(val);
               };
 
               const moveTab = async (delta: number) => {
@@ -266,16 +268,6 @@
               const urlBar = async (keys: string[]) => {
                 for (const k of keys) await glide.keys.send(k, { skip_mappings: true });
                 await insertMode();
-              };
-
-              const yank = async (
-                get: (t: { url?: string; title?: string }) => string | undefined,
-              ) => {
-                const tab = await glide.tabs.active();
-                const val = tab && get(tab);
-                if (!val) return;
-                await navigator.clipboard.writeText(val);
-                notify(`Yanked: $\{val}`);
               };
 
               //  Keymaps
