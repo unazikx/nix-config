@@ -42,6 +42,9 @@
         programs.glide-browser = {
           profiles."${user.userName}" = {
             settings = {
+              "mousewheel.default.delta_multiplier_x" = 50;
+              "mousewheel.default.delta_multiplier_y" = 50;
+
               "browser.uiCustomization.state" = builtins.toJSON {
                 currentVersion = 20;
                 newElementCount = 5;
@@ -56,6 +59,7 @@
                 };
               };
             };
+
             extensions.settings = {
               # keep-sorted start block=yes newline_separated=yes
               "84z74tXJKt8OUrTD@TSA".settings = {
@@ -124,7 +128,7 @@
               glide.include("imperative.ts");
 
               glide.o.yank_highlight = "${colors.base0A}";
-              glide.o.hint_size = "16px";
+              glide.o.hint_size = "18px";
               glide.o.hint_chars = "asdfghjkl";
               glide.o.native_tabs = "show";
 
@@ -455,18 +459,18 @@
 
                       --glide-search-highlight-color: ${colors.base0A};
 
-                      --glide-hintspan-fg: ${colors.base00};
-                      --glide-hintspan-bg: ${colors.base0A};
-                      --glide-hintspan-border-color: ${colors.base00};
+                      --glide-hintspan-fg: ${colors.base0E};
+                      --glide-hintspan-bg: ${colors.base00};
+                      --glide-hintspan-border-color: ${colors.base09};
                       --glide-hintspan-js-background: ${colors.base03};
-                      --glide-hint-active-fg: ${colors.base00};
-                      --glide-hint-active-bg: ${colors.base0B};
-                      --glide-hint-active-outline: 1px solid ${colors.base0B};
-                      --glide-hint-bg: color-mix(in srgb, ${colors.base0A} 25%, transparent);
-                      --glide-hint-outline: 1px solid ${colors.base0A};
-                      --glide-hint-color: ${colors.base00};
-                      --glide-hint-border: 1px solid ${colors.base00};
-                      --glide-hint-background: ${colors.base0A};
+                      --glide-hint-active-fg: ${colors.base0E};
+                      --glide-hint-active-bg: ${colors.base00};
+                      --glide-hint-active-outline: 0px solid ${colors.base0D};
+                      --glide-hint-bg: ${colors.base00};
+                      --glide-hint-outline: 0px solid ${colors.base09};
+                      --glide-hint-color: ${colors.base04};
+                      --glide-hint-border: 2px solid ${colors.base01};
+                      --glide-hint-background: ${colors.base00};
 
                       --glide-cmdl-bg: ${colors.base00};
                       --glide-cmdl-fg: ${colors.base05};
