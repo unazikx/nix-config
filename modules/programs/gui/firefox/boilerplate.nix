@@ -109,6 +109,8 @@
               # keep-sorted start
               "browser.autofocus" = false;
               "browser.display.use_system_colors" = true;
+              "browser.download.alwaysOpenPanel" = false;
+              "browser.download.autohideButton" = false;
               "browser.ml.linkPreview.enabled" = false;
               "browser.search.suggest.enabled" = true;
               "browser.search.suggest.enabled.private" = true;
@@ -116,6 +118,7 @@
               "browser.tabs.hoverPreview.showThumbnails" = false;
               "browser.tabs.inTitlebar" = 0;
               "browser.translations.enable" = false;
+              "browser.uidensity" = 0;
               "browser.uitour.enabled" = false;
               "browser.urlbar.suggest.engines" = true;
               "extensions.autoDisableScopes" = 0;
@@ -130,8 +133,6 @@
               "svg.context-properties.content.enabled" = true;
               "ui.key.menuAccessKeyFocuses" = false;
               "vimma.agent.cli.enabled" = false;
-              "browser.download.alwaysOpenPanel" = false;
-              "browser.download.autohideButton" = false;
               # keep-sorted end
 
               "browser.startup.homepage" =
@@ -147,6 +148,7 @@
             AutofillAddressEnabled = false;
             AutofillCreditCardEnabled = false;
             CaptivePortal = false;
+            DisableFirefoxAccounts = true;
             DisableFirefoxScreenshots = true;
             DisableFirefoxStudies = true;
             DisableFormHistory = true;
@@ -160,8 +162,14 @@
               Fingerprinting = false;
               EmailTracking = true;
             };
-            ExtensionSettings."*".default_area = "menupanel";
-            ExtensionSettings."*".installation_mode = "allowed";
+            ExtensionSettings = builtins.listToAttrs (
+              map (extension: {
+                name = extension.addonId;
+                value = {
+                  default_area = "menupanel";
+                };
+              }) cfg.profiles.${user.userName}.extensions.packages
+            );
             FirefoxHome.Snippets = false;
             GenerativeAI.Enabled = false;
             NetworkPrediction = false;
